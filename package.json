@@ -12,17 +12,17 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "gsap": "^3.15.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "typescript": "^6.0.3"
   }
 }
