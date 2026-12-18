@@ -18,6 +18,13 @@ export function archPath(lang: Lang, slug: string): string {
   return `${archIndexPath(lang)}${slug}/`;
 }
 
+const reviewSection = { es: 'revision', en: 'review' } as const;
+
+/** Printable review sheet of a case that has one. */
+export function reviewPath(lang: Lang, slug: string): string {
+  return `${archPath(lang, slug)}${reviewSection[lang]}/`;
+}
+
 export async function getCases(lang: Lang): Promise<ArchCase[]> {
   const all = await getCollection('architecture', (c) => c.id.startsWith(`${lang}/`));
   const rank = (c: ArchCase) => categories.indexOf(caseCategory[archSlug(c)] ?? 'operations');
