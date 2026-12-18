@@ -18,7 +18,7 @@ platforms:
       - "Usa colas quorum: replican los mensajes y tienen límite de entregas, así un mensaje envenenado acaba en el DLX en lugar de reencolarse para siempre."
       - "KEDA lee la longitud de la cola y escala el `Deployment` (o lanza `Job`s), incluso a cero."
       - "En el `CronJob`, `concurrencyPolicy: Forbid` evita solapes y `startingDeadlineSeconds` decide qué pasa con las ejecuciones perdidas."
-      - "RabbitMQ no trae reintento con retardo: se monta con colas de espera con TTL que devuelven el mensaje a la cola original, o con el plugin de mensajes retrasados."
+      - "En RabbitMQ usa colas quorum con `delivery-limit` y un dead-letter exchange; las versiones 4.x reintentan con retardo creciente en el propio broker. Cuidado: desde la 4.3, un `nack` con reencolado no cuenta para el límite de entregas; usa `basic.reject` o el mensaje puede dar vueltas para siempre."
       - "El coste es operar el clúster de RabbitMQ (réplicas, discos, actualizaciones) y la capacidad de nodos para los picos."
   aws:
     summary: "La API y EventBridge Scheduler publican en SQS; los workers son tareas de ECS Fargate escaladas por backlog o funciones Lambda con mapeo de origen de eventos, y la DLQ es otra cola SQS con política de redrive."

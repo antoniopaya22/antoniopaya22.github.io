@@ -811,6 +811,35 @@ export const caseCategory: Record<string, Category> = {
 };
 
 /** where the Terraform for each case lives */
+/** Short reading paths through the catalogue: a question first, then the cases that answer it, in order. */
+export const routes: { id: string; title: Record<'es' | 'en', string>; question: Record<'es' | 'en', string>; cases: string[] }[] = [
+  {
+    id: 'first-product',
+    title: { es: 'Tu primer producto en la nube', en: 'Your first product in the cloud' },
+    question: { es: '¿Cuál es el montaje más pequeño que aún es seguro operar?', en: 'What is the smallest setup that is still safe to run?' },
+    cases: ['iam-keyless-ci', 'web-app', 'background-jobs', 'observability'],
+  },
+  {
+    id: 'ai-on-your-documents',
+    title: { es: 'IA sobre tus documentos', en: 'AI on your own documents' },
+    question: { es: '¿Qué tiene que ser cierto antes de que un asistente responda con tus documentos?', en: 'What has to be true before an assistant answers from your documents?' },
+    cases: ['file-processing', 'ai-rag', 'ml-serving', 'compliance-sovereignty'],
+  },
+  {
+    id: 'no-internet',
+    title: { es: 'Donde la nube no llega', en: 'Where the cloud cannot reach' },
+    question: { es: '¿Qué cambia cuando la instalación del cliente no tiene internet?', en: 'What changes when the customer site has no internet?' },
+    cases: ['airgapped-onprem', 'zero-trust-access', 'disaster-recovery'],
+  },
+];
+
+/** What "validated" means, from least to most evidence. */
+export const maturity: { id: 'design' | 'validated' | 'deployed'; label: Record<'es' | 'en', string>; means: Record<'es' | 'en', string> }[] = [
+  { id: 'design', label: { es: 'Diseño', en: 'Design' }, means: { es: 'Problema, diagrama, servicios por plataforma y alternativas. Sin código todavía.', en: 'Problem, diagram, services by platform and alternatives. No code yet.' } },
+  { id: 'validated', label: { es: 'Validado sin conexión', en: 'Validated offline' }, means: { es: 'El Terraform pasa formato, validate, tflint, checkov y pruebas con proveedores simulados en CI. No se ha aplicado a una cuenta real.', en: 'The Terraform passes fmt, validate, tflint, checkov and tests with mock providers in CI. It has not been applied to a real account.' } },
+  { id: 'deployed', label: { es: 'Desplegado', en: 'Deployed' }, means: { es: 'Aplicado de principio a fin en una cuenta real, con la evidencia enlazada desde el caso. Ningún caso ha llegado aquí todavía.', en: 'Applied end to end in a real account, with the evidence linked from the case. No case has reached this level yet.' } },
+];
+
 export const repoUrl = 'https://github.com/antoniopaya22/cloud-reference-architectures';
 
 /** Minimal inline Markdown for front-matter strings: escapes HTML, then renders `code` and **bold**. */
@@ -899,6 +928,9 @@ export const archStrings = {
     byline: 'Escrito y mantenido por',
     invite: 'Si tu equipo está comparando estas alternativas, me interesa saber qué restricción ha cambiado vuestra decisión.',
     contact: 'Cuéntamelo en LinkedIn',
+    routes: 'Empieza por una pregunta',
+    routesHint: 'Recorridos cortos por el catálogo. Lee la pregunta, piensa tu respuesta y sigue los casos en orden.',
+    maturityTitle: 'Qué significa «validado»',
   },
   en: {
     section: 'Architecture',
@@ -946,5 +978,8 @@ export const archStrings = {
     byline: 'Written and maintained by',
     invite: 'If your team is comparing these alternatives, I would like to hear which constraint changed your decision.',
     contact: 'Tell me on LinkedIn',
+    routes: 'Start from a question',
+    routesHint: 'Short paths through the catalogue. Read the question, think of your answer, then follow the cases in order.',
+    maturityTitle: 'What "validated" means',
   },
 } as const;

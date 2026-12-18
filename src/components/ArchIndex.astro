@@ -2,7 +2,7 @@
 import ArchShell from './ArchShell.astro';
 import ArchDiagram from './ArchDiagram.astro';
 import type { Lang } from '../i18n/translations';
-import { archIndexPath, archPath, archSlug, archStrings, getCases, repoUrl } from '../data/architecture';
+import { archIndexPath, archPath, archSlug, archStrings, getCases, maturity, repoUrl, routes } from '../data/architecture';
 import { siteUrl } from '../data/projects';
 
 interface Props { lang: Lang; }
@@ -10,6 +10,7 @@ const { lang } = Astro.props;
 const s = archStrings[lang];
 const cases = await getCases(lang);
 const pageUrl = `${siteUrl}${archIndexPath(lang)}`;
+const bySlug = new Map(cases.map((c, i) => [archSlug(c), { c, n: String(i + 1).padStart(2, '0') }]));
 const graph = [
   {
     '@type': 'CollectionPage',
@@ -35,6 +36,32 @@ const graph = [
     <p class="ai-how">{s.howTo}</p>
     <a class="btn btn-primary ai-repo" href={repoUrl} target="_blank" rel="noopener">{s.repoAll} ↗</a>
   </header>
+  <section class="ai-routes" aria-labelledby="routes-h">
+    <h2 id="routes-h" class="ai-h">{s.routes}</h2>
+    <p class="ai-how">{s.routesHint}</p>
+    <ol class="rt-list">
+      {routes.map((r) => (
+        <li class="rt card" id={`ruta-${r.id}`}>
+          <p class="mono rt-title">{r.title[lang]}</p>
+          <p class="rt-q">{r.question[lang]}</p>
+          <ol class="rt-steps">
+            {r.cases.filter((x) => bySlug.has(x)).map((x) => (
+              <li><a href={archPath(lang, x)}><span class="mono rt-n">{bySlug.get(x)!.n}</span> {bySlug.get(x)!.c.data.short}</a></li>
+            ))}
+          </ol>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="ai-mat" aria-labelledby="mat-h">
+    <h2 id="mat-h" class="ai-h">{s.maturityTitle}</h2>
+    <dl class="mat-list">
+      {maturity.map((m, i) => (
+        <div class="mat"><dt class="mono"><span class="mat-n">{i + 1}</span> {m.label[lang]}</dt><dd>{m.means[lang]}</dd></div>
+      ))}
+    </dl>
+  </section>
+  <h2 class="ai-h">{s.cases}</h2>
   <ul class="ai-list">
     {cases.map((c, i) => (
       <li>
@@ -56,6 +83,21 @@ const graph = [
   .ai-lead { color: var(--text-2); font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 60ch; margin-top: 1.2rem; line-height: 1.55; }
   .ai-how { color: var(--muted); max-width: 60ch; margin-top: 0.8rem; }
   .ai-repo { margin-top: 1.5rem; }
+  .ai-h { font-family: var(--display); font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: -0.02em; margin: 0 0 0.5rem; }
+  .ai-routes, .ai-mat { margin-bottom: 2.8rem; }
+  .rt-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin-top: 1.2rem; }
+  .rt { padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .rt-title { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  .rt-q { font-family: var(--display); font-size: 1.15rem; line-height: 1.3; color: var(--text); }
+  .rt-steps { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; margin-top: auto; padding-top: 0.4rem; border-top: 1px solid var(--line); }
+  .rt-steps a { color: var(--accent-2); font-size: 0.93rem; }
+  .rt-steps a:hover { color: var(--accent); }
+  .rt-n { font-size: 0.72rem; color: var(--muted); margin-right: 0.3rem; }
+  .mat-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.8rem; margin-top: 1rem; }
+  .mat { border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 1rem; }
+  .mat dt { font-size: 0.82rem; color: var(--text); margin-bottom: 0.3rem; }
+  .mat-n { color: var(--accent); margin-right: 0.2rem; }
+  .mat dd { margin: 0; color: var(--text-2); font-size: 0.9rem; line-height: 1.5; }
   .ai-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .ai-list li { display: flex; }
   .ai-card { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.2rem 1.3rem 1.3rem; width: 100%; }
