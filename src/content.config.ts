@@ -140,4 +140,27 @@ const guides = defineCollection({
   }),
 });
 
-export const collections = { projects, architecture, guides };
+
+/**
+ * Articles and short notes, one Markdown file per piece and language:
+ *   src/content/writing/es/<slug>.md  →  /escritos/<slug>/
+ *   src/content/writing/en/<slug>.md  →  /en/writing/<slug>/
+ * A note answers one question with an example and its result.
+ */
+const writing = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/writing' }),
+  schema: z.object({
+    title: z.string(),
+    /** one or two sentences under the title and in the list */
+    summary: z.string(),
+    description: z.string().max(160),
+    kind: z.enum(['article', 'note']),
+    /** ISO date of publication */
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    tags: z.array(z.string()).max(5),
+    /** code, pull requests or releases the piece is about */
+    links: z.array(link).max(6).default([]),
+  }),
+});
+
+export const collections = { projects, architecture, guides, writing };
