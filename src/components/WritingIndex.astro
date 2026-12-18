@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { altLang, langPath, type Lang } from '../i18n/translations';
+import { siteUrl } from '../data/projects';
+import { formatDate, getWriting, writingIndexPath, writingPath, writingSlug, writingStrings } from '../data/writing';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const s = writingStrings[lang];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const pieces = await getWriting(lang);
+const indexPath = writingIndexPath(lang);
+const altPath = writingIndexPath(altLang(lang));
+const pageUrl = `${siteUrl}${indexPath}`;
+const graph = [
+  {
+    '@type': 'Blog',
+    '@id': `${pageUrl}#blog`,
+    url: pageUrl,
+    name: s.indexTitle,
+    description: s.indexDescription,
+    inLanguage: lang,
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    author: { '@id': `${siteUrl}/#person` },
+    blogPost: pieces.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, datePublished: p.data.date, url: `${siteUrl}${writingPath(lang, writingSlug(p))}` })),
+  },
+];
+---
+
+<Layout title={s.indexTitle} description={s.indexDescription} lang={lang} alternate={`${siteUrl}${altPath}`} jsonLd={graph}>
+  <Header lang={lang} alt={altPath} home={false} />
+  <main id="main-content" class="wi wrap">
+    <nav class="crumbs mono" aria-label="Breadcrumb">
+      <a href={langPath(lang, base)}>~/antonio-paya</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{s.section.toLowerCase()}</span>
+    </nav>
+    <h1 class="wi-title">{s.section}</h1>
+    <p class="wi-lead">{s.indexLead}</p>
+    <ol class="wi-list">
+      {pieces.map((p) => (
+        <li>
+          <a class="wi-item" href={writingPath(lang, writingSlug(p))}>
+            <span class="wi-meta mono">
+              <span class={`kind kind-${p.data.kind}`}>{s.kind[p.data.kind]}</span>
+              <time datetime={p.data.date}>{formatDate(p.data.date, lang)}</time>
+            </span>
+            <span class="wi-name">{p.data.title}</span>
+            <span class="wi-sum">{p.data.summary}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </main>
+  <Footer lang={lang} />
+</Layout>
+
+<style>
+  .wi { padding-top: clamp(6.5rem, 12vw, 9rem); padding-bottom: clamp(4rem, 8vw, 6rem); }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.78rem; color: var(--muted); margin-bottom: 2rem; }
+  .crumbs a { color: var(--accent-2); }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs [aria-current] { color: var(--text-2); }
+  .wi-title { font-family: var(--display); font-weight: 700; font-size: clamp(2.8rem, 8vw, 5.5rem); line-height: 0.95; letter-spacing: -0.035em; }
+  .wi-lead { color: var(--text-2); font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 56ch; margin: 1.2rem 0 3rem; line-height: 1.55; }
+  .wi-list { list-style: none; max-width: 52rem; border-top: 1px solid var(--line); }
+  .wi-item { display: flex; flex-direction: column; gap: 0.45rem; padding: 1.4rem 0.2rem; border-bottom: 1px solid var(--line); }
+  .wi-meta { display: flex; gap: 0.9rem; align-items: center; font-size: 0.75rem; color: var(--muted); }
+  .kind { padding: 0.15rem 0.55rem; border-radius: 6px; border: 1px solid currentColor; }
+  .kind-article { color: var(--accent); }
+  .kind-note { color: var(--accent-2); }
+  .wi-name { font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 2.6vw, 1.65rem); letter-spacing: -0.02em; color: var(--text); line-height: 1.2; transition: color 0.2s; }
+  .wi-item:hover .wi-name { color: var(--accent); }
+  .wi-sum { color: var(--text-2); line-height: 1.55; max-width: 68ch; }
+</style>

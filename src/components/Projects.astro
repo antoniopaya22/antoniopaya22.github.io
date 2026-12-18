@@ -4,6 +4,7 @@ import { getFeaturedRepos } from '../data/github';
 import SectionHead from './SectionHead.astro';
 import { projectPath, projectSlugs, projectsIndexPath, projectStrings } from '../data/projects';
 import { archIndexPath } from '../data/architecture';
+import { writingIndexPath } from '../data/writing';
 
 interface Props { lang?: Lang; }
 const { lang = 'es' } = Astro.props;
@@ -77,6 +78,10 @@ const fmtDate = (iso?: string) =>
       </a>
       <a class="btn btn-ghost" href={archIndexPath(lang)} data-magnetic>
         {lang === 'es' ? 'Arquitecturas de referencia' : 'Reference architectures'}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-ghost" href={writingIndexPath(lang)} data-magnetic>
+        {lang === 'es' ? 'Escritos y notas' : 'Articles and notes'}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <a class="btn btn-ghost" href="https://github.com/antoniopaya22?tab=repositories" target="_blank" rel="noopener noreferrer" data-magnetic>

@@ -1,0 +1,14 @@
+---
+import WritingPage from '../../components/WritingPage.astro';
+import { getWriting, writingSlug, type Piece } from '../../data/writing';
+
+export async function getStaticPaths() {
+  const pieces = await getWriting('es');
+  return pieces.map((piece) => ({ params: { slug: writingSlug(piece) }, props: { piece } }));
+}
+
+interface Props { piece: Piece; }
+const { piece } = Astro.props;
+---
+
+<WritingPage lang="es" piece={piece} />
