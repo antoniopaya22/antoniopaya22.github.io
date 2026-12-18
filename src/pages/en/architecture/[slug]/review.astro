@@ -1,0 +1,14 @@
+---
+import ArchReview from '../../../../components/ArchReview.astro';
+import { archSlug, getCases, type ArchCase as Case } from '../../../../data/architecture';
+
+export async function getStaticPaths() {
+  const cases = await getCases('en');
+  return cases.filter((c) => c.data.review).map((item) => ({ params: { slug: archSlug(item) }, props: { item } }));
+}
+
+interface Props { item: Case; }
+const { item } = Astro.props;
+---
+
+<ArchReview lang="en" item={item} />

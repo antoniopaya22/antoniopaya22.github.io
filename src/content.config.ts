@@ -67,6 +67,37 @@ const extension = z.object({
   ...perPlatform,
 });
 
+/** A decision the reader makes before seeing the answer; optional, one per case at most. */
+const exercise = z.object({
+  /** the decision, phrased as a question */
+  question: z.string(),
+  /** the scenario in two or three sentences */
+  setup: z.string(),
+  /** what the reader has to decide, one item per job or component */
+  decide: z.array(z.string()).min(2).max(4),
+  /** the answer, revealed on demand; Markdown bold and code allowed */
+  answer: z.array(z.string()).min(2).max(5),
+  /** how the same decision is enforced on each platform */
+  platforms: z.object(perPlatform),
+  /** an existing test the reader can inspect */
+  test: link,
+  /** a question the offline tests leave unanswered */
+  open: z.string(),
+});
+
+/** A one-page sheet to take to a design review; optional. */
+const review = z.object({
+  decision: z.string(),
+  alternatives: z.array(z.object({ name: z.string(), tradeoff: z.string() })).min(2).max(3),
+  /** conditions that would change the decision */
+  switchIf: z.array(z.string()).min(2).max(5),
+  evidence: z.array(link).min(1).max(5),
+  /** what has been verified and how: offline tests, live deployment … */
+  status: z.string(),
+  /** ISO date of the last review */
+  updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+});
+
 /**
  * One Markdown file per case and language:
  *   src/content/architecture/es/<slug>.md  →  /arquitectura/<slug>/
@@ -92,6 +123,8 @@ const architecture = defineCollection({
     extensions: z.array(extension).min(3).max(8).optional(),
     /** case-specific ways to cut the bill */
     savings: z.array(z.string()).min(3).max(8).optional(),
+    exercise: exercise.optional(),
+    review: review.optional(),
   }),
 });
 

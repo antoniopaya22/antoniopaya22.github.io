@@ -1,0 +1,161 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { altLang, langPath, type Lang } from '../i18n/translations';
+import { archIndexPath, archPath, archSlug, archStrings, diagrams, inlineMd, platformLabel, platforms, reviewPath, svcText, type ArchCase as Case } from '../data/architecture';
+import { siteUrl } from '../data/projects';
+import { profiles } from '../data/site';
+
+interface Props { lang: Lang; item: Case; }
+const { lang, item } = Astro.props;
+const s = archStrings[lang];
+const r = s.review;
+const d = item.data;
+const rv = d.review!;
+const slug = archSlug(item);
+const dg = diagrams[slug];
+const pageUrl = `${siteUrl}${reviewPath(lang, slug)}`;
+const caseUrl = `${siteUrl}${archPath(lang, slug)}`;
+const title = `${r.title}: ${d.short} | Antonio Payá`;
+const description = `${r.title} — ${d.title}`.slice(0, 160);
+const updated = new Date(`${rv.updated}T00:00:00Z`).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const graph = [
+  {
+    '@type': 'TechArticle',
+    '@id': `${pageUrl}#article`,
+    url: pageUrl,
+    headline: `${r.title}: ${d.title}`,
+    description,
+    inLanguage: lang,
+    dateModified: rv.updated,
+    author: { '@id': `${siteUrl}/#person` },
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    isBasedOn: caseUrl,
+  },
+];
+const other = altLang(lang);
+---
+
+<Layout title={title} description={description} lang={lang} alternate={`${siteUrl}${reviewPath(other, slug)}`} jsonLd={graph}>
+  <Header lang={lang} alt={reviewPath(other, slug)} home={false} />
+  <main id="main-content" class="rv wrap">
+    <nav class="crumbs mono no-print" aria-label="Breadcrumb">
+      <a href={langPath(lang, '/')}>~/antonio-paya</a><span aria-hidden="true">/</span>
+      <a href={archIndexPath(lang)}>{s.section.toLowerCase()}</a><span aria-hidden="true">/</span>
+      <a href={archPath(lang, slug)}>{slug}</a><span aria-hidden="true">/</span>
+      <span aria-current="page">{r.title.toLowerCase()}</span>
+    </nav>
+
+    <article class="sheet">
+      <header class="sh-head">
+        <p class="mono sh-kicker">{r.title} · {d.short}</p>
+        <h1 class="sh-title">{d.title}</h1>
+        <p class="mono sh-meta">{r.updated} {updated} · <a href={profiles.find((p) => p.label === 'GitHub')!.href} rel="author">Antonio Payá González</a></p>
+      </header>
+
+      <section aria-labelledby="sh-decision">
+        <h2 id="sh-decision" class="sh-h mono">{r.decision}</h2>
+        <p class="sh-decision" set:html={inlineMd(rv.decision)} />
+      </section>
+
+      <section aria-labelledby="sh-alt">
+        <h2 id="sh-alt" class="sh-h mono">{r.alternatives}</h2>
+        <dl class="sh-alts">
+          {rv.alternatives.map((a) => (
+            <div><dt>{a.name}</dt><dd set:html={inlineMd(a.tradeoff)} /></div>
+          ))}
+        </dl>
+      </section>
+
+      <section aria-labelledby="sh-switch">
+        <h2 id="sh-switch" class="sh-h mono">{r.switchIf}</h2>
+        <ul class="sh-list">{rv.switchIf.map((x) => <li set:html={inlineMd(x)} />)}</ul>
+      </section>
+
+      <section aria-labelledby="sh-ev">
+        <h2 id="sh-ev" class="sh-h mono">{r.evidence}</h2>
+        <ul class="sh-list">{rv.evidence.map((e) => <li><a href={e.href} target="_blank" rel="noopener">{e.label}</a><span class="print-url"> {e.href}</span></li>)}</ul>
+        <p class="sh-status"><strong>{r.status}:</strong> {rv.status}</p>
+      </section>
+
+      <section class="sh-map" aria-labelledby="sh-map">
+        <h2 id="sh-map" class="sh-h mono">{s.mapping}</h2>
+        <div class="sh-scroll">
+          <table>
+            <thead><tr><th scope="col">{s.role}</th>{platforms.map((p) => <th scope="col">{platformLabel[p]}</th>)}</tr></thead>
+            <tbody>
+              {dg.nodes.map((n) => (
+                <tr><th scope="row">{n.role[lang]}</th>{platforms.map((p) => <td>{svcText(n.svc[p], lang)}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="sh-foot mono">
+        {r.source}: <a href={archPath(lang, slug)}>{caseUrl}</a>
+      </footer>
+    </article>
+
+    <p class="no-print sh-actions">
+      <button type="button" class="btn btn-ghost" data-print>{r.print}</button>
+      <a class="btn btn-ghost" href={archPath(lang, slug)}>← {r.back}</a>
+    </p>
+  </main>
+  <Footer lang={lang} />
+</Layout>
+
+<script>
+  document.querySelector<HTMLButtonElement>('[data-print]')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .rv { padding-top: 6.5rem; padding-bottom: 4rem; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.78rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .crumbs a { color: var(--accent-2); }
+  .sheet { max-width: 60rem; border: 1px solid var(--line-strong); border-radius: var(--r); padding: clamp(1.2rem, 3vw, 2.2rem); background: var(--surface); }
+  .sh-kicker { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  .sh-title { font-family: var(--display); font-size: clamp(1.6rem, 3.5vw, 2.3rem); letter-spacing: -0.02em; line-height: 1.15; margin: 0.4rem 0 0.6rem; }
+  .sh-meta { font-size: 0.78rem; color: var(--muted); }
+  .sh-meta a, .sh-foot a, .sh-list a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 0.18em; }
+  section { margin-top: 1.6rem; }
+  .sh-h { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; margin-bottom: 0.5rem; }
+  .sh-decision { font-size: 1.12rem; line-height: 1.55; color: var(--text); max-width: 68ch; }
+  .sh-alts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0.8rem; }
+  .sh-alts div { border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 1rem; }
+  .sh-alts dt { font-weight: 600; color: var(--text); margin-bottom: 0.3rem; }
+  .sh-alts dd { margin: 0; color: var(--text-2); line-height: 1.55; }
+  .sh-list { padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; color: var(--text-2); line-height: 1.55; max-width: 72ch; }
+  .sh-list li::marker { color: var(--accent); }
+  .sh-status { margin-top: 0.8rem; color: var(--text-2); }
+  .sh-foot { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.76rem; color: var(--muted); word-break: break-all; }
+  .sheet :global(code) { font-family: var(--mono); font-size: 0.86em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 0.05rem 0.35rem; }
+  .sh-actions { display: flex; gap: 0.6rem; margin-top: 1.4rem; flex-wrap: wrap; }
+  .print-url { display: none; }
+  .sh-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 640px; }
+  th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; color: var(--muted); }
+  tbody th { font-weight: 500; color: var(--text); white-space: nowrap; }
+  td { color: var(--text-2); }
+  tbody tr:last-child > * { border-bottom: 0; }
+
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    :global(.hdr), :global(.ftr), :global(.skip-link), :global(.no-print), .sh-actions, .crumbs { display: none !important; }
+    :global(html), :global(body) { background: #fff !important; }
+    .rv { padding: 0; max-width: none; }
+    .sheet { border: 0; padding: 0; max-width: none; background: #fff; }
+    .sheet, .sheet h1, .sh-decision, .sh-alts dt, .sh-alts dd, .sh-list, .sh-status, tbody th, td { color: #000 !important; }
+    .sh-kicker, .sh-h, .sh-meta, .sh-foot, thead th { color: #444 !important; }
+    .sheet a { color: #000 !important; }
+    .sheet :global(code) { background: none; border: 0; padding: 0; }
+    .sh-alts div, .sh-scroll { border-color: #bbb; }
+    .print-url { display: inline; font-size: 0.68rem; color: #444; word-break: break-all; }
+    section { break-inside: avoid; }
+    .sh-scroll { overflow: visible; border: 0; }
+    table { min-width: 0; table-layout: fixed; font-size: 0.68rem; }
+    th, td { padding: 0.3rem 0.4rem; border-color: #ccc; white-space: normal !important; word-break: break-word; }
+  }
+</style>
