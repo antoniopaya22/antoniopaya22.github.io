@@ -55,3 +55,13 @@ test('case and review sheet have no serious accessibility violations', async ({ 
     expect(serious.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   }
 });
+
+test('the index starts from questions and explains what validated means', async ({ page }) => {
+  for (const [path, n] of [['/arquitectura/', 3], ['/en/architecture/', 3]] as const) {
+    await page.goto(path);
+    await expect(page.locator('.rt')).toHaveCount(n);
+    await expect(page.locator('.mat')).toHaveCount(3);
+  }
+  await page.locator('.rt-steps a').first().click();
+  await expect(page).toHaveURL(/\/en\/architecture\/iam-keyless-ci\/$/);
+});
