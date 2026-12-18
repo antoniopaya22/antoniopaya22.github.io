@@ -122,6 +122,47 @@ savings:
   - "Cache secrets in the application or with the OpenBao agent instead of reading them on every request; per-call cost and latency drop together."
   - "Enable only the CloudTrail data events and Cloud Audit Logs Data Access logs you will actually look at (state buckets, secrets, sensitive data); turning them on for everything multiplies the volume."
   - "Move old audit logs to cold storage (S3 Glacier, Blob Storage archive tier, Cloud Storage Archive class) and keep only the investigation window in the SIEM."
+exercise:
+  question: "Two CI jobs, one identity each: which one may apply a change?"
+  setup: "A pull request runs `terraform plan` and posts the diff. After review and merge, a second job on `main` runs `terraform apply`. Both get cloud credentials from GitHub's OIDC token; no keys are stored anywhere."
+  decide:
+    - "The plan job: which token claims must the cloud check, and what may it write?"
+    - "The apply job: which claims, and what stops it from widening its own permissions?"
+    - "Which evidence would you ask for before approving the design?"
+  answer:
+    - "**Plan** trusts only `pull_request` tokens of this repository, checked by immutable owner and repository IDs, and only the plan workflow file. It reads the cloud and may write state lock files, nothing else."
+    - "**Apply** trusts only the protected `production` environment, from `apply.yml` on `main`. The environment requires reviewers and deploys from `main` only."
+    - "**Apply cannot widen itself.** A boundary denies changes to the CI identities and to their trust, and the bootstrap stack that creates them stays out of CI's reach."
+    - "**Evidence:** offline tests that assert each of these conditions, and a named reviewer for every change to the bootstrap stack."
+  platforms:
+    onprem: "OpenBao's `jwt` auth method checks the same claims through `bound_claims` (repository, branch, environment) on one role per job."
+    aws: "The role's trust policy checks `sub`, `job_workflow_ref` and `repository_id`; a permissions boundary boxes in apply and every role it creates."
+    azure: "In this stack the federated credential matches the subject string only. The branch and the reviewers come from the GitHub environment's protection rules, and a lock stops anyone adding new federated credentials."
+    gcp: "One CEL attribute condition on the provider checks repository, owner, event, branch and workflow, and maps each token to a CI role; tokens that map to none are refused."
+  test:
+    label: "aws/stack/tests/stack.tftest.hcl · apply_role_is_bound_to_branch_environment_and_workflow"
+    href: "https://github.com/antoniopaya22/cloud-reference-architectures/blob/main/architectures/iam-keyless-ci/aws/stack/tests/stack.tftest.hcl#L69-L88"
+  open: "The mocks prove that the trust policy says the right thing. They cannot prove that GitHub issues the claims you expect for your repository (after a rename or a transfer, or with a customised subject claim), or that the environment's protection rules are switched on. Only a real token exchange answers that."
+review:
+  decision: "Plan and apply use separate keyless identities. Plan only reads; apply is bound to a protected environment on `main` and cannot change its own trust or permissions."
+  alternatives:
+    - name: "One CI identity with write access"
+      tradeoff: "Simpler to set up, but any workflow that can get a token, including one triggered by a pull request, can change production."
+    - name: "Static keys stored as CI secrets"
+      tradeoff: "Works with any CI system, but leaves a long-lived secret to rotate, scope and eventually leak."
+  switchIf:
+    - "Your CI system cannot issue OIDC tokens: use short-lived credentials from a secrets manager rather than stored keys."
+    - "Your GitHub plan does not offer the environment protection rules you need on private repositories: bind apply to the branch and workflow in the cloud's trust, and require reviews on `main`."
+    - "Dozens of repositories deploy to the same account: move apply into one deployment repository instead of one apply identity per repository."
+  evidence:
+    - label: "AWS: offline tests of the trust and the boundary"
+      href: "https://github.com/antoniopaya22/cloud-reference-architectures/blob/main/architectures/iam-keyless-ci/aws/stack/tests/stack.tftest.hcl"
+    - label: "Azure: offline tests of the federated credentials and locks"
+      href: "https://github.com/antoniopaya22/cloud-reference-architectures/blob/main/architectures/iam-keyless-ci/azure/stack/tests/stack.tftest.hcl"
+    - label: "Google Cloud: offline tests of the attribute condition"
+      href: "https://github.com/antoniopaya22/cloud-reference-architectures/blob/main/architectures/iam-keyless-ci/gcp/stack/tests/stack.tftest.hcl"
+  status: "Validated offline with mock providers on AWS, Azure and Google Cloud. No live deployment recorded."
+  updated: "2026-12-18"
 ---
 
 ## When you need it

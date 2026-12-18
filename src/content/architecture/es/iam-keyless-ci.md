@@ -122,6 +122,47 @@ savings:
   - "Cachea los secretos en la aplicación o con el agente de OpenBao en lugar de leerlos en cada petición; el coste por llamada y la latencia bajan a la vez."
   - "Activa solo los eventos de datos de CloudTrail y los registros Data Access de Cloud Audit Logs que vayas a mirar (buckets de estado, secretos, datos sensibles); activarlos para todo multiplica el volumen."
   - "Mueve los logs de auditoría antiguos a almacenamiento frío (S3 Glacier, nivel de archivo de Blob Storage, clase Archive de Cloud Storage) y deja en el SIEM solo la ventana de investigación."
+exercise:
+  question: "Dos trabajos de CI, una identidad cada uno: ¿cuál puede aplicar un cambio?"
+  setup: "Una pull request ejecuta `terraform plan` y publica el diff. Tras la revisión y el merge, un segundo trabajo en `main` ejecuta `terraform apply`. Los dos obtienen credenciales de la nube con el token OIDC de GitHub; no hay claves guardadas en ningún sitio."
+  decide:
+    - "El trabajo de plan: ¿qué claims del token debe comprobar la nube y qué puede escribir?"
+    - "El trabajo de apply: ¿qué claims, y qué le impide ampliar sus propios permisos?"
+    - "¿Qué evidencia pedirías antes de aprobar el diseño?"
+  answer:
+    - "**Plan** confía solo en tokens `pull_request` de este repositorio, comprobados por los ID inmutables de propietario y repositorio, y solo en el fichero de workflow de plan. Lee la nube y puede escribir los ficheros de bloqueo del estado, nada más."
+    - "**Apply** confía solo en el entorno protegido `production`, desde `apply.yml` en `main`. El entorno exige revisores y solo despliega desde `main`."
+    - "**Apply no puede ampliarse.** Un límite le impide cambiar las identidades de CI y su confianza, y el stack de arranque que las crea queda fuera del alcance de la CI."
+    - "**Evidencia:** pruebas sin conexión que comprueban cada una de estas condiciones y un revisor con nombre para cada cambio en el stack de arranque."
+  platforms:
+    onprem: "El método `jwt` de OpenBao comprueba los mismos claims con `bound_claims` (repositorio, rama, entorno) en un rol por trabajo."
+    aws: "La política de confianza del rol comprueba `sub`, `job_workflow_ref` y `repository_id`; un permissions boundary encierra a apply y a todo rol que cree."
+    azure: "En este stack la credencial federada solo compara la cadena del sujeto. La rama y los revisores salen de las reglas de protección del entorno de GitHub, y un bloqueo impide añadir credenciales federadas nuevas."
+    gcp: "Una única condición CEL en el proveedor comprueba repositorio, propietario, evento, rama y workflow, y asigna a cada token un rol de CI; los tokens sin rol se rechazan."
+  test:
+    label: "aws/stack/tests/stack.tftest.hcl · apply_role_is_bound_to_branch_environment_and_workflow"
+    href: "https://github.com/antoniopaya22/cloud-reference-architectures/blob/main/architectures/iam-keyless-ci/aws/stack/tests/stack.tftest.hcl#L69-L88"
+  open: "Los proveedores simulados prueban que la política de confianza dice lo correcto. No pueden probar que GitHub emita los claims que esperas para tu repositorio (tras renombrarlo o transferirlo, o con un claim de sujeto personalizado), ni que las reglas de protección del entorno estén activadas. Eso solo lo responde un intercambio de token real."
+review:
+  decision: "Plan y apply usan identidades separadas y sin claves. Plan solo lee; apply está ligado a un entorno protegido en `main` y no puede cambiar su propia confianza ni sus permisos."
+  alternatives:
+    - name: "Una sola identidad de CI con escritura"
+      tradeoff: "Más sencilla de montar, pero cualquier workflow que obtenga un token, incluido uno lanzado por una pull request, puede cambiar producción."
+    - name: "Claves estáticas guardadas como secretos de CI"
+      tradeoff: "Funciona con cualquier sistema de CI, pero deja un secreto de larga duración que rotar, acotar y, tarde o temprano, filtrar."
+  switchIf:
+    - "Tu sistema de CI no puede emitir tokens OIDC: usa credenciales de corta duración de un gestor de secretos en lugar de claves guardadas."
+    - "Tu plan de GitHub no ofrece las reglas de protección de entornos que necesitas en repositorios privados: liga apply a la rama y al workflow en la confianza de la nube y exige revisiones en `main`."
+    - "Decenas de repositorios despliegan en la misma cuenta: lleva apply a un único repositorio de despliegue en vez de una identidad de apply por repositorio."
+  evidence:
+    - label: "AWS: pruebas sin conexión de la confianza y el límite"
+      href: "https://github.com/antoniopaya22/cloud-reference-architectures/blob/main/architectures/iam-keyless-ci/aws/stack/tests/stack.tftest.hcl"
+    - label: "Azure: pruebas sin conexión de las credenciales federadas y los bloqueos"
+      href: "https://github.com/antoniopaya22/cloud-reference-architectures/blob/main/architectures/iam-keyless-ci/azure/stack/tests/stack.tftest.hcl"
+    - label: "Google Cloud: pruebas sin conexión de la condición de atributos"
+      href: "https://github.com/antoniopaya22/cloud-reference-architectures/blob/main/architectures/iam-keyless-ci/gcp/stack/tests/stack.tftest.hcl"
+  status: "Validado sin conexión con proveedores simulados en AWS, Azure y Google Cloud. No consta ningún despliegue real."
+  updated: "2026-12-18"
 ---
 
 ## Cuándo lo necesitas

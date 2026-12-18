@@ -813,6 +813,14 @@ export const caseCategory: Record<string, Category> = {
 /** where the Terraform for each case lives */
 export const repoUrl = 'https://github.com/antoniopaya22/cloud-reference-architectures';
 
+/** Minimal inline Markdown for front-matter strings: escapes HTML, then renders `code` and **bold**. */
+export function inlineMd(text: string): string {
+  return text
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+}
+
 export interface Path { d: string; lx: number; ly: number; anchor: 'start' | 'middle' }
 
 /** Orthogonal route between two nodes plus a spot for its label */
@@ -879,6 +887,18 @@ export const archStrings = {
     guides: 'Guías',
     guideLabel: 'guía',
     repoAll: 'Repositorio con Terraform',
+    exercise: 'Ejercicio',
+    exDecide: 'Decide antes de leer',
+    exPredict: 'Anota tu respuesta y después ábrela.',
+    exAnswer: 'Ver la respuesta',
+    exPlatforms: 'Cómo se impone en cada plataforma',
+    exTest: 'Una prueba que puedes inspeccionar',
+    exOpen: 'Lo que estas pruebas no responden',
+    reviewLink: 'Hoja de revisión para una reunión de diseño',
+    review: { title: 'Hoja de revisión', decision: 'Decisión', alternatives: 'Alternativas consideradas', switchIf: 'Cambiaría de opción si…', evidence: 'Evidencia', status: 'Qué está comprobado', updated: 'Revisado el', print: 'Imprimir o guardar en PDF', back: 'Caso completo', source: 'Fuente' },
+    byline: 'Escrito y mantenido por',
+    invite: 'Si tu equipo está comparando estas alternativas, me interesa saber qué restricción ha cambiado vuestra decisión.',
+    contact: 'Cuéntamelo en LinkedIn',
   },
   en: {
     section: 'Architecture',
@@ -914,5 +934,17 @@ export const archStrings = {
     guides: 'Guides',
     guideLabel: 'guide',
     repoAll: 'Repository with Terraform',
+    exercise: 'Exercise',
+    exDecide: 'Decide before you read on',
+    exPredict: 'Write down your answer, then open it.',
+    exAnswer: 'Show the answer',
+    exPlatforms: 'How each platform enforces it',
+    exTest: 'A test you can inspect',
+    exOpen: 'What these tests cannot answer',
+    reviewLink: 'Review sheet for a design meeting',
+    review: { title: 'Review sheet', decision: 'Decision', alternatives: 'Alternatives considered', switchIf: 'I would switch if…', evidence: 'Evidence', status: 'What has been checked', updated: 'Reviewed on', print: 'Print or save as PDF', back: 'Full case', source: 'Source' },
+    byline: 'Written and maintained by',
+    invite: 'If your team is comparing these alternatives, I would like to hear which constraint changed your decision.',
+    contact: 'Tell me on LinkedIn',
   },
 } as const;

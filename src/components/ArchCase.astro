@@ -3,7 +3,9 @@ import { render } from 'astro:content';
 import ArchShell from './ArchShell.astro';
 import ArchDiagram from './ArchDiagram.astro';
 import { langPath, type Lang } from '../i18n/translations';
-import { archIndexPath, archPath, archSlug, archStrings, diagrams, getCases, platformLabel, platforms, repoUrl, svcText, type ArchCase as Case } from '../data/architecture';
+import { archIndexPath, archPath, archSlug, archStrings, diagrams, getCases, platformLabel, platforms, repoUrl, reviewPath, svcText, type ArchCase as Case } from '../data/architecture';
+import ArchExercise from './ArchExercise.astro';
+import { profiles } from '../data/site';
 import { siteUrl } from '../data/projects';
 
 interface Props { lang: Lang; item: Case; }
@@ -55,8 +57,12 @@ const title = `${d.title} — AWS, Azure, GCP ${lang === 'es' ? 'y' : 'and'} on-
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
         {s.repo} ↗
       </a>
+      {d.review && (
+        <a class="btn btn-ghost ac-repo ac-review" href={reviewPath(lang, slug)}>{s.reviewLink} →</a>
+      )}
       <nav class="toc mono" aria-label={s.toc}>
         <span>{s.toc}:</span>
+        {d.exercise && <a href="#ejercicio">{s.exercise}</a>}
         {d.tiers && <a href="#opciones">{s.tiers}</a>}
         {d.extensions && <a href="#ampliaciones">{s.extensions}</a>}
         {d.savings && <a href="#ahorro">{s.savings}</a>}
@@ -69,6 +75,8 @@ const title = `${d.title} — AWS, Azure, GCP ${lang === 'es' ? 'y' : 'and'} on-
       <h2 id="req-h" class="mini-h mono">{s.requirements}</h2>
       <ul>{d.requirements.map((r) => <li>{r}</li>)}</ul>
     </section>
+
+    {d.exercise && <ArchExercise lang={lang} exercise={d.exercise} />}
 
     <div class="pf-tabs mono" role="tablist" aria-label={s.platform}>
       {platforms.map((p, i) => (
@@ -175,6 +183,11 @@ const title = `${d.title} — AWS, Azure, GCP ${lang === 'es' ? 'y' : 'and'} on-
     </div>
 
     <p class="ac-disc">{s.disclaimer}</p>
+
+    <aside class="ac-sign" aria-label={s.byline}>
+      <p>{s.byline} <a href={profiles.find((p) => p.label === 'GitHub')!.href} rel="author">Antonio Payá González</a>.</p>
+      <p>{s.invite} <a href={profiles.find((p) => p.label === 'LinkedIn')!.href} target="_blank" rel="noopener">{s.contact} ↗</a></p>
+    </aside>
 
     <nav class="pn mono" aria-label={s.cases}>
       {prev ? <a href={archPath(lang, archSlug(prev))} class="pn-a"><span>← {s.prev}</span><strong>{prev.data.short}</strong></a> : <span></span>}
@@ -329,6 +342,9 @@ const title = `${d.title} — AWS, Azure, GCP ${lang === 'es' ? 'y' : 'and'} on-
   .ac-prose :global(li::marker) { color: var(--accent); }
   .ac-prose :global(code) { font-family: var(--mono); font-size: 0.88em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 0.05rem 0.35rem; }
 
+  .ac-sign { margin-top: 1.2rem; font-size: 0.92rem; color: var(--text-2); max-width: 72ch; display: flex; flex-direction: column; gap: 0.35rem; }
+  .ac-sign a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 0.18em; }
+  .ac-review { margin-left: 0.5rem; }
   .ac-disc { margin-top: 2rem; font-size: 0.88rem; color: var(--muted); border-left: 2px solid var(--line-strong); padding-left: 0.9rem; max-width: 72ch; }
 
   .pn { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }

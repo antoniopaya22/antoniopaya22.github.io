@@ -1,0 +1,67 @@
+---
+import { archStrings, inlineMd, platformLabel, platforms, type ArchCase as Case } from '../data/architecture';
+import type { Lang } from '../i18n/translations';
+
+interface Props { lang: Lang; exercise: NonNullable<Case['data']['exercise']>; }
+const { lang, exercise: ex } = Astro.props;
+const s = archStrings[lang];
+---
+
+<section class="ex card" id="ejercicio" aria-labelledby="ex-h">
+  <p class="mini-h mono">{s.exercise} · {s.exDecide}</p>
+  <h2 id="ex-h" class="ex-q">{ex.question}</h2>
+  <p class="ex-setup" set:html={inlineMd(ex.setup)} />
+  <ol class="ex-decide">{ex.decide.map((d) => <li set:html={inlineMd(d)} />)}</ol>
+  <p class="ex-predict mono">{s.exPredict}</p>
+  <details class="ex-answer">
+    <summary class="mono">{s.exAnswer}</summary>
+    <ul class="ex-list">{ex.answer.map((a) => <li set:html={inlineMd(a)} />)}</ul>
+    <h3 class="mini-h mono">{s.exPlatforms}</h3>
+    <dl class="ex-pf">
+      {platforms.map((p) => (
+        <div class={`ex-pf-row c-${p}`}>
+          <dt class="mono">{platformLabel[p]}</dt>
+          <dd set:html={inlineMd(ex.platforms[p])} />
+        </div>
+      ))}
+    </dl>
+    <h3 class="mini-h mono">{s.exTest}</h3>
+    <p><a class="ex-test mono" href={ex.test.href} target="_blank" rel="noopener">{ex.test.label} ↗</a></p>
+    <h3 class="mini-h mono">{s.exOpen}</h3>
+    <p class="ex-open" set:html={inlineMd(ex.open)} />
+  </details>
+</section>
+
+<style>
+  .ex { padding: 1.3rem 1.4rem; margin-bottom: 2rem; border-left: 3px solid var(--accent); }
+  .mini-h { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 0.7rem; font-weight: 500; }
+  .ex-q { font-family: var(--display); font-size: clamp(1.3rem, 2.6vw, 1.7rem); letter-spacing: -0.02em; line-height: 1.2; color: var(--text); margin-bottom: 0.8rem; }
+  .ex-setup { color: var(--text-2); line-height: 1.6; max-width: 72ch; margin-bottom: 0.9rem; }
+  .ex-decide { padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.4rem; color: var(--text); line-height: 1.5; max-width: 72ch; }
+  .ex-decide li::marker { color: var(--accent); font-family: var(--mono); }
+  .ex-predict { font-size: 0.8rem; color: var(--muted); margin: 1rem 0 0.6rem; }
+  .ex-answer summary { cursor: pointer; display: inline-block; font-size: 0.82rem; padding: 0.45rem 0.9rem; border-radius: 8px; border: 1px solid var(--accent); color: var(--accent); }
+  .ex-answer summary:hover, .ex-answer[open] summary { background: var(--accent); color: var(--on-accent); }
+  .ex-answer summary:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  .ex-answer[open] summary { margin-bottom: 1.1rem; }
+  .ex-answer h3 { margin-top: 1.3rem; }
+  .ex-list { padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.55rem; color: var(--text-2); line-height: 1.6; max-width: 72ch; }
+  .ex-list li::marker { color: var(--accent); }
+  .ex-pf { display: grid; gap: 0.35rem; }
+  .ex-pf-row { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.8rem; padding: 0.5rem 0.7rem; border-radius: 8px; transition: background-color 0.2s; }
+  .ex-pf-row dt { font-size: 0.78rem; color: var(--muted); padding-top: 0.15rem; }
+  .ex-pf-row dd { color: var(--text-2); line-height: 1.55; margin: 0; }
+  :global([data-platform='onprem']) .c-onprem,
+  :global([data-platform='aws']) .c-aws,
+  :global([data-platform='azure']) .c-azure,
+  :global([data-platform='gcp']) .c-gcp { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  :global([data-platform='onprem']) .c-onprem dt,
+  :global([data-platform='aws']) .c-aws dt,
+  :global([data-platform='azure']) .c-azure dt,
+  :global([data-platform='gcp']) .c-gcp dt { color: var(--accent); }
+  .ex-test { font-size: 0.82rem; color: var(--accent-2); word-break: break-word; }
+  .ex-open { color: var(--text-2); line-height: 1.6; max-width: 72ch; }
+  .ex :global(code) { font-family: var(--mono); font-size: 0.86em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 0.05rem 0.35rem; }
+  .ex :global(strong) { color: var(--text); }
+  @media (max-width: 560px) { .ex-pf-row { grid-template-columns: 1fr; gap: 0.2rem; } }
+</style>
