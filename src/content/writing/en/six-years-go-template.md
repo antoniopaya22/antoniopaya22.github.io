@@ -16,6 +16,11 @@ links:
     href: "https://antoniopaya22.github.io/go-rest-template/getting-started/two-projects/"
   - label: "Changelog"
     href: "https://github.com/antoniopaya22/go-rest-template/blob/main/CHANGELOG.md"
+syndication:
+  - label: "DEV"
+    href: "https://dev.to/antoniopaya22/six-years-maintaining-a-go-template-the-hard-part-was-deciding-what-to-delete-443a"
+  - label: "Medium"
+    href: "https://medium.com/@antonioalfa22/six-years-maintaining-a-go-template-the-hard-part-was-deciding-what-to-delete-2c4cb2d29638"
 ---
 
 I started [go-rest-template](https://github.com/antoniopaya22/go-rest-template) in July 2020 and tagged 1.0.0 that September, together with [an article in Spanish on Medium](https://medium.com/@antonioalfa22/creando-una-api-rest-lista-para-producci%C3%B3n-con-go-d4ae6af08a1f) on building a production-ready REST API in Go. It was the template I wished I had: Gin, GORM, Viper, Swagger and JWT, wired together and working.
