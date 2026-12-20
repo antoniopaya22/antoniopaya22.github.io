@@ -31,6 +31,7 @@ const graph = [
     keywords: d.tags.join(', '),
     author: { '@id': `${siteUrl}/#person` },
     isPartOf: { '@id': `${siteUrl}${writingIndexPath(lang)}#blog` },
+    ...(d.syndication.length > 0 && { sameAs: d.syndication.map((l) => l.href) }),
   },
 ];
 ---
@@ -61,6 +62,9 @@ const graph = [
           <h2 id="wp-links-h" class="mono">{s.related}</h2>
           <ul>{d.links.map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a></li>)}</ul>
         </aside>
+      )}
+      {d.syndication.length > 0 && (
+        <p class="wp-synd mono">{s.alsoOn} {d.syndication.map((l, i) => <>{i > 0 && ' · '}<a href={l.href} rel="syndication noopener" target="_blank">{l.label}</a></>)}</p>
       )}
       <p class="wp-sign">{s.byline} <a href={profiles.find((p) => p.label === 'GitHub')!.href} rel="author">Antonio Payá González</a>.</p>
     </article>
@@ -100,6 +104,8 @@ const graph = [
   .wp-links h2 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; margin-bottom: 0.6rem; }
   .wp-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
   .wp-links a { color: var(--accent-2); }
+  .wp-synd { margin-top: 1.6rem; font-size: 0.8rem; color: var(--muted); }
+  .wp-synd a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 0.18em; }
   .wp-sign { margin-top: 1.6rem; color: var(--text-2); }
   .wp-sign a, .wp-back a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 0.18em; }
   .wp-back { margin-top: 2.4rem; font-size: 0.85rem; }

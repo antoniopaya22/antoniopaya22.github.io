@@ -160,6 +160,8 @@ const writing = defineCollection({
     tags: z.array(z.string()).max(5),
     /** code, pull requests or releases the piece is about */
     links: z.array(link).max(6).default([]),
+    /** copies of the piece published elsewhere, each with a canonical link back here */
+    syndication: z.array(link).max(4).default([]),
   }),
 });
 

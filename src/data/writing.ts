@@ -36,6 +36,7 @@ export const writingStrings = {
     related: 'Código y enlaces',
     back: 'Todos los escritos',
     byline: 'Escrito por',
+    alsoOn: 'También publicado en',
   },
   en: {
     section: 'Writing',
@@ -48,5 +49,6 @@ export const writingStrings = {
     related: 'Code and links',
     back: 'All writing',
     byline: 'Written by',
+    alsoOn: 'Also published on',
   },
 } as const;
