@@ -1,0 +1,13 @@
+---
+import PaperPage from '../../../components/PaperPage.astro';
+import { getPapers, paperSlug, type Paper } from '../../../data/papers';
+
+export async function getStaticPaths() {
+  return (await getPapers('en')).map((paper) => ({ params: { slug: paperSlug(paper) }, props: { paper } }));
+}
+
+interface Props { paper: Paper; }
+const { paper } = Astro.props;
+---
+
+<PaperPage lang="en" paper={paper} />

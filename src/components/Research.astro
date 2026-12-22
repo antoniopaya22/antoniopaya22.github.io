@@ -2,6 +2,7 @@
 import { t, ids, type Lang } from '../i18n/translations';
 import { profiles, site } from '../data/site';
 import { getPublications } from '../data/scholarly';
+import { getPapers, paperByDoi, paperPath, paperSlug } from '../data/papers';
 import SectionHead from './SectionHead.astro';
 
 interface Props { lang?: Lang; }
@@ -11,6 +12,12 @@ const i = t(lang);
 const id = ids(lang);
 const s = i.sections.research;
 const publications = await getPublications();
+const withPage = new Set((await getPapers(lang)).map(paperSlug));
+/** the paper's own page when it has one, otherwise the publisher's */
+const pageOf = (doi: string) => {
+  const slug = paperByDoi(doi)?.slug;
+  return slug && withPage.has(slug) ? paperPath(lang, slug) : undefined;
+};
 const cites = (n: number) => (lang === 'es' ? (n === 1 ? 'cita' : 'citas') : n === 1 ? 'citation' : 'citations');
 const scholarlyLd = publications.map((p) => ({
   '@context': 'https://schema.org',
@@ -53,7 +60,7 @@ const academic = profiles.filter((p) => ['Google Scholar', 'ORCID', 'ResearchGat
     <ol class="pubs">
       {publications.map((p, idx) => (
         <li class="reveal" style={`--d: ${idx * 0.05}s`}>
-          <a class="pub card" href={p.url} target="_blank" rel="noopener noreferrer">
+          <a class="pub card" {...(pageOf(p.doi) ? { href: pageOf(p.doi) } : { href: p.url, target: '_blank', rel: 'noopener noreferrer' })}>
             <span class="pub-year mono">{p.year}</span>
             <span class="pub-body">
               <span class="pub-title">{p.title}</span>

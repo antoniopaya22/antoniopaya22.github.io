@@ -158,6 +158,20 @@ test.describe('project pages', () => {
   });
 });
 
+test('a paper page explains the paper, cites it and pairs with its translation', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto('/');
+  await page.locator('#investigacion a.pub[href="/investigacion/apollon/"]').click();
+  await expect(page.locator('h1')).toContainText('Apollon: A robust defense system');
+  await expect(page.locator('meta[name="citation_doi"]')).toHaveAttribute('content', '10.1016/j.cose.2023.103546');
+  await expect(page.locator('meta[name="citation_author"]')).toHaveCount(4);
+  await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', 'https://antoniopaya22.github.io/en/research/apollon/');
+  await expect(page.locator('[data-cite^="@article"]')).toHaveCount(1);
+  await page.goto('/en/research/apollon/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  expect(errors).toEqual([]);
+});
+
 test('the home shows the picture of the project under the pointer or the focus', async ({ page }) => {
   await page.goto('/');
   const row = (n: number) => page.locator('#proyectos .row').nth(n);

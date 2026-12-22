@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 
 const SITE = 'https://antoniopaya22.github.io';
 // project, writing and architecture pages live under a translated segment, so the i18n option cannot pair them
-const translated = [['proyectos', 'projects'], ['blog', 'writing'], ['arquitectura/guias', 'architecture/guides'], ['arquitectura', 'architecture']];
+const translated = [['proyectos', 'projects'], ['investigacion', 'research'], ['blog', 'writing'], ['arquitectura/guias', 'architecture/guides'], ['arquitectura', 'architecture']];
 const projectPair = (url) => {
   for (const [es, en] of translated) {
     const m = url.match(new RegExp(`^https://[^/]+/(?:${es}|en/${en})/(.*)$`));

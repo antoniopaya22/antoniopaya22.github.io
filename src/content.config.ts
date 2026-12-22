@@ -167,4 +167,31 @@ const writing = defineCollection({
   }),
 });
 
-export const collections = { projects, architecture, guides, writing };
+/**
+ * One Markdown file per published paper and language, in plain words:
+ *   src/content/papers/es/<slug>.md  →  /investigacion/<slug>/
+ *   src/content/papers/en/<slug>.md  →  /en/research/<slug>/
+ * Title, authors, journal and results live in src/data/papers.ts (shared by both languages).
+ * The body holds the problem and the idea; results and limits come after it.
+ */
+const papers = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/papers' }),
+  schema: z.object({
+    /** short name for breadcrumbs and search */
+    short: z.string(),
+    seoTitle: z.string().max(65),
+    description: z.string().max(160),
+    /** the paper in one or two sentences, for somebody outside the field */
+    summary: z.string(),
+    results: z.object({
+      intro: z.string(),
+      /** what each chart shows; the values are in papers.ts */
+      measure: z.string().optional(),
+      /** what the results cost or leave out */
+      after: z.string(),
+    }),
+    limits: z.array(z.string()).min(1).max(4),
+  }),
+});
+
+export const collections = { papers, projects, architecture, guides, writing };
