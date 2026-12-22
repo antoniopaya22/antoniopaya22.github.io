@@ -18,7 +18,7 @@ links:
   - { label: "Features (Spanish)", href: "https://sueldia.vercel.app/caracteristicas" }
   - { label: "Pricing (Spanish)", href: "https://sueldia.vercel.app/precios" }
   - { label: "Source code", href: "https://github.com/antoniopaya22/SueldIA" }
-order: 8
+order: 9
 ---
 
 ## The problem

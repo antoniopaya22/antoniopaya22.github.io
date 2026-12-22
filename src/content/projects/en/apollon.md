@@ -19,7 +19,7 @@ links:
   - { label: "How Apollon works", href: "https://antoniopaya22.github.io/apollon/guide/how-it-works/" }
   - { label: "Reproducing the paper", href: "https://antoniopaya22.github.io/apollon/experiments/reproduce/" }
   - { label: "Citing Apollon", href: "https://antoniopaya22.github.io/apollon/about/citation/" }
-order: 3
+order: 4
 ---
 
 ## The problem

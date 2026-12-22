@@ -19,7 +19,7 @@ links:
   - { label: "El certificado", href: "https://antoniopaya22.github.io/proteus/es/concepts/certificate/" }
   - { label: "Reproducir los experimentos", href: "https://antoniopaya22.github.io/proteus/es/guide/reproduce/" }
   - { label: "Cómo citar Proteus", href: "https://antoniopaya22.github.io/proteus/es/about/citation/" }
-order: 2
+order: 3
 ---
 
 ## El problema
