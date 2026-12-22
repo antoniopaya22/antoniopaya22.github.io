@@ -69,7 +69,7 @@ const academic = profiles.filter((p) => ['Google Scholar', 'ORCID', 'ResearchGat
                 <span class="pub-tags">{p.tags.map((tag) => <span class="chip">{tag}</span>)}</span>
               </span>
             </span>
-            <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={pageOf(p.doi) ? 'M5 12h14M13 6l6 6-6 6' : 'M7 17 17 7M8 7h9v9'}/></svg>
           </a>
         </li>
       ))}

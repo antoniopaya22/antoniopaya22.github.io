@@ -4,11 +4,11 @@ seoTitle: "Apollon: proteger un IDS del aprendizaje automático adversario"
 description: "El artículo de Apollon explicado: por qué se puede engañar a un detector de intrusiones con IA, cómo lo evita y qué resultados obtuvo."
 summary: Un detector de intrusiones con inteligencia artificial se puede engañar a base de probar. Apollon lo dificulta cambiando de modelo en cada respuesta.
 results:
-  intro: Se atacó a cada clasificador por separado, y también a Apollon, con dos técnicas que solo necesitan hacer consultas. Los gráficos muestran cuántos ataques ya retocados siguió detectando cada uno.
+  intro: Se atacó a cada clasificador por separado, y también a Apollon, con tres técnicas. ZOO y HopSkipJump solo necesitan hacer consultas; W-GAN usa una red generativa para fabricar el tráfico. Los gráficos muestran cuántos ataques ya retocados siguió detectando cada uno.
   measure: Ataques detectados (%)
   after: Esa resistencia tiene un precio en el tráfico normal. Con el conjunto de datos CIC-IDS2017 y sin nadie intentando engañarlo, Apollon acierta el 97,4 % de las veces; el mejor clasificador por separado, un Random Forest, el 99,96 %. Al repartir las respuestas, a veces contesta un modelo peor.
 limits:
-  - Con HopSkipJump se siguen colando casi la mitad de los ataques. Son muchos menos que con un solo clasificador, pero no es una garantía.
+  - Con HopSkipJump y W-GAN se cuela todavía cerca de la mitad de los ataques. Son muchos menos que con un solo clasificador, pero no es una garantía.
   - Las pruebas usan datos públicos de laboratorio, no tráfico de una red en producción.
   - No demuestra cuánto resiste, solo lo mide frente a ataques concretos. Esa pregunta la aborda el trabajo siguiente, [Proteus](/proyectos/proteus/).
 ---

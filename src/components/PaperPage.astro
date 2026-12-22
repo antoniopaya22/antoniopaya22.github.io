@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import { altLang, ids, langPath, type Lang } from '../i18n/translations';
-import { apa, bibtex, paperPath, papers, paperSlug, paperStrings, type Paper } from '../data/papers';
+import { apa, bibtex, yearOf, paperPath, papers, paperSlug, paperStrings, type Paper } from '../data/papers';
 import { projectPath, siteUrl } from '../data/projects';
 import { getPublications } from '../data/scholarly';
 
@@ -23,7 +23,12 @@ const citations = (await getPublications()).find((p) => p.doi === m.doi)?.citati
 const pageUrl = `${siteUrl}${paperPath(lang, slug)}`;
 const altPath = paperPath(other, slug);
 const researchPath = `${langPath(lang, base)}#${ids(lang).research}`;
-const num = new Intl.NumberFormat(lang === 'es' ? 'es-ES' : 'en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const j = m.journal;
+const where = j ? j.name : m.publisher;
+// one decimal everywhere, unless every value is whole
+const decimals = m.charts?.some((c) => c.rows.some((r) => !Number.isInteger(r.value))) ? 1 : 0;
+const num = new Intl.NumberFormat(lang === 'es' ? 'es-ES' : 'en-GB', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+const name = (n: string) => s.names[n] ?? n;
 /** the front matter only uses links and plain text */
 const inline = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
 const quotes = [{ label: 'APA', text: apa(m) }, { label: 'BibTeX', text: bibtex(m) }];
@@ -57,8 +62,10 @@ const graph = [
     datePublished: m.date.replace('/', '-'),
     isAccessibleForFree: true,
     inLanguage: 'en',
-    isPartOf: { '@type': 'PublicationVolume', volumeNumber: m.volume, isPartOf: { '@type': 'Periodical', name: m.journal, issn: m.issn } },
-    author: m.authors.map((a) => (a.family === 'Payá'
+    ...(j
+      ? { isPartOf: { '@type': 'PublicationVolume', volumeNumber: j.volume, isPartOf: { '@type': 'Periodical', name: j.name, issn: j.issn } } }
+      : { creativeWorkStatus: 'Preprint', publisher: { '@type': 'Organization', name: m.publisher } }),
+    author: m.authors.map((a) => (a.given === 'Antonio'
       ? { '@id': `${siteUrl}/#person` }
       : { '@type': 'Person', name: `${a.given} ${a.family}`, ...(a.orcid && { sameAs: `https://orcid.org/${a.orcid}` }) })),
   },
@@ -71,10 +78,16 @@ const graph = [
     <meta name="citation_title" content={m.title} />
     {m.authors.map((a) => <meta name="citation_author" content={`${a.family}, ${a.given}`} />)}
     <meta name="citation_publication_date" content={m.date} />
-    <meta name="citation_journal_title" content={m.journal} />
-    <meta name="citation_issn" content={m.issn} />
-    <meta name="citation_volume" content={m.volume} />
-    <meta name="citation_firstpage" content={m.pages.split('–')[0]} />
+    {j && (
+      <>
+        <meta name="citation_journal_title" content={j.name} />
+        <meta name="citation_issn" content={j.issn} />
+        <meta name="citation_volume" content={j.volume} />
+        {j.issue && <meta name="citation_issue" content={j.issue} />}
+        <meta name="citation_firstpage" content={j.pages.split('–')[0]} />
+        {j.pages.includes('–') && <meta name="citation_lastpage" content={j.pages.split('–')[1]} />}
+      </>
+    )}
     <meta name="citation_publisher" content={m.publisher} />
     <meta name="citation_doi" content={m.doi} />
     <meta name="citation_language" content="en" />
@@ -90,7 +103,7 @@ const graph = [
     </nav>
 
     <header class="pp-head">
-      <p class="pp-meta mono"><span class="kind">{s.kind}</span><span>{m.journal}, {m.date.slice(0, 4)}</span></p>
+      <p class="pp-meta mono"><span class="kind">{j ? s.kind : s.preprint}</span><span>{where}, {yearOf(m)}</span></p>
       <h1 class="pp-title" lang="en">{m.title}</h1>
       <p class="pp-sum">{d.summary}</p>
       <div class="pp-actions">
@@ -105,17 +118,17 @@ const graph = [
         <Content />
 
         <h2>{s.results}</h2>
-        <p set:html={inline(d.results.intro)} />
+        {d.results.intro && <p set:html={inline(d.results.intro)} />}
         {m.charts && (
-          <div class="charts">
+          <div class:list={['charts', { tight: m.charts.length === 3 && m.charts[0].rows.length === 2 }]}>
             {m.charts.map((c) => (
               <table class="chart">
-                <caption>{c.title}<span>{d.results.measure}</span></caption>
+                <caption>{name(c.title)}<span>{d.results.measure}</span></caption>
                 <tbody>
                   {c.rows.map((r) => (
                     <tr class:list={{ own: r.own }}>
-                      <th scope="row">{s.names[r.name] ?? r.name}</th>
-                      <td><span class="bar" style={`--v: ${r.value}%`} aria-hidden="true"></span><span class="val">{num.format(r.value)}</span></td>
+                      <th scope="row">{name(r.name)}</th>
+                      <td><span class="bar" style={`--v: ${(r.value / (c.max ?? 100)) * 100}%`} aria-hidden="true"></span><span class="val">{num.format(r.value)}</span></td>
                     </tr>
                   ))}
                 </tbody>
@@ -146,10 +159,10 @@ const graph = [
           <div><dt>{s.authors}</dt><dd>{m.authors.map((a) => (
             <span class="who">{a.orcid ? <a href={`https://orcid.org/${a.orcid}`} target="_blank" rel="noopener">{a.given} {a.family}</a> : `${a.given} ${a.family}`}</span>
           ))}</dd></div>
-          <div><dt>{s.journal}</dt><dd>{m.journal}, vol. {m.volume} ({m.publisher})</dd></div>
+          <div><dt>{s.journal}</dt><dd>{j ? `${j.name}, vol. ${j.volume} (${m.publisher})` : m.publisher}</dd></div>
           {citations > 0 && <div><dt>{s.cited}</dt><dd>{citations} <span class="dim">{s.citedNote}</span></dd></div>}
           <div><dt>DOI</dt><dd><a href={`https://doi.org/${m.doi}`} target="_blank" rel="noopener">{m.doi}</a></dd></div>
-          <div><dt>{s.license}</dt><dd>{m.license}</dd></div>
+          {m.license && <div><dt>{s.license}</dt><dd>{m.license}{m.accepted && <span class="dim"> ({s.accepted})</span>}</dd></div>}
         </dl>
         {m.project && (
           <a class="card soft" href={projectPath(lang, m.project)}>
@@ -197,6 +210,8 @@ const graph = [
   .bar { flex: 0 0 auto; width: var(--v); height: 0.8rem; border-radius: 0 4px 4px 0; background: var(--muted); opacity: 0.55; }
   .own .bar { background: var(--accent); opacity: 1; }
   .val { font-variant-numeric: tabular-nums; color: var(--text-2); }
+  .charts.tight { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tight .chart th { width: 4.5rem; }
   .own th, .own .val { color: var(--text); font-weight: 600; }
   .src { font-size: var(--t-s); }
 
@@ -225,7 +240,7 @@ const graph = [
     .pp-body { grid-template-columns: minmax(0, 1fr); }
     .pp-side { position: static; }
   }
-  @media (max-width: 640px) { .charts { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .charts, .charts.tight { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <script>

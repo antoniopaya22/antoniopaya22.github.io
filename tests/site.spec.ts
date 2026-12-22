@@ -167,6 +167,8 @@ test('a paper page explains the paper, cites it and pairs with its translation',
   await expect(page.locator('meta[name="citation_author"]')).toHaveCount(4);
   await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', 'https://antoniopaya22.github.io/en/research/apollon/');
   await expect(page.locator('[data-cite^="@article"]')).toHaveCount(1);
+  await page.goto('/');
+  await expect(page.locator('#investigacion a.pub[href^="/investigacion/"]')).toHaveCount(5);
   await page.goto('/en/research/apollon/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   expect(errors).toEqual([]);

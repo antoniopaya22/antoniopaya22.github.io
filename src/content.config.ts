@@ -184,7 +184,8 @@ const papers = defineCollection({
     /** the paper in one or two sentences, for somebody outside the field */
     summary: z.string(),
     results: z.object({
-      intro: z.string(),
+      /** introduces the charts */
+      intro: z.string().optional(),
       /** what each chart shows; the values are in papers.ts */
       measure: z.string().optional(),
       /** what the results cost or leave out */
