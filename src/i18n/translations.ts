@@ -85,10 +85,10 @@ export const translations = {
 
     sections: {
       about: { n: '01', file: 'perfil.md', title: 'Perfil', desc: 'Entre la industria, la universidad y la investigación.' },
-      experience: { n: '02', file: 'git log --graph', title: 'Experiencia', desc: 'Más de 8 años en arquitectura de software, investigación y docencia.' },
-      teaching: { n: '03', file: 'docencia.yaml', title: 'Docencia', desc: 'Profesor en UNIR desde septiembre de 2026, en titulaciones oficiales de grado y máster.' },
-      projects: { n: '04', file: 'repos/', title: 'Proyectos', desc: 'Código abierto: plantillas usadas por la comunidad e implementaciones de mi investigación.' },
-      research: { n: '05', file: 'publicaciones.bib', title: 'Investigación', desc: '4 artículos en revistas internacionales JCR y 1 preprint, como primer autor.' },
+      experience: { n: '04', file: 'git log --graph', title: 'Experiencia', desc: 'Más de 8 años en arquitectura de software, investigación y docencia.' },
+      teaching: { n: '05', file: 'docencia.yaml', title: 'Docencia', desc: 'Profesor en UNIR desde septiembre de 2026, en titulaciones oficiales de grado y máster.' },
+      projects: { n: '02', file: 'repos/', title: 'Proyectos', desc: 'Código abierto: plantillas usadas por la comunidad e implementaciones de mi investigación.' },
+      research: { n: '03', file: 'publicaciones.bib', title: 'Investigación', desc: '4 artículos en revistas internacionales JCR y 1 preprint, como primer autor.' },
       education: { n: '06', file: 'formacion.json', title: 'Formación', desc: 'Del grado al doctorado, con 8 matrículas de honor.' },
       skills: { n: '07', file: 'stack/', title: 'Competencias', desc: 'Stack técnico con el que diseño, construyo y despliego.' },
       awards: { n: '08', file: 'premios.txt', title: 'Premios', desc: 'Hackathons, competiciones y festivales internacionales.' },
@@ -402,10 +402,10 @@ export const translations = {
 
     sections: {
       about: { n: '01', file: 'profile.md', title: 'Profile', desc: 'Between industry, academia and research.' },
-      experience: { n: '02', file: 'git log --graph', title: 'Experience', desc: 'Over 8 years in software architecture, research and teaching.' },
-      teaching: { n: '03', file: 'teaching.yaml', title: 'Teaching', desc: "Professor at UNIR since September 2026, in official bachelor's and master's degrees." },
-      projects: { n: '04', file: 'repos/', title: 'Projects', desc: 'Open source: community-used templates and implementations of my research.' },
-      research: { n: '05', file: 'publications.bib', title: 'Research', desc: '4 articles in international JCR journals and 1 preprint, all as first author.' },
+      experience: { n: '04', file: 'git log --graph', title: 'Experience', desc: 'Over 8 years in software architecture, research and teaching.' },
+      teaching: { n: '05', file: 'teaching.yaml', title: 'Teaching', desc: "Professor at UNIR since September 2026, in official bachelor's and master's degrees." },
+      projects: { n: '02', file: 'repos/', title: 'Projects', desc: 'Open source: community-used templates and implementations of my research.' },
+      research: { n: '03', file: 'publications.bib', title: 'Research', desc: '4 articles in international JCR journals and 1 preprint, all as first author.' },
       education: { n: '06', file: 'education.json', title: 'Education', desc: "From bachelor's to PhD, with 8 distinctions." },
       skills: { n: '07', file: 'stack/', title: 'Skills', desc: 'The stack I design, build and ship with.' },
       awards: { n: '08', file: 'awards.txt', title: 'Awards', desc: 'Hackathons, competitions and international festivals.' },
@@ -665,7 +665,7 @@ export const sectionIds = {
 export type SectionKey = keyof typeof sectionIds.es;
 
 /** Sections shown in the main navigation, in order */
-export const navSections: SectionKey[] = ['about', 'experience', 'teaching', 'projects', 'research', 'education', 'skills', 'awards', 'contact'];
+export const navSections: SectionKey[] = ['about', 'projects', 'research', 'experience', 'teaching', 'education', 'skills', 'awards', 'contact'];
 
 export function t(lang: Lang) {
   return translations[lang];
