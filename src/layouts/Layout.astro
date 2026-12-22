@@ -3,6 +3,7 @@ import '@fontsource-variable/bricolage-grotesque/opsz.css';
 import '@fontsource-variable/geist';
 import '@fontsource-variable/jetbrains-mono';
 import { createHash } from 'node:crypto';
+import { feedPath } from '../data/feed';
 import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
 import sansFont from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 
@@ -173,6 +174,7 @@ const jsonLd = {
 
     <!-- Canonical & Hreflang -->
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="alternate" type="application/rss+xml" title={lang === 'es' ? 'Escritos de Antonio Payá González' : 'Writing by Antonio Payá González'} href={feedPath(lang)} />
     {hasAlternate && (
       <>
         <link rel="alternate" hreflang={lang} href={canonicalUrl} />

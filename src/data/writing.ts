@@ -37,6 +37,7 @@ export const writingStrings = {
     back: 'Todos los escritos',
     byline: 'Escrito por',
     alsoOn: 'También publicado en',
+    feed: 'Suscribirse por RSS',
   },
   en: {
     section: 'Writing',
@@ -50,5 +51,6 @@ export const writingStrings = {
     back: 'All writing',
     byline: 'Written by',
     alsoOn: 'Also published on',
+    feed: 'Subscribe via RSS',
   },
 } as const;

@@ -42,3 +42,15 @@ test('writing pages have no serious accessibility violations', async ({ page }) 
     expect(serious.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   }
 });
+
+test('each language has an RSS feed linked from its pages', async ({ page, request }) => {
+  for (const [path, feed, piece] of [['/escritos/', '/rss.xml', '/escritos/six-years-go-template/'], ['/en/writing/', '/en/rss.xml', '/en/writing/six-years-go-template/']]) {
+    await page.goto(path);
+    await expect(page.locator('link[type="application/rss+xml"]')).toHaveAttribute('href', feed);
+    const res = await request.get(feed);
+    expect(res.ok()).toBe(true);
+    const xml = await res.text();
+    expect(xml.match(/<item>/g)).toHaveLength(3);
+    expect(xml).toContain(`https://antoniopaya22.github.io${piece}`);
+  }
+});
