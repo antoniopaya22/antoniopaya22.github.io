@@ -34,7 +34,7 @@ const levels = ['PhD', 'MSc', 'BSc'];
                 <ul>{d.honors.map((h) => <li>{h}</li>)}</ul>
               </details>
             ) : (
-              <p class="honors-inline">{i.education.honorsLabel}: {d.honors.join(', ')}</p>
+              <p class="honors-inline">{d.honors.length === 1 ? i.education.honorLabel : i.education.honorsLabel}: {d.honors.join(', ')}</p>
             )
           )}
           </div>

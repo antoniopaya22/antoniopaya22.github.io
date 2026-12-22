@@ -5,6 +5,7 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import { altLang, langPath, type Lang } from '../i18n/translations';
 import { getProjects, projectPath, projectsIndexPath, projectStrings, siteUrl, slugOf, type Project } from '../data/projects';
+import { projectShot } from '../data/shots';
 
 interface Props { lang: Lang; project: Project; }
 const { lang, project } = Astro.props;
@@ -15,6 +16,7 @@ const slug = slugOf(project);
 const other = altLang(lang);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const { Content } = await render(project);
+const shot = projectShot(slug, lang);
 
 const pageUrl = `${siteUrl}${projectPath(lang, slug)}`;
 const altPath = projectPath(other, slug);
@@ -91,6 +93,7 @@ const graph = [
     </nav>
 
     <header class="pj-head">
+      <div>
       <p class="pj-meta mono">
         <span class={`kind kind-${d.kind}`}>{s.kind[d.kind]}</span>
         <span>{d.status}</span>
@@ -108,6 +111,8 @@ const graph = [
         {d.repo && <a class="btn btn-ghost" href={d.repo} target="_blank" rel="noopener noreferrer">{s.repo} ↗</a>}
         {d.paper && <a class="btn btn-ghost" href={d.paper} target="_blank" rel="noopener noreferrer">{s.paper} ↗</a>}
       </div>
+      </div>
+      {shot && <img class="pj-shot" src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} decoding="async" />}
     </header>
 
     {d.facts.length > 0 && (
@@ -175,7 +180,9 @@ const graph = [
   .crumbs a:hover { color: var(--accent); }
   .crumbs [aria-current] { color: var(--text-2); }
 
-  .pj-head { max-width: 62rem; margin-bottom: 2.5rem; }
+  .pj-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3rem); align-items: center; margin-bottom: 2.5rem; }
+  .pj-shot { width: 100%; height: auto; border-radius: var(--r); border: 1px solid var(--line-strong); box-shadow: var(--shadow); }
+  @media (max-width: 960px) { .pj-head { grid-template-columns: minmax(0, 1fr); } }
   .pj-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; font-size: var(--t-xs); color: var(--muted); margin-bottom: 1rem; }
   .kind { padding: 0.15rem 0.55rem; border-radius: var(--r-s); border: 1px solid currentColor; }
   .kind-research { color: var(--text-2); }
@@ -185,8 +192,8 @@ const graph = [
   .pj-title {
     font-family: var(--display);
     font-weight: 700;
-    font-size: var(--t-3xl);
-    line-height: 0.98;
+    font-size: var(--t-2xl);
+    line-height: 1;
     letter-spacing: -0.035em;
     overflow-wrap: anywhere;
   }

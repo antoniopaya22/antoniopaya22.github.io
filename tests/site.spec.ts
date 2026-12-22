@@ -158,6 +158,18 @@ test.describe('project pages', () => {
   });
 });
 
+test('the home shows the picture of the project under the pointer or the focus', async ({ page }) => {
+  await page.goto('/');
+  const row = (n: number) => page.locator('#proyectos .row').nth(n);
+  const shown = page.locator('#proyectos .shot.on');
+  await expect(page.locator('#proyectos .shot')).toHaveCount(await page.locator('#proyectos .row').count());
+  await row(2).hover();
+  await expect(shown).toHaveCount(1);
+  await expect(shown.locator('img')).toHaveAttribute('src', /projects\/palimpsesto\.webp$/);
+  await row(4).locator('a').first().focus();
+  await expect(shown.locator('img')).toHaveAttribute('src', /projects\/secure-sdp\.webp$/);
+});
+
 test.describe('architecture', () => {
   test('platform tabs switch the diagram, notes and table', async ({ page }) => {
     const errors = trackErrors(page);

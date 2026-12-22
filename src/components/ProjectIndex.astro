@@ -4,6 +4,7 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import { altLang, langPath, type Lang } from '../i18n/translations';
 import { getProjects, projectPath, projectsIndexPath, projectStrings, siteUrl, slugOf } from '../data/projects';
+import { projectShot } from '../data/shots';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -50,9 +51,12 @@ const graph = [
     <p class="pi-lead">{s.indexLead}</p>
 
     <ul class="pi-list">
-      {projects.map((p) => (
+      {projects.map((p, idx) => {
+        const shot = projectShot(slugOf(p), lang);
+        return (
         <li>
           <a class="pi-card card" href={projectPath(lang, slugOf(p))}>
+            {shot && <img class="pi-img" src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading={idx < 2 ? 'eager' : 'lazy'} decoding="async" />}
             <span class="pi-meta mono">
               <span class={`kind kind-${p.data.kind}`}>{s.kind[p.data.kind]}</span>
               <span>{p.data.year}</span>
@@ -63,7 +67,8 @@ const graph = [
             <span class="pi-go mono">{s.open} →</span>
           </a>
         </li>
-      ))}
+        );
+      })}
     </ul>
   </main>
   <Footer lang={lang} />
@@ -80,6 +85,7 @@ const graph = [
   .pi-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .pi-list li { display: flex; }
   .pi-card { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.4rem 1.5rem; width: 100%; }
+  .pi-img { width: calc(100% + 3rem); max-width: none; height: auto; aspect-ratio: 1.9; object-fit: cover; object-position: 50% 0; margin: -1.4rem -1.5rem 0.6rem; border-bottom: 1px solid var(--line); }
   .pi-card:hover { transform: translateY(-4px); }
   .pi-meta { display: flex; gap: 0.9rem; align-items: center; font-size: var(--t-xs); color: var(--muted); }
   .kind { padding: 0.15rem 0.55rem; border-radius: var(--r-s); border: 1px solid currentColor; }

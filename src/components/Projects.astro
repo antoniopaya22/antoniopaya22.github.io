@@ -2,7 +2,7 @@
 import { t, ids, type Lang } from '../i18n/translations';
 import { getFeaturedRepos } from '../data/github';
 import SectionHead from './SectionHead.astro';
-import ArchDiagram from './ArchDiagram.astro';
+import { projectShot } from '../data/shots';
 import { projectPath, projectSlugs, projectsIndexPath, projectStrings } from '../data/projects';
 import { archIndexPath } from '../data/architecture';
 import { writingIndexPath } from '../data/writing';
@@ -29,14 +29,7 @@ const langColors: Record<string, string> = {
   HCL: '#844FBA',
 };
 
-// two projects lead with an image; the rest follow as a compact list
-const leadKeys = ['cloud-reference-architectures', 'palimpsesto'];
-const leads = leadKeys.map((k) => repos.find((r) => r.key === k)!).filter(Boolean);
-const rest = repos.filter((r) => !leadKeys.includes(r.key)).sort((a, b) => b.stars - a.stars);
-const imgBase = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const imgAlt = lang === 'es'
-  ? 'palimpsesto analiza un PDF: a la izquierda, la página con una instrucción oculta; a la derecha, el informe que la detecta'
-  : 'palimpsesto scanning a PDF: on the left, the page with a hidden instruction; on the right, the report that flags it';
+const items = repos.map((r) => ({ r, shot: projectShot(r.slug, lang)! }));
 const href = (r: (typeof repos)[number]) =>
   pages.has(r.slug) ? projectPath(lang, r.slug) : r.key === 'cloud-reference-architectures' ? archIndexPath(lang) : r.url;
 
@@ -46,53 +39,40 @@ const href = (r: (typeof repos)[number]) =>
   <div class="wrap">
     <SectionHead n={s.n} title={s.title} desc={s.desc} />
 
-    <ul class="leads">
-      {leads.map((r, idx) => (
-        <li class="reveal" style={`--d: ${idx * 0.08}s`}>
-          <article class="lead-pj card">
-            <a class="l-img" href={href(r)} tabindex="-1" aria-hidden="true">
-              {r.key === 'palimpsesto'
-                ? <img src={`${imgBase}images/project-palimpsesto.webp`} alt={imgAlt} width="1200" height="532" loading="lazy" decoding="async" />
-                : <ArchDiagram slug="web-app" lang={lang} label="" thumb />}
-            </a>
-            <div class="l-body">
-              <h3 class="l-name"><a href={href(r)}>{r.repo.split('/')[1]}</a></h3>
-              <p class="l-desc">{descs[r.key]}</p>
-              <p class="r-tags">{r.tags.map((tag) => <span class="chip">{tag}</span>)}</p>
-              <p class="r-actions">
-                {pages.has(r.slug) && <a href={projectPath(lang, r.slug)} class="r-page">{ps.details}</a>}
-                {r.key === 'cloud-reference-architectures' && <a href={archIndexPath(lang)} class="r-cases">{lang === 'es' ? 'Ver los casos' : 'See the cases'}</a>}
-                {r.homepage && <a href={r.homepage} target="_blank" rel="noopener noreferrer">{i.projects.web} ↗</a>}
-                <a href={r.url} target="_blank" rel="noopener noreferrer">{i.projects.repo} ↗</a>
-                {r.paper && <a href={r.paper} target="_blank" rel="noopener noreferrer">{i.projects.paper} ↗</a>}
+    <div class="show reveal">
+      <ul class="rows">
+        {items.map(({ r, shot }, idx) => (
+          <li class:list={['row', { on: idx === 0 }]} data-k={idx}>
+            <img class="row-img" src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+            <div class="row-top">
+              <h3 class="row-name"><a href={href(r)}>{r.repo.split('/')[1]}</a></h3>
+              <p class="row-meta mono">
+                <span class="r-lang"><i style={`background:${langColors[r.language] ?? 'var(--muted)'}`}></i>{r.language}</span>
+                {r.stars >= 5 && <span title={lang === 'es' ? 'estrellas en GitHub' : 'GitHub stars'}>★ {r.stars}</span>}
               </p>
             </div>
-          </article>
-        </li>
-      ))}
-    </ul>
-
-    <ul class="rows">
-      {rest.map((r, idx) => (
-        <li class="row reveal" style={`--d: ${idx * 0.05}s`}>
-          <div>
-            <h3 class="row-name"><a href={href(r)}>{r.repo.split('/')[1]}</a></h3>
-            <p class="row-meta mono">
-              <span class="r-lang"><i style={`background:${langColors[r.language] ?? 'var(--muted)'}`}></i>{r.language}</span>
-              {r.stars >= 5 && <span title={lang === 'es' ? 'estrellas en GitHub' : 'GitHub stars'}>★ {r.stars}</span>}
+            <p class="row-desc">{descs[r.key]}</p>
+            <p class="r-actions">
+              {pages.has(r.slug) && <a href={projectPath(lang, r.slug)} class="r-page">{ps.details}</a>}
+              {r.key === 'cloud-reference-architectures' && <a href={archIndexPath(lang)} class="r-cases">{lang === 'es' ? 'Ver los casos' : 'See the cases'}</a>}
+              {r.homepage && <a href={r.homepage} target="_blank" rel="noopener noreferrer">{i.projects.web} ↗</a>}
+              <a href={r.url} target="_blank" rel="noopener noreferrer">{i.projects.repo} ↗</a>
+              {r.paper && <a href={r.paper} target="_blank" rel="noopener noreferrer">{i.projects.paper} ↗</a>}
             </p>
-          </div>
-          <p class="row-desc">{descs[r.key]}</p>
-          <p class="r-actions">
-                {pages.has(r.slug) && <a href={projectPath(lang, r.slug)} class="r-page">{ps.details}</a>}
-                {r.key === 'cloud-reference-architectures' && <a href={archIndexPath(lang)} class="r-cases">{lang === 'es' ? 'Ver los casos' : 'See the cases'}</a>}
-                {r.homepage && <a href={r.homepage} target="_blank" rel="noopener noreferrer">{i.projects.web} ↗</a>}
-                <a href={r.url} target="_blank" rel="noopener noreferrer">{i.projects.repo} ↗</a>
-                {r.paper && <a href={r.paper} target="_blank" rel="noopener noreferrer">{i.projects.paper} ↗</a>}
-          </p>
-        </li>
-      ))}
-    </ul>
+          </li>
+        ))}
+      </ul>
+
+      {/* the picture of the project under the pointer (or with the keyboard focus); on small screens each row shows its own */}
+      <div class="stage" aria-hidden="true">
+        {items.map(({ r, shot }, idx) => (
+          <a class:list={['shot', { on: idx === 0 }]} href={href(r)} tabindex="-1" data-k={idx}>
+            <img src={shot.src} alt="" width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+            <span class="shot-tags">{r.tags.map((tag) => <span class="chip">{tag}</span>)}</span>
+          </a>
+        ))}
+      </div>
+    </div>
 
     <p class="more reveal">
       <a class="btn btn-primary" href={projectsIndexPath(lang)} data-magnetic>
@@ -112,57 +92,70 @@ const href = (r: (typeof repos)[number]) =>
 </section>
 
 <style>
-  .leads { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
-  .leads li { display: flex; }
-
-  .lead-pj { display: flex; flex-direction: column; width: 100%; }
-
-  .l-img { display: block; aspect-ratio: 2.1; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--bg-2); }
-  .l-img img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; transition: transform 0.6s var(--ease); }
-  .l-img :global(.dg-scroll) { border: 0; border-radius: 0; height: 100%; overflow: hidden; display: grid; place-items: center; transition: transform 0.6s var(--ease); }
-  .l-img :global(.dg) { min-width: 0; height: 100%; padding: 0.75rem; }
-  .l-img :global(.dg-elabel) { display: none; }
-  .l-img :global(.svc-aws) { display: inline; }
-  .lead-pj:hover .l-img img, .lead-pj:hover .l-img :global(.dg-scroll) { transform: scale(1.025); }
-
-  .l-body { display: flex; flex-direction: column; flex: 1; padding: 1.4rem 1.5rem 1.4rem; }
-
-  .l-name { font-family: var(--display); font-weight: 700; font-size: var(--t-xl); letter-spacing: -0.03em; line-height: 1.1; }
-  .l-name a, .row-name a { transition: color 0.2s; }
-  .l-name a:hover, .row-name a:hover { color: var(--accent); }
-  .l-desc { color: var(--text-2); font-size: var(--t-m); line-height: 1.55; margin: 0.6rem 0 1.1rem; }
-
-  .r-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.2rem; }
-
-  .r-actions { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; font-size: var(--t-s); }
-  .l-body .r-actions { margin-top: auto; }
-  .r-actions a { color: var(--accent-2); padding: 0.15rem 0; }
-  .r-actions a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  .show { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
 
   .rows { list-style: none; border-top: 1px solid var(--line); }
 
-  .row {
-    display: grid;
-    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) auto;
-    gap: 0.6rem 2rem;
-    align-items: baseline;
-    padding: 1.15rem 0;
-    border-bottom: 1px solid var(--line);
+  .row { position: relative; padding: 1.05rem 0 1.05rem 1.1rem; border-bottom: 1px solid var(--line); }
+
+  /* marks which project the picture belongs to */
+  .row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.35s var(--ease);
   }
 
+  .row.on::before { transform: none; }
+  .row-img { display: none; }
+
+  .row-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; }
   .row-name { font-family: var(--display); font-weight: 600; font-size: var(--t-l); letter-spacing: -0.02em; line-height: 1.2; }
-  .row-meta { display: flex; gap: 1rem; font-size: var(--t-xs); color: var(--muted); margin-top: 0.25rem; }
-  .row-desc { color: var(--text-2); font-size: var(--t-s); line-height: 1.55; max-width: 68ch; }
-  .row .r-actions { justify-content: flex-start; min-width: 18.5rem; }
+  .row-name a { transition: color 0.2s; }
+  .row.on .row-name a, .row-name a:hover { color: var(--accent); }
+  .row-meta { display: flex; gap: 1rem; font-size: var(--t-xs); color: var(--muted); }
+  .row-desc { color: var(--text-2); font-size: var(--t-s); line-height: 1.5; margin: 0.35rem 0 0.4rem; }
 
   .r-lang { display: inline-flex; align-items: center; gap: 0.45rem; }
   .r-lang i { width: 9px; height: 9px; border-radius: 50%; }
 
+  .r-actions { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; font-size: var(--t-s); }
+  .r-actions a { color: var(--accent-2); padding: 0.1rem 0; }
+  .r-actions a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+  .stage { position: sticky; top: 6rem; display: grid; }
+  .shot { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.35s, transform 0.5s var(--ease), visibility 0s 0.35s; }
+  .shot.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .shot img { width: 100%; height: auto; border-radius: var(--r); border: 1px solid var(--line-strong); box-shadow: var(--shadow); }
+  .shot-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.9rem; }
+
   .more { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
   @media (max-width: 1000px) {
-    .row { grid-template-columns: minmax(0, 1fr); }
-    .row .r-actions { min-width: 0; justify-content: flex-start; }
+    .show { grid-template-columns: minmax(0, 1fr); }
+    .stage { display: none; }
+    .rows { border-top: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+    .row { padding: 0; border: 0; }
+    .row::before { display: none; }
+    .row-img { display: block; width: 100%; height: auto; border-radius: var(--r-m); border: 1px solid var(--line); margin-bottom: 0.85rem; }
+    .row.on .row-name a { color: inherit; }
   }
-  @media (max-width: 760px) { .leads { grid-template-columns: minmax(0, 1fr); } .l-body { padding: 1.15rem 1.2rem; } }
+  @media (max-width: 640px) { .rows { grid-template-columns: minmax(0, 1fr); } }
 </style>
+
+<script>
+  // the picture follows the pointer or the keyboard focus, and stays on the last project visited
+  document.querySelectorAll<HTMLElement>('.show').forEach((show) => {
+    const rows = show.querySelectorAll<HTMLElement>('.row');
+    const pick = (k?: string) => show.querySelectorAll<HTMLElement>('.row, .shot').forEach((el) => el.classList.toggle('on', el.dataset.k === k));
+    rows.forEach((row) => {
+      row.addEventListener('pointerenter', () => pick(row.dataset.k));
+      row.addEventListener('focusin', () => pick(row.dataset.k));
+    });
+  });
+</script>
