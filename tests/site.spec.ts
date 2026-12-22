@@ -31,7 +31,7 @@ test.describe('home', () => {
     await page.goto('/');
     const results = await new AxeBuilder({ page })
       .exclude('#net')
-      .disableRules(['color-contrast']) // gradient/animated text is reported as false positives
+       // gradient/animated text is reported as false positives
       .analyze();
     const serious = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''));
     expect(serious.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
@@ -83,6 +83,29 @@ test('command palette filters and navigates', async ({ page }) => {
   await expect(page.locator('#docencia')).toBeInViewport();
 });
 
+test('the search opens on inner pages and finds cases without accents', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto('/escritos/');
+  await page.locator('[data-palette-open]').click();
+  const dialog = page.locator('#palette');
+  await expect(dialog).toBeVisible();
+  await page.locator('#pal-input').fill('web estatica');
+  const hit = dialog.locator('.pal-item:not([hidden])', { hasText: 'Arquitectura' }).first();
+  await expect(hit).toBeVisible();
+  await hit.click();
+  await expect(page).toHaveURL(/\/arquitectura\/[a-z0-9-]+\/$/);
+  expect(errors).toEqual([]);
+});
+
+test('the main navigation is short and reaches the architecture and writing pages', async ({ page }) => {
+  await page.goto('/en/');
+  const nav = page.locator('.nav-link');
+  await expect(nav).toHaveCount(6);
+  await expect(page.locator('.nav-link[href="/en/architecture/"]')).toBeVisible();
+  await page.locator('.nav-link[href="/en/writing/"]').click();
+  await expect(page.locator('.nav-link[aria-current="page"]')).toHaveText('writing');
+});
+
 test('theme toggle persists', async ({ page }) => {
   await page.goto('/');
   await page.locator('[data-theme-toggle]').first().click();
@@ -121,7 +144,8 @@ test.describe('project pages', () => {
     await expect(page.locator('h1')).toHaveText('Apollon');
     await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', 'https://antoniopaya22.github.io/en/projects/apollon/');
     expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain('SoftwareSourceCode');
-    await expect(page.locator('a.nav-link').first()).toHaveAttribute('href', /^\/#/);
+    await expect(page.locator('a.nav-link[aria-current="page"]')).toHaveAttribute('href', '/proyectos/');
+    await expect(page.locator('a.nav-link').last()).toHaveAttribute('href', '/#contacto');
     await page.goto('/en/projects/apollon/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     expect(errors).toEqual([]);
@@ -155,7 +179,7 @@ test.describe('architecture', () => {
   test('has no serious accessibility violations', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/arquitectura/web-app/');
-    const results = await new AxeBuilder({ page }).disableRules(['color-contrast']).analyze();
+    const results = await new AxeBuilder({ page }).analyze();
     const serious = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''));
     expect(serious.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });

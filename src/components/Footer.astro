@@ -1,5 +1,8 @@
 ---
 import { t, type Lang } from '../i18n/translations';
+import { mainNav } from '../data/nav';
+import { feedPath } from '../data/feed';
+import { profiles } from '../data/site';
 
 interface Props { lang?: Lang; }
 const { lang = 'es' } = Astro.props;
@@ -7,11 +10,21 @@ const { lang = 'es' } = Astro.props;
 const i = t(lang);
 const now = new Date();
 const built = now.toISOString().slice(0, 10);
+const pages = mainNav(lang, false).filter((l) => l.page);
+const github = profiles.find((p) => p.label === 'GitHub')!;
 ---
 
 <footer class="ftr">
   <div class="ftr-main wrap">
     <p class="ftr-name"><span class="ftr-brand mono"><span class="accent">❯</span> antonio-paya</span> <span class="ftr-role">{i.footer.role}</span></p>
+    <nav class="ftr-nav" aria-label={lang === 'es' ? 'Pie de página' : 'Footer'}>
+      <ul>
+        {pages.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href={lang === 'es' ? '/cv/' : '/en/cv/'}>CV</a></li>
+        <li><a href={feedPath(lang)}>RSS</a></li>
+        <li><a href={github.href} target="_blank" rel="noopener noreferrer me">GitHub</a></li>
+      </ul>
+    </nav>
     <p class="ftr-copy mono">© {now.getFullYear()} Antonio Payá González</p>
   </div>
   <div class="status mono">
@@ -20,7 +33,7 @@ const built = now.toISOString().slice(0, 10);
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11.2 5.6"/></svg>
         main
       </span>
-      <span class="st"><span class="ok-dot" aria-hidden="true"></span>{i.ui.status.ok}</span>
+      <span class="st st-ok"><span class="ok-dot" aria-hidden="true"></span>{i.ui.status.ok}</span>
       <span class="st st-hide">{i.ui.status.built}: {built}</span>
       <span class="st-spacer"></span>
       <span class="st st-hide">Astro</span>
@@ -48,6 +61,10 @@ const built = now.toISOString().slice(0, 10);
   .ftr-role { color: var(--muted); font-size: 0.92rem; }
   .ftr-copy { font-size: 0.72rem; color: var(--muted); }
 
+  .ftr-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+  .ftr-nav a { display: inline-block; padding: 0.3rem 0; font-size: 0.92rem; color: var(--text-2); }
+  .ftr-nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+
   .status { background: var(--accent); color: var(--on-accent); font-size: 0.7rem; }
 
   .status-inner {
@@ -70,4 +87,5 @@ const built = now.toISOString().slice(0, 10);
   .ok-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
   @media (max-width: 640px) { .st-hide { display: none; } }
+  @media (max-width: 480px) { .st-ok { display: none; } }
 </style>

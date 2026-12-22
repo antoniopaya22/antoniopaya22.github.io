@@ -1,5 +1,6 @@
 ---
 title: SueldIA
+seoTitle: "SueldIA: lee tus nóminas en PDF y analiza tu salario"
 tagline: Aplicación web que lee el PDF de tus nóminas españolas, extrae cada concepto y lo convierte en un panel de evolución salarial y finanzas personales
 description: "SueldIA: app web de nóminas con OCR que extrae cada concepto del PDF, analiza bruto, neto e IRPF y conecta tu sueldo con tus finanzas personales."
 kind: product

@@ -36,7 +36,7 @@ const graph = [
 ];
 ---
 
-<Layout title={`${d.title} | Antonio Payá`} description={d.description} lang={lang} alternate={`${siteUrl}${altPath}`} jsonLd={graph}>
+<Layout title={d.title.length > 50 ? d.title : `${d.title} | Antonio Payá`} description={d.description} lang={lang} alternate={`${siteUrl}${altPath}`} jsonLd={graph}>
   <Header lang={lang} alt={altPath} home={false} />
   <main id="main-content" class="wp wrap">
     <nav class="crumbs mono" aria-label="Breadcrumb">

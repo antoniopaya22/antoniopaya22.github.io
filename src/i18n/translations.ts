@@ -4,10 +4,10 @@ export const translations = {
   es: {
     ui: {
       roles: ['Arquitecto de Software', 'Profesor en UNIR', 'PhD · Investigador en Ciberseguridad', 'Zero Trust & Cloud'],
-      paletteHint: 'Buscar o ejecutar…',
-      paletteOpen: 'Abrir paleta de comandos',
+      paletteHint: 'Buscar casos, proyectos, escritos…',
+      paletteOpen: 'Buscar en la web',
       paletteEmpty: 'Sin resultados',
-      paletteGroups: { nav: 'Ir a', actions: 'Acciones', links: 'Enlaces' },
+      paletteGroups: { nav: 'Ir a', content: 'Contenido', actions: 'Acciones', links: 'Enlaces' },
       paletteActions: { theme: 'Cambiar tema claro/oscuro', lang: 'Read in English', email: 'Copiar email', cv: 'Descargar CV', cvOnline: 'Ver CV online', top: 'Volver arriba' },
       toastCopied: 'Email copiado al portapapeles',
       status: { ok: 'Todos los sistemas operativos', built: 'Build' },
@@ -52,6 +52,8 @@ export const translations = {
 
     header: {
       home: 'Inicio',
+      aboutMe: 'Sobre mí',
+      onHome: 'En la portada',
       menu: 'Menú',
       close: 'Cerrar',
       theme: 'Cambiar tema claro/oscuro',
@@ -98,7 +100,7 @@ export const translations = {
       body: [
         'En la industria diseño soluciones escalables que llevan la <em>Inteligencia Artificial</em> a producción, sobre arquitecturas cloud en AWS, Azure y GCP y con la infraestructura automatizada mediante Terraform.',
         'Mi tesis doctoral mejora los <em>Software-Defined Perimeters</em> integrando sistemas de detección de intrusiones y gestión de identidades, y refuerza los IDS frente a ataques de <em>Adversarial Machine Learning</em>.',
-        'Desde septiembre de 2026 imparto docencia en UNIR en el Grado en Ciberseguridad, el Máster Universitario en Ciberseguridad y el Máster Universitario en Transformación Digital mediante Tecnologías Disruptivas. También escribo y edito en Better Programming y Coinmonks.',
+        'Desde septiembre de 2026 imparto docencia en UNIR en el Grado en Ciberseguridad, el Máster Universitario en Ciberseguridad y el Máster Universitario en Transformación Digital mediante Tecnologías Disruptivas. También he escrito y editado para Better Programming y Coinmonks.',
       ],
       focusTitle: 'Áreas de foco',
       focus: [
@@ -224,6 +226,7 @@ export const translations = {
       pubsTitle: 'Publicaciones',
       articlesTitle: 'Divulgación técnica',
       articles: [
+        { title: 'Seis años manteniendo una plantilla de Go: lo difícil fue decidir qué se podía borrar', venue: 'Web', year: 2026, url: '/escritos/six-years-go-template/' },
         { title: 'Creando una API Rest lista para producción con Go', venue: 'Medium', year: 2020, url: 'https://medium.com/@antonioalfa22/creando-una-api-rest-lista-para-producci%C3%B3n-con-go-d4ae6af08a1f' },
         { title: 'How to Develop Safer Applications in Node.js', venue: 'Better Programming', year: 2020, url: 'https://medium.com/better-programming/developing-safer-applications-in-nodejs-f645788f9c65' },
         { title: 'Blockchain Frameworks (serie de 4 partes)', venue: 'Coinmonks', year: 2020, url: 'https://medium.com/coinmonks/blockchain-frameworks-part-1-introduction-307846125c71' },
@@ -318,10 +321,10 @@ export const translations = {
   en: {
     ui: {
       roles: ['Software Architect', 'Professor at UNIR', 'PhD · Security Researcher', 'Zero Trust & Cloud'],
-      paletteHint: 'Search or run…',
-      paletteOpen: 'Open command palette',
+      paletteHint: 'Search cases, projects, writing…',
+      paletteOpen: 'Search the site',
       paletteEmpty: 'No results',
-      paletteGroups: { nav: 'Go to', actions: 'Actions', links: 'Links' },
+      paletteGroups: { nav: 'Go to', content: 'Content', actions: 'Actions', links: 'Links' },
       paletteActions: { theme: 'Toggle light/dark theme', lang: 'Leer en español', email: 'Copy email', cv: 'Download CV', cvOnline: 'View CV online', top: 'Back to top' },
       toastCopied: 'Email copied to clipboard',
       status: { ok: 'All systems operational', built: 'Build' },
@@ -366,6 +369,8 @@ export const translations = {
 
     header: {
       home: 'Home',
+      aboutMe: 'About',
+      onHome: 'On the home page',
       menu: 'Menu',
       close: 'Close',
       theme: 'Toggle light/dark theme',
@@ -412,7 +417,7 @@ export const translations = {
       body: [
         'In industry I design scalable solutions that bring <em>Artificial Intelligence</em> into production, on cloud architectures across AWS, Azure and GCP, with infrastructure automated through Terraform.',
         'My doctoral thesis improves <em>Software-Defined Perimeters</em> by integrating intrusion detection and identity management, and hardens IDS against <em>Adversarial Machine Learning</em> attacks.',
-        "Since September 2026 I teach at UNIR in the Bachelor's Degree in Cybersecurity, the Master's Degree in Cybersecurity and the Master's Degree in Digital Transformation through Disruptive Technologies. I also write and edit for Better Programming and Coinmonks.",
+        "Since September 2026 I teach at UNIR in the Bachelor's Degree in Cybersecurity, the Master's Degree in Cybersecurity and the Master's Degree in Digital Transformation through Disruptive Technologies. I have also written and edited for Better Programming and Coinmonks.",
       ],
       focusTitle: 'Focus areas',
       focus: [
@@ -538,6 +543,7 @@ export const translations = {
       pubsTitle: 'Publications',
       articlesTitle: 'Technical writing',
       articles: [
+        { title: 'Six years maintaining a Go template: the hard part was deciding what to delete', venue: 'Website', year: 2026, url: '/en/writing/six-years-go-template/' },
         { title: 'Creating a Production-Ready REST API With Go', venue: 'The Startup', year: 2020, url: 'https://medium.com/swlh/creating-a-production-ready-rest-api-with-go-6d91c5b09add' },
         { title: 'How to Develop Safer Applications in Node.js', venue: 'Better Programming', year: 2020, url: 'https://medium.com/better-programming/developing-safer-applications-in-nodejs-f645788f9c65' },
         { title: 'Blockchain Frameworks (4-part series)', venue: 'Coinmonks', year: 2020, url: 'https://medium.com/coinmonks/blockchain-frameworks-part-1-introduction-307846125c71' },

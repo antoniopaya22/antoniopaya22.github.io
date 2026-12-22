@@ -62,6 +62,7 @@ const fmtDate = (iso?: string) =>
 
               <div class="r-actions mono">
                 {pages.has(r.slug) && <a href={projectPath(lang, r.slug)} class="r-page">{ps.details} →</a>}
+                {r.key === 'cloud-reference-architectures' && <a href={archIndexPath(lang)} class="r-cases">{lang === 'es' ? 'Ver los casos' : 'See the cases'} →</a>}
                 {r.homepage && <a href={r.homepage} target="_blank" rel="noopener noreferrer" class="r-web">{i.projects.web} ↗</a>}
                 <a href={r.url} target="_blank" rel="noopener noreferrer">{i.projects.repo} ↗</a>
                 {r.paper && <a href={r.paper} target="_blank" rel="noopener noreferrer" class="r-paper">{i.projects.paper} ↗</a>}
@@ -137,7 +138,7 @@ const fmtDate = (iso?: string) =>
   .r-actions a:hover { color: var(--accent); }
   .r-actions .r-paper { color: var(--syn-num); }
   .r-actions .r-web { color: var(--accent-2); }
-  .r-actions .r-page { color: var(--accent); }
+  .r-actions .r-page, .r-actions .r-cases { color: var(--accent); }
 
   .more { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
 

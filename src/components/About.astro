@@ -36,7 +36,7 @@ const facts = i.about.facts;
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="code-tab">{lang === 'es' ? 'perfil.ts' : 'profile.ts'}</span>
         </div>
-        <pre class="code-body mono"><code><span class="ln">1</span><span class="k">export const</span> antonio <span class="k">=</span> {'{'}
+        <pre tabindex="0" role="group" aria-label="antonio.ts" class="code-body mono"><code><span class="ln">1</span><span class="k">export const</span> antonio <span class="k">=</span> {'{'}
 <span class="ln">2</span>  <span class="p">name</span>: <span class="s">'Antonio Payá González'</span>,
 <span class="ln">3</span>  <span class="p">roles</span>: [<span class="s">'Software Architect'</span>, <span class="s">'Professor'</span>],
 <span class="ln">4</span>  <span class="p">company</span>: <span class="s">'TheNextPangea'</span>,
@@ -113,7 +113,6 @@ const facts = i.about.facts;
     text-align: right;
     color: var(--syn-com);
     user-select: none;
-    opacity: 0.6;
   }
 
   .focus-title { font-size: 0.85rem; color: var(--text-2); margin: clamp(3rem, 6vw, 4.5rem) 0 1.25rem; font-weight: 500; }
@@ -159,7 +158,9 @@ const facts = i.about.facts;
   }
 
   @media (max-width: 520px) {
-    .focus { grid-template-columns: minmax(0, 1fr); }
+    .focus-card { padding: 1rem; }
+    .focus-icon { margin-bottom: 0.8rem; }
+    .focus-h { font-size: 1.05rem; hyphens: auto; }
     .code-body { font-size: 0.72rem; }
   }
 </style>

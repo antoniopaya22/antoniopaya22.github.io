@@ -1,5 +1,6 @@
 ---
 title: Software-Defined Perimeter Lab
+seoTitle: "Laboratorio de Software-Defined Perimeter con fwknop"
 tagline: Laboratorio reproducible de SDP con Single Packet Authorization, donde un solo paquete abre la puerta
 description: "Software-Defined Perimeter Lab: laboratorio Docker reproducible con Single Packet Authorization (fwknop) que oculta servicios tras un gateway."
 kind: research

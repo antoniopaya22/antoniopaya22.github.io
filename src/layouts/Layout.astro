@@ -117,6 +117,7 @@ const person = {
     "https://orcid.org/0000-0003-3733-3805",
     "https://www.researchgate.net/profile/Antonio-Paya-Gonzalez-2",
     "https://medium.com/@antonioalfa22",
+    "https://dev.to/antoniopaya22",
     "https://www.wikidata.org/wiki/Q141724486"
   ],
   "alternateName": ["Antonio Payá", "Antonio Paya Gonzalez", "A. Payá González"]
@@ -252,7 +253,7 @@ const jsonLd = {
     --syn-str: #3F6B00;
     --syn-num: #B45309;
     --syn-prop: #0E7490;
-    --syn-com: #6B7280;
+    --syn-com: #5B6370;
     --grid: rgba(11, 15, 20, 0.05);
     --shadow: 0 1px 0 rgba(11, 15, 20, 0.04), 0 24px 48px -28px rgba(11, 15, 20, 0.35);
     color-scheme: light;
@@ -284,7 +285,7 @@ const jsonLd = {
     --syn-str: #B6FF3B;
     --syn-num: #FFB86B;
     --syn-prop: #7DD3FC;
-    --syn-com: #5F6B78;
+    --syn-com: #8792A0;
     --grid: rgba(232, 237, 242, 0.04);
     --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 30px 60px -30px rgba(0, 0, 0, 0.9);
     color-scheme: dark;
@@ -418,7 +419,7 @@ const jsonLd = {
   .card:hover::before { opacity: 1; }
 
   /* sections */
-  .section { position: relative; padding: clamp(5rem, 10vw, 8rem) 0; }
+  .section { position: relative; padding: clamp(3rem, 6vw, 5rem) 0; }
 
   .section-body { min-width: 0; }
 
@@ -554,9 +555,14 @@ const jsonLd = {
 </style>
 
 <script>
-  import '../scripts/motion';
+  // GSAP is only worth its weight on pages with something to animate (the home page)
+  if (document.querySelector('.reveal')) import('../scripts/motion');
+  else document.documentElement.classList.add('motion');
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Markdown tables wider than the screen scroll sideways: let the keyboard reach them
+  document.querySelectorAll<HTMLElement>('main table').forEach((tb) => { if (tb.scrollWidth > tb.clientWidth) tb.tabIndex = 0; });
 
   // spotlight cards
   document.addEventListener('pointermove', (e) => {

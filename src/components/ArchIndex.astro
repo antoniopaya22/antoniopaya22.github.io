@@ -66,7 +66,7 @@ const graph = [
     {cases.map((c, i) => (
       <li>
         <a class="ai-card card" href={archPath(lang, archSlug(c))}>
-          <span class="ai-thumb" data-platform="onprem" aria-hidden="true"><ArchDiagram slug={archSlug(c)} lang={lang} label={c.data.title} /></span>
+          <span class="ai-thumb" data-platform="onprem" aria-hidden="true"><ArchDiagram slug={archSlug(c)} lang={lang} label={c.data.title} thumb /></span>
           <span class="mono ai-n">{String(i + 1).padStart(2, '0')}</span>
           <span class="ai-name">{c.data.title}</span>
           <span class="ai-sum">{c.data.summary}</span>

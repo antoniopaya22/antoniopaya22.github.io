@@ -2,8 +2,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 const SITE = 'https://antoniopaya22.github.io';
-// project and architecture pages live under a translated segment, so the i18n option cannot pair them
-const translated = [['proyectos', 'projects'], ['arquitectura/guias', 'architecture/guides'], ['arquitectura', 'architecture']];
+// project, writing and architecture pages live under a translated segment, so the i18n option cannot pair them
+const translated = [['proyectos', 'projects'], ['escritos', 'writing'], ['arquitectura/guias', 'architecture/guides'], ['arquitectura', 'architecture']];
 const projectPair = (url) => {
   for (const [es, en] of translated) {
     const m = url.match(new RegExp(`^https://[^/]+/(?:${es}|en/${en})/(.*)$`));
@@ -39,7 +39,7 @@ export default defineConfig({
   ],
   markdown: {
     // both palettes are emitted as CSS variables; Layout picks one per theme
-    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false },
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark-default' }, defaultColor: false },
   },
   build: {
     // inline CSS to avoid render-blocking stylesheet requests

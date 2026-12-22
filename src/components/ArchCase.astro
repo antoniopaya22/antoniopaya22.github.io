@@ -44,10 +44,11 @@ const graph = [
     },
   },
 ];
-const title = `${d.title} — AWS, Azure, GCP ${lang === 'es' ? 'y' : 'and'} on-premises`;
+// the longest version that search results show whole
+const title = [`${d.title} — AWS, Azure, GCP ${lang === 'es' ? 'y' : 'and'} on-premises`, `${d.title} — AWS, Azure, GCP`].find((v) => v.length <= 65) ?? d.title;
 ---
 
-<ArchShell lang={lang} title={title.length > 70 ? d.title + ' | Antonio Payá' : title} description={d.description} current={slug} jsonLd={graph}>
+<ArchShell lang={lang} title={title} description={d.description} current={slug} jsonLd={graph}>
   <article class="ac" data-arch data-platform="onprem">
     <header class="ac-head">
       <p class="ac-n mono">// {String(idx + 1).padStart(2, '0')} · {s.section.toLowerCase()}</p>
@@ -100,7 +101,7 @@ const title = `${d.title} — AWS, Azure, GCP ${lang === 'es' ? 'y' : 'and'} on-
       <section class="tiers" id="opciones" aria-labelledby="tiers-h">
         <h2 id="tiers-h" class="sec-h">{s.tiers}</h2>
         <p class="sec-hint">{s.tiersHint}</p>
-        <div class="map-scroll">
+        <div class="map-scroll" tabindex="0" role="group" aria-label={lang === 'es' ? 'Tabla' : 'Table'}>
           <table class="tier-table">
             <thead>
               <tr>
@@ -134,7 +135,7 @@ const title = `${d.title} — AWS, Azure, GCP ${lang === 'es' ? 'y' : 'and'} on-
       <section class="exts" id="ampliaciones" aria-labelledby="ext-h">
         <h2 id="ext-h" class="sec-h">{s.extensions}</h2>
         <p class="sec-hint">{s.extensionsHint}</p>
-        <div class="map-scroll">
+        <div class="map-scroll" tabindex="0" role="group" aria-label={lang === 'es' ? 'Tabla' : 'Table'}>
           <table>
             <thead>
               <tr><th scope="col">{s.extCols.name}</th><th scope="col">{s.extCols.when}</th><th scope="col">{s.extCols.service}</th><th scope="col">{s.extCols.cost}</th></tr>
@@ -163,7 +164,7 @@ const title = `${d.title} — AWS, Azure, GCP ${lang === 'es' ? 'y' : 'and'} on-
 
     <section class="map" aria-labelledby="map-h">
       <h2 id="map-h" class="sec-h">{s.mapping}</h2>
-      <div class="map-scroll">
+      <div class="map-scroll" tabindex="0" role="group" aria-label={lang === 'es' ? 'Tabla' : 'Table'}>
         <table>
           <thead>
             <tr><th scope="col">{s.role}</th>{platforms.map((p) => <th scope="col" class={`c-${p}`}>{platformLabel[p]}</th>)}</tr>

@@ -1,5 +1,6 @@
 ---
 title: Apollon
+seoTitle: "Apollon: defending IDS against adversarial machine learning"
 tagline: Defending intrusion detection systems against adversarial machine learning attacks
 description: "Apollon: an IDS defence against adversarial machine learning that answers each request with a classifier picked by Thompson sampling."
 kind: research

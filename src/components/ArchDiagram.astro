@@ -2,15 +2,21 @@
 import { diagrams, platforms, route, svcText, NODE_H, NODE_W, W } from '../data/architecture';
 import type { Lang } from '../i18n/translations';
 
-interface Props { slug: string; lang: Lang; label: string; }
-const { slug, lang, label } = Astro.props;
+interface Props {
+  slug: string;
+  lang: Lang;
+  label: string;
+  /** decorative copy: nothing in it may take the keyboard focus */
+  thumb?: boolean;
+}
+const { slug, lang, label, thumb = false } = Astro.props;
 const dg = diagrams[slug];
 const byId = Object.fromEntries(dg.nodes.map((n) => [n.id, n]));
 const edges = dg.edges.map((e) => ({ ...e, path: route(byId[e.from], byId[e.to]) }));
 const mid = `arrow-${slug}`;
 ---
 
-<div class="dg-scroll">
+<div class="dg-scroll" {...(thumb ? {} : { tabindex: 0, role: 'group', 'aria-label': lang === 'es' ? 'Diagrama' : 'Diagram' })}>
   <svg class="dg" viewBox={`0 0 ${W} ${dg.height}`} role="img" aria-label={label}>
     <defs>
       <marker id={mid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
