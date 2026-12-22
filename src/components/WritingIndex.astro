@@ -5,6 +5,7 @@ import Footer from './Footer.astro';
 import { altLang, langPath, type Lang } from '../i18n/translations';
 import { feedPath } from '../data/feed';
 import { siteUrl } from '../data/projects';
+import { archIndexPath, archPath, archSlug, archStrings, caseCategory, categories, categoryLabel, getCases, getGuides, guidePath } from '../data/architecture';
 import { formatDate, getWriting, writingIndexPath, writingPath, writingSlug, writingStrings } from '../data/writing';
 
 interface Props { lang: Lang; }
@@ -12,6 +13,20 @@ const { lang } = Astro.props;
 const s = writingStrings[lang];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const pieces = await getWriting(lang);
+const cases = await getCases(lang);
+const guides = await getGuides(lang);
+const groups = [
+  { label: archStrings[lang].guides, items: guides.map((g) => ({ href: guidePath(lang, g.id.split('/').slice(1).join('/')), title: g.data.title, text: g.data.description })) },
+  ...categories.map((cat) => ({
+    label: categoryLabel[cat][lang],
+    items: cases.filter((c) => caseCategory[archSlug(c)] === cat).map((c) => ({ href: archPath(lang, archSlug(c)), title: c.data.title, text: c.data.description })),
+  })),
+].filter((g) => g.items.length > 0);
+const filters = [
+  { key: 'all', label: s.all, n: pieces.length + cases.length + guides.length },
+  { key: 'posts', label: s.posts, n: pieces.length },
+  { key: 'archs', label: s.archs, n: cases.length + guides.length },
+];
 const indexPath = writingIndexPath(lang);
 const altPath = writingIndexPath(altLang(lang));
 const pageUrl = `${siteUrl}${indexPath}`;
@@ -41,6 +56,11 @@ const graph = [
     <h1 class="wi-title">{s.section}</h1>
     <p class="wi-lead">{s.indexLead}</p>
     <p class="wi-feed mono"><a href={feedPath(lang)}>{s.feed}</a></p>
+    <div class="wi-filter" role="group" aria-label={s.filter} hidden>
+      {filters.map((f, k) => <button type="button" class="wi-f mono" data-show={f.key} aria-pressed={k === 0 ? 'true' : 'false'}>{f.label} <span>{f.n}</span></button>)}
+    </div>
+    <section data-kind="posts" aria-labelledby="wi-posts">
+    <h2 id="wi-posts" class="wi-h2">{s.posts}</h2>
     <ol class="wi-list">
       {pieces.map((p) => (
         <li>
@@ -55,6 +75,21 @@ const graph = [
         </li>
       ))}
     </ol>
+    </section>
+    <section data-kind="archs" aria-labelledby="wi-archs" class="wi-archs">
+      <h2 id="wi-archs" class="wi-h2">{s.archs}</h2>
+      <p class="wi-all"><a href={archIndexPath(lang)}>{s.archIndex} →</a></p>
+      {groups.map((g) => (
+        <div class="wi-group">
+          <h3 class="mono">{g.label}</h3>
+          <ul>
+            {g.items.map((it) => (
+              <li><a class="wi-arch" href={it.href}><span class="wi-at">{it.title}</span><span class="wi-ad">{it.text}</span></a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
   </main>
   <Footer lang={lang} />
 </Layout>
@@ -69,6 +104,26 @@ const graph = [
   .crumbs [aria-current] { color: var(--text-2); }
   .wi-title { font-family: var(--display); font-weight: 700; font-size: clamp(2.8rem, 8vw, 5.5rem); line-height: 0.95; letter-spacing: -0.035em; }
   .wi-lead { color: var(--text-2); font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 56ch; margin: 1.2rem 0 3rem; line-height: 1.55; }
+  .wi-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.6rem; }
+  .wi-filter[hidden], [data-kind][hidden] { display: none; }
+  .wi-f { display: inline-flex; gap: 0.5rem; align-items: center; min-height: 40px; padding: 0 0.95rem; font-size: 0.82rem; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface); color: var(--text-2); cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+  .wi-f span { color: var(--muted); }
+  .wi-f:hover { border-color: var(--accent); }
+  .wi-f[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .wi-f[aria-pressed='true'] span { color: inherit; }
+  .wi-h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -0.025em; margin-bottom: 1rem; }
+  .wi-archs { margin-top: clamp(3rem, 6vw, 4.5rem); }
+  .wi-filter:has([data-show='archs'][aria-pressed='true']) ~ .wi-archs { margin-top: 0; }
+  .wi-all { margin-bottom: 1.6rem; }
+  .wi-all a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 0.18em; }
+  .wi-group { margin-bottom: 2rem; }
+  .wi-group h3 { font-size: 0.82rem; font-weight: 500; color: var(--accent); margin-bottom: 0.4rem; }
+  .wi-group ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; border-top: 1px solid var(--line); }
+  .wi-arch { display: flex; flex-direction: column; gap: 0.25rem; height: 100%; padding: 0.95rem 0.2rem; border-bottom: 1px solid var(--line); }
+  .wi-at { font-family: var(--display); font-weight: 600; font-size: 1.12rem; line-height: 1.25; letter-spacing: -0.01em; transition: color 0.2s; }
+  .wi-arch:hover .wi-at { color: var(--accent); }
+  .wi-ad { font-size: 0.9rem; line-height: 1.5; color: var(--text-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  @media (max-width: 760px) { .wi-group ul { grid-template-columns: minmax(0, 1fr); } }
   .wi-list { list-style: none; max-width: 52rem; border-top: 1px solid var(--line); }
   .wi-item { display: flex; flex-direction: column; gap: 0.45rem; padding: 1.4rem 0.2rem; border-bottom: 1px solid var(--line); }
   .wi-meta { display: flex; gap: 0.9rem; align-items: center; font-size: 0.75rem; color: var(--muted); }
@@ -79,3 +134,25 @@ const graph = [
   .wi-item:hover .wi-name { color: var(--accent); }
   .wi-sum { color: var(--text-2); line-height: 1.55; max-width: 68ch; }
 </style>
+
+<script>
+  // the filter only appears when it can work; ?ver=/?show= keeps the choice in the address
+  const bar = document.querySelector<HTMLElement>('.wi-filter');
+  const buttons = Array.from(bar?.querySelectorAll<HTMLButtonElement>('.wi-f') ?? []);
+  const param = document.documentElement.lang === 'es' ? 'ver' : 'show';
+  const show = (key: string) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === key)));
+    document.querySelectorAll<HTMLElement>('[data-kind]').forEach((s) => { s.hidden = key !== 'all' && s.dataset.kind !== key; });
+  };
+  if (bar) {
+    bar.hidden = false;
+    const first = new URLSearchParams(location.search).get(param);
+    if (buttons.some((b) => b.dataset.show === first)) show(first!);
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      show(b.dataset.show!);
+      const url = new URL(location.href);
+      if (b.dataset.show === 'all') url.searchParams.delete(param); else url.searchParams.set(param, b.dataset.show!);
+      history.replaceState(null, '', url);
+    }));
+  }
+</script>

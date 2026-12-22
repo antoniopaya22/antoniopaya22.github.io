@@ -61,3 +61,13 @@ test('the old Spanish addresses lead to the blog', async ({ page }) => {
   await page.goto('/escritos/');
   await expect(page).toHaveURL(/\/blog\/$/);
 });
+
+test('the blog lists the reference architectures and filters them', async ({ page }) => {
+  await page.goto('/blog/');
+  expect(await page.locator('.wi-arch').count()).toBeGreaterThanOrEqual(35);
+  await page.locator('[data-show="archs"]').click();
+  await expect(page.locator('.wi-list')).toBeHidden();
+  await expect(page).toHaveURL(/\?ver=archs$/);
+  await page.locator('.wi-arch').first().click();
+  await expect(page).toHaveURL(/\/arquitectura\//);
+});
