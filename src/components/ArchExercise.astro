@@ -34,13 +34,13 @@ const s = archStrings[lang];
 
 <style>
   .ex { padding: 1.3rem 1.4rem; margin-bottom: 2rem; border-left: 3px solid var(--accent); }
-  .mini-h { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 0.7rem; font-weight: 500; }
-  .ex-q { font-family: var(--display); font-size: clamp(1.3rem, 2.6vw, 1.7rem); letter-spacing: -0.02em; line-height: 1.2; color: var(--text); margin-bottom: 0.8rem; }
+  .mini-h { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 0.7rem; font-weight: 500; }
+  .ex-q { font-family: var(--display); font-size: var(--t-xl); letter-spacing: -0.02em; line-height: 1.2; color: var(--text); margin-bottom: 0.8rem; }
   .ex-setup { color: var(--text-2); line-height: 1.6; max-width: 72ch; margin-bottom: 0.9rem; }
   .ex-decide { padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.4rem; color: var(--text); line-height: 1.5; max-width: 72ch; }
   .ex-decide li::marker { color: var(--accent); font-family: var(--mono); }
-  .ex-predict { font-size: 0.8rem; color: var(--muted); margin: 1rem 0 0.6rem; }
-  .ex-answer summary { cursor: pointer; display: inline-block; font-size: 0.82rem; padding: 0.45rem 0.9rem; border-radius: 8px; border: 1px solid var(--accent); color: var(--accent); }
+  .ex-predict { font-size: var(--t-xs); color: var(--muted); margin: 1rem 0 0.6rem; }
+  .ex-answer summary { cursor: pointer; display: inline-block; font-size: var(--t-xs); padding: 0.45rem 0.9rem; border-radius: var(--r-m); border: 1px solid var(--accent); color: var(--accent); }
   .ex-answer summary:hover, .ex-answer[open] summary { background: var(--accent); color: var(--on-accent); }
   .ex-answer summary:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
   .ex-answer[open] summary { margin-bottom: 1.1rem; }
@@ -48,8 +48,8 @@ const s = archStrings[lang];
   .ex-list { padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.55rem; color: var(--text-2); line-height: 1.6; max-width: 72ch; }
   .ex-list li::marker { color: var(--accent); }
   .ex-pf { display: grid; gap: 0.35rem; }
-  .ex-pf-row { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.8rem; padding: 0.5rem 0.7rem; border-radius: 8px; transition: background-color 0.2s; }
-  .ex-pf-row dt { font-size: 0.78rem; color: var(--muted); padding-top: 0.15rem; }
+  .ex-pf-row { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.8rem; padding: 0.5rem 0.7rem; border-radius: var(--r-m); transition: background-color 0.2s; }
+  .ex-pf-row dt { font-size: var(--t-xs); color: var(--muted); padding-top: 0.15rem; }
   .ex-pf-row dd { color: var(--text-2); line-height: 1.55; margin: 0; }
   :global([data-platform='onprem']) .c-onprem,
   :global([data-platform='aws']) .c-aws,
@@ -59,9 +59,9 @@ const s = archStrings[lang];
   :global([data-platform='aws']) .c-aws dt,
   :global([data-platform='azure']) .c-azure dt,
   :global([data-platform='gcp']) .c-gcp dt { color: var(--accent); }
-  .ex-test { font-size: 0.82rem; color: var(--accent-2); word-break: break-word; }
+  .ex-test { font-size: var(--t-xs); color: var(--accent-2); word-break: break-word; }
   .ex-open { color: var(--text-2); line-height: 1.6; max-width: 72ch; }
-  .ex :global(code) { font-family: var(--mono); font-size: 0.86em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 0.05rem 0.35rem; }
+  .ex :global(code) { font-family: var(--mono); font-size: 0.86em; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-s); padding: 0.05rem 0.35rem; }
   .ex :global(strong) { color: var(--text); }
   @media (max-width: 560px) { .ex-pf-row { grid-template-columns: 1fr; gap: 0.2rem; } }
 </style>

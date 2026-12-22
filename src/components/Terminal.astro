@@ -54,17 +54,17 @@ const data = {
   .term-title { flex: 1; }
 
   .term-badge {
-    font-size: 0.62rem;
+    font-size: var(--t-xs);
     padding: 0.1rem 0.45rem;
     border: 1px solid var(--line);
-    border-radius: 5px;
+    border-radius: var(--r-s);
   }
 
   .term-body {
     flex: 1;
     padding: 1rem 1.1rem 1.1rem;
     font-family: var(--mono);
-    font-size: 0.8rem;
+    font-size: var(--t-xs);
     line-height: 1.7;
     overflow-y: auto;
     max-height: 430px;
@@ -107,7 +107,7 @@ const data = {
   .term-input::placeholder { color: var(--muted); opacity: 0.6; }
 
   @media (max-width: 520px) {
-    .term-body { font-size: 0.72rem; max-height: 360px; }
+    .term-body { font-size: var(--t-xs); max-height: 360px; }
     .pr-user, .pr-at, .pr-host { display: none; }
   }
 </style>

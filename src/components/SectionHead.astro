@@ -3,15 +3,13 @@ interface Props {
   n: string;
   title: string;
   desc?: string;
-  file: string;
 }
-const { n, title, desc, file } = Astro.props;
+const { n, title, desc } = Astro.props;
 ---
 
 <header class="sh">
   <div class="sh-meta mono reveal">
-    <span class="sh-n">// {n}</span>
-    <span class="sh-file">{file}</span>
+    <span class="sh-n">{n}</span>
     <span class="sh-line" aria-hidden="true"></span>
   </div>
   <div class="sh-row">
@@ -27,19 +25,11 @@ const { n, title, desc, file } = Astro.props;
     display: flex;
     align-items: center;
     gap: 0.9rem;
-    font-size: 0.78rem;
+    font-size: var(--t-xs);
     margin-bottom: 1rem;
   }
 
   .sh-n { color: var(--accent); }
-
-  .sh-file {
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--surface);
-    color: var(--muted);
-  }
 
   .sh-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line-strong), transparent); }
 
@@ -54,7 +44,7 @@ const { n, title, desc, file } = Astro.props;
   .sh-title {
     font-family: var(--display);
     font-weight: 700;
-    font-size: clamp(2.3rem, 5vw, 4rem);
+    font-size: var(--t-2xl);
     line-height: 0.95;
     letter-spacing: -0.035em;
   }
@@ -64,8 +54,8 @@ const { n, title, desc, file } = Astro.props;
   .sh-title :global(.sh-c) { will-change: transform; }
 
   .sh-desc {
-    color: var(--muted);
-    max-width: 38ch;
-    font-size: 1rem;
+    color: var(--text-2);
+    max-width: 40ch;
+    font-size: var(--t-m);
   }
 </style>

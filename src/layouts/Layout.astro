@@ -264,6 +264,18 @@ const jsonLd = {
     --wrap: 1240px;
     --gutter: clamp(16px, 4vw, 40px);
     --r: 14px;
+    --r-m: 10px;
+    --r-s: 6px;
+
+    /* the only text sizes on the site (plus the name in the hero and the closing heading) */
+    --t-xs: 0.8125rem;
+    --t-s: 0.9375rem;
+    --t-m: 1.0625rem;
+    --t-l: 1.25rem;
+    --t-xl: clamp(1.45rem, 2.6vw, 1.85rem);
+    --t-h: clamp(2.1rem, 4.4vw, 3.1rem);
+    --t-2xl: clamp(2.3rem, 5vw, 4rem);
+    --t-3xl: clamp(2.7rem, 7.5vw, 5.4rem);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -307,7 +319,7 @@ const jsonLd = {
 
   body {
     font-family: var(--sans);
-    font-size: 1.0625rem;
+    font-size: var(--t-m);
     line-height: 1.65;
     background: var(--bg);
     color: var(--text);
@@ -320,7 +332,7 @@ const jsonLd = {
   img { max-width: 100%; display: block; }
   button { font: inherit; color: inherit; }
 
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--r-s); }
 
   .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
 
@@ -344,7 +356,7 @@ const jsonLd = {
 
   .prose a:hover, a.link:hover { color: var(--accent); }
   .prose strong { color: var(--text); font-weight: 600; }
-  .prose em { font-style: normal; color: var(--accent-2); font-family: var(--mono); font-size: 0.92em; }
+  .prose em { font-style: normal; font-weight: 500; color: var(--text); }
 
   /* buttons */
   .btn {
@@ -354,9 +366,9 @@ const jsonLd = {
     gap: 0.6rem;
     padding: 0.8rem 1.25rem;
     font-family: var(--mono);
-    font-size: 0.85rem;
+    font-size: var(--t-s);
     font-weight: 500;
-    border-radius: 10px;
+    border-radius: var(--r-m);
     border: 1px solid var(--line-strong);
     cursor: pointer;
     transition: background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
@@ -373,11 +385,11 @@ const jsonLd = {
 
   .kbd {
     font-family: var(--mono);
-    font-size: 0.68rem;
+    font-size: var(--t-xs);
     padding: 0.1rem 0.4rem;
     border: 1px solid var(--line-strong);
     border-bottom-width: 2px;
-    border-radius: 5px;
+    border-radius: var(--r-s);
     color: var(--muted);
     white-space: nowrap;
   }
@@ -385,9 +397,9 @@ const jsonLd = {
   .chip {
     display: inline-block;
     font-family: var(--mono);
-    font-size: 0.72rem;
+    font-size: var(--t-xs);
     padding: 0.2rem 0.55rem;
-    border-radius: 6px;
+    border-radius: var(--r-s);
     background: var(--surface-2);
     border: 1px solid var(--line);
     color: var(--text-2);
@@ -427,7 +439,7 @@ const jsonLd = {
   .win {
     background: color-mix(in srgb, var(--surface) 92%, transparent);
     border: 1px solid var(--line-strong);
-    border-radius: 14px;
+    border-radius: var(--r);
     box-shadow: var(--shadow);
     overflow: hidden;
     backdrop-filter: blur(10px);
@@ -441,7 +453,7 @@ const jsonLd = {
     border-bottom: 1px solid var(--line);
     background: var(--surface-2);
     font-family: var(--mono);
-    font-size: 0.72rem;
+    font-size: var(--t-xs);
     color: var(--muted);
   }
 
@@ -473,7 +485,7 @@ const jsonLd = {
   .skip-link {
     position: fixed; top: -100px; left: 1rem; z-index: 1000;
     padding: 0.7rem 1.2rem; background: var(--accent); color: var(--on-accent);
-    border-radius: 10px; font-family: var(--mono); font-size: 0.85rem; transition: top 0.2s;
+    border-radius: var(--r-m); font-family: var(--mono); font-size: var(--t-s); transition: top 0.2s;
   }
   .skip-link:focus { top: 1rem; }
 
@@ -516,11 +528,11 @@ const jsonLd = {
     opacity: 0;
     pointer-events: none;
     padding: 0.7rem 1.1rem;
-    border-radius: 10px;
+    border-radius: var(--r-m);
     background: var(--text);
     color: var(--bg);
     font-family: var(--mono);
-    font-size: 0.8rem;
+    font-size: var(--t-xs);
     transition: opacity 0.3s, transform 0.4s var(--ease);
   }
 

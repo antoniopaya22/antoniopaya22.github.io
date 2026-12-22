@@ -2,6 +2,7 @@
 import { t, ids, type Lang } from '../i18n/translations';
 import { getFeaturedRepos } from '../data/github';
 import SectionHead from './SectionHead.astro';
+import ArchDiagram from './ArchDiagram.astro';
 import { projectPath, projectSlugs, projectsIndexPath, projectStrings } from '../data/projects';
 import { archIndexPath } from '../data/architecture';
 import { writingIndexPath } from '../data/writing';
@@ -28,58 +29,74 @@ const langColors: Record<string, string> = {
   HCL: '#844FBA',
 };
 
-const fmtDate = (iso?: string) =>
-  iso ? new Date(iso).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', { month: 'short', year: 'numeric' }) : '';
+// two projects lead with an image; the rest follow as a compact list
+const leadKeys = ['cloud-reference-architectures', 'palimpsesto'];
+const leads = leadKeys.map((k) => repos.find((r) => r.key === k)!).filter(Boolean);
+const rest = repos.filter((r) => !leadKeys.includes(r.key)).sort((a, b) => b.stars - a.stars);
+const imgBase = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const imgAlt = lang === 'es'
+  ? 'palimpsesto analiza un PDF: a la izquierda, la página con una instrucción oculta; a la derecha, el informe que la detecta'
+  : 'palimpsesto scanning a PDF: on the left, the page with a hidden instruction; on the right, the report that flags it';
+const href = (r: (typeof repos)[number]) =>
+  pages.has(r.slug) ? projectPath(lang, r.slug) : r.key === 'cloud-reference-architectures' ? archIndexPath(lang) : r.url;
+
 ---
 
 <section class="section" id={id.projects}>
   <div class="wrap">
-    <SectionHead n={s.n} file={s.file} title={s.title} desc={s.desc} />
+    <SectionHead n={s.n} title={s.title} desc={s.desc} />
 
-    <ul class="repos">
-      {repos.map((r, idx) => {
-        const [owner, name] = r.repo.split('/');
-        return (
-          <li class="reveal" style={`--d: ${(idx % 3) * 0.07}s`}>
-            <article class="repo card">
-              <header class="r-head mono">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
-                {pages.has(r.slug)
-                  ? <a href={projectPath(lang, r.slug)} class="r-name"><span class="r-owner">{owner}/</span>{name}</a>
-                  : <a href={r.url} target="_blank" rel="noopener noreferrer" class="r-name"><span class="r-owner">{owner}/</span>{name}</a>}
-              </header>
-
-              <p class="r-desc">{descs[r.key]}</p>
-
-              <div class="r-tags">{r.tags.map((tag) => <span class="chip">{tag}</span>)}</div>
-
-              <footer class="r-foot mono">
-                <span class="r-lang"><i style={`background:${langColors[r.language] ?? 'var(--muted)'}`}></i>{r.language}</span>
-                <span title="stars">★ {r.stars}</span>
-                <span title="forks">⑂ {r.forks}</span>
-                {r.pushedAt && <span class="r-date">{i.projects.updated} {fmtDate(r.pushedAt)}</span>}
-              </footer>
-
-              <div class="r-actions mono">
-                {pages.has(r.slug) && <a href={projectPath(lang, r.slug)} class="r-page">{ps.details} →</a>}
-                {r.key === 'cloud-reference-architectures' && <a href={archIndexPath(lang)} class="r-cases">{lang === 'es' ? 'Ver los casos' : 'See the cases'} →</a>}
-                {r.homepage && <a href={r.homepage} target="_blank" rel="noopener noreferrer" class="r-web">{i.projects.web} ↗</a>}
+    <ul class="leads">
+      {leads.map((r, idx) => (
+        <li class="reveal" style={`--d: ${idx * 0.08}s`}>
+          <article class="lead-pj card">
+            <a class="l-img" href={href(r)} tabindex="-1" aria-hidden="true">
+              {r.key === 'palimpsesto'
+                ? <img src={`${imgBase}images/project-palimpsesto.webp`} alt={imgAlt} width="1200" height="532" loading="lazy" decoding="async" />
+                : <ArchDiagram slug="web-app" lang={lang} label="" thumb />}
+            </a>
+            <div class="l-body">
+              <h3 class="l-name"><a href={href(r)}>{r.repo.split('/')[1]}</a></h3>
+              <p class="l-desc">{descs[r.key]}</p>
+              <p class="r-tags">{r.tags.map((tag) => <span class="chip">{tag}</span>)}</p>
+              <p class="r-actions">
+                {pages.has(r.slug) && <a href={projectPath(lang, r.slug)} class="r-page">{ps.details}</a>}
+                {r.key === 'cloud-reference-architectures' && <a href={archIndexPath(lang)} class="r-cases">{lang === 'es' ? 'Ver los casos' : 'See the cases'}</a>}
+                {r.homepage && <a href={r.homepage} target="_blank" rel="noopener noreferrer">{i.projects.web} ↗</a>}
                 <a href={r.url} target="_blank" rel="noopener noreferrer">{i.projects.repo} ↗</a>
-                {r.paper && <a href={r.paper} target="_blank" rel="noopener noreferrer" class="r-paper">{i.projects.paper} ↗</a>}
-              </div>
-            </article>
-          </li>
-        );
-      })}
+                {r.paper && <a href={r.paper} target="_blank" rel="noopener noreferrer">{i.projects.paper} ↗</a>}
+              </p>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+
+    <ul class="rows">
+      {rest.map((r, idx) => (
+        <li class="row reveal" style={`--d: ${idx * 0.05}s`}>
+          <div>
+            <h3 class="row-name"><a href={href(r)}>{r.repo.split('/')[1]}</a></h3>
+            <p class="row-meta mono">
+              <span class="r-lang"><i style={`background:${langColors[r.language] ?? 'var(--muted)'}`}></i>{r.language}</span>
+              {r.stars >= 5 && <span title={lang === 'es' ? 'estrellas en GitHub' : 'GitHub stars'}>★ {r.stars}</span>}
+            </p>
+          </div>
+          <p class="row-desc">{descs[r.key]}</p>
+          <p class="r-actions">
+                {pages.has(r.slug) && <a href={projectPath(lang, r.slug)} class="r-page">{ps.details}</a>}
+                {r.key === 'cloud-reference-architectures' && <a href={archIndexPath(lang)} class="r-cases">{lang === 'es' ? 'Ver los casos' : 'See the cases'}</a>}
+                {r.homepage && <a href={r.homepage} target="_blank" rel="noopener noreferrer">{i.projects.web} ↗</a>}
+                <a href={r.url} target="_blank" rel="noopener noreferrer">{i.projects.repo} ↗</a>
+                {r.paper && <a href={r.paper} target="_blank" rel="noopener noreferrer">{i.projects.paper} ↗</a>}
+          </p>
+        </li>
+      ))}
     </ul>
 
     <p class="more reveal">
       <a class="btn btn-primary" href={projectsIndexPath(lang)} data-magnetic>
         {ps.all}
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="btn btn-ghost" href={archIndexPath(lang)} data-magnetic>
-        {lang === 'es' ? 'Arquitecturas de referencia' : 'Reference architectures'}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <a class="btn btn-ghost" href={writingIndexPath(lang)} data-magnetic>
@@ -95,53 +112,57 @@ const fmtDate = (iso?: string) =>
 </section>
 
 <style>
-  .repos {
-    list-style: none;
+  .leads { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .leads li { display: flex; }
+
+  .lead-pj { display: flex; flex-direction: column; width: 100%; }
+
+  .l-img { display: block; aspect-ratio: 2.1; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--bg-2); }
+  .l-img img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; transition: transform 0.6s var(--ease); }
+  .l-img :global(.dg-scroll) { border: 0; border-radius: 0; height: 100%; overflow: hidden; display: grid; place-items: center; transition: transform 0.6s var(--ease); }
+  .l-img :global(.dg) { min-width: 0; height: 100%; padding: 0.75rem; }
+  .l-img :global(.dg-elabel) { display: none; }
+  .l-img :global(.svc-aws) { display: inline; }
+  .lead-pj:hover .l-img img, .lead-pj:hover .l-img :global(.dg-scroll) { transform: scale(1.025); }
+
+  .l-body { display: flex; flex-direction: column; flex: 1; padding: 1.4rem 1.5rem 1.4rem; }
+
+  .l-name { font-family: var(--display); font-weight: 700; font-size: var(--t-xl); letter-spacing: -0.03em; line-height: 1.1; }
+  .l-name a, .row-name a { transition: color 0.2s; }
+  .l-name a:hover, .row-name a:hover { color: var(--accent); }
+  .l-desc { color: var(--text-2); font-size: var(--t-m); line-height: 1.55; margin: 0.6rem 0 1.1rem; }
+
+  .r-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.2rem; }
+
+  .r-actions { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; font-size: var(--t-s); }
+  .l-body .r-actions { margin-top: auto; }
+  .r-actions a { color: var(--accent-2); padding: 0.15rem 0; }
+  .r-actions a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+  .rows { list-style: none; border-top: 1px solid var(--line); }
+
+  .row {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) auto;
+    gap: 0.6rem 2rem;
+    align-items: baseline;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--line);
   }
 
-  .repos li { display: flex; }
+  .row-name { font-family: var(--display); font-weight: 600; font-size: var(--t-l); letter-spacing: -0.02em; line-height: 1.2; }
+  .row-meta { display: flex; gap: 1rem; font-size: var(--t-xs); color: var(--muted); margin-top: 0.25rem; }
+  .row-desc { color: var(--text-2); font-size: var(--t-s); line-height: 1.55; max-width: 68ch; }
+  .row .r-actions { justify-content: flex-start; min-width: 18.5rem; }
 
-  .repo { display: flex; flex-direction: column; width: 100%; padding: 1.3rem 1.35rem 1.2rem; }
-  .repo:hover { transform: translateY(-4px); }
-
-  .r-head { display: flex; align-items: center; gap: 0.55rem; color: var(--muted); font-size: 0.9rem; margin-bottom: 0.8rem; }
-
-  .r-name { color: var(--accent-2); font-weight: 500; overflow-wrap: anywhere; transition: color 0.2s; }
-  .r-name:hover { color: var(--accent); }
-  .r-owner { color: var(--muted); font-weight: 400; }
-
-  .r-desc { color: var(--text-2); font-size: 0.93rem; line-height: 1.55; margin-bottom: 1rem; }
-
-  .r-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.1rem; }
-
-  .r-foot {
-    margin-top: auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem 1rem;
-    font-size: 0.74rem;
-    color: var(--muted);
-    padding-top: 0.9rem;
-    border-top: 1px solid var(--line);
-  }
-
-  .r-lang { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-2); }
+  .r-lang { display: inline-flex; align-items: center; gap: 0.45rem; }
   .r-lang i { width: 9px; height: 9px; border-radius: 50%; }
-  .r-date { margin-left: auto; }
-
-  .r-actions { display: flex; gap: 1rem; font-size: 0.75rem; margin-top: 0.8rem; }
-  .r-actions a { color: var(--muted); transition: color 0.2s; }
-  .r-actions a:hover { color: var(--accent); }
-  .r-actions .r-paper { color: var(--syn-num); }
-  .r-actions .r-web { color: var(--accent-2); }
-  .r-actions .r-page, .r-actions .r-cases { color: var(--accent); }
 
   .more { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-  @media (max-width: 1000px) { .repos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 640px) { .repos { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 1000px) {
+    .row { grid-template-columns: minmax(0, 1fr); }
+    .row .r-actions { min-width: 0; justify-content: flex-start; }
+  }
+  @media (max-width: 760px) { .leads { grid-template-columns: minmax(0, 1fr); } .l-body { padding: 1.15rem 1.2rem; } }
 </style>

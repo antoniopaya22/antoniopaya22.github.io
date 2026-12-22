@@ -96,14 +96,14 @@ const more = navSections.filter((k) => !linked.has(k)).map((k) => ({ href: `${pr
 
   .hdr-inner { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; height: 68px; }
 
-  .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; font-weight: 500; flex-shrink: 0; }
+  .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-size: var(--t-s); font-weight: 500; flex-shrink: 0; }
 
   .brand-icon {
     display: grid;
     place-items: center;
     width: 28px;
     height: 28px;
-    border-radius: 7px;
+    border-radius: var(--r-s);
     background: var(--accent);
     color: var(--on-accent);
     transition: transform 0.4s var(--ease);
@@ -124,7 +124,7 @@ const more = navSections.filter((k) => !linked.has(k)).map((k) => ({ href: `${pr
     left: 0;
     width: var(--iw, 0px);
     transform: translateX(var(--ix, 0px));
-    border-radius: 7px;
+    border-radius: var(--r-s);
     background: var(--accent-glow);
     opacity: var(--io, 0);
     transition: transform 0.5s var(--ease), width 0.5s var(--ease), opacity 0.3s;
@@ -133,9 +133,9 @@ const more = navSections.filter((k) => !linked.has(k)).map((k) => ({ href: `${pr
   .nav-link {
     display: inline-flex;
     padding: 0.45rem 0.8rem;
-    font-size: 0.82rem;
+    font-size: var(--t-xs);
     color: var(--text-2);
-    border-radius: 7px;
+    border-radius: var(--r-s);
     transition: color 0.2s, background-color 0.2s;
   }
 
@@ -152,9 +152,9 @@ const more = navSections.filter((k) => !linked.has(k)).map((k) => ({ href: `${pr
     height: 34px;
     min-width: 34px;
     padding: 0 0.6rem;
-    font-size: 0.72rem;
+    font-size: var(--t-xs);
     border: 1px solid var(--line);
-    border-radius: 9px;
+    border-radius: var(--r-m);
     background: var(--surface);
     cursor: pointer;
     transition: border-color 0.2s, color 0.2s;
@@ -180,7 +180,7 @@ const more = navSections.filter((k) => !linked.has(k)).map((k) => ({ href: `${pr
   .m-link[aria-current] { color: var(--accent); }
 
   .m-more { padding-top: 1.5rem; padding-bottom: 2rem; }
-  .m-more p { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.4rem; }
+  .m-more p { font-size: var(--t-xs); color: var(--muted); margin-bottom: 0.4rem; }
   .m-more ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
   .m-more a { display: block; padding: 0.6rem 0; color: var(--text-2); }
 
@@ -192,7 +192,7 @@ const more = navSections.filter((k) => !linked.has(k)).map((k) => ({ href: `${pr
     border-bottom: 1px solid var(--line);
     font-family: var(--display);
     font-weight: 700;
-    font-size: 1.75rem;
+    font-size: var(--t-xl);
     letter-spacing: -0.03em;
   }
 
