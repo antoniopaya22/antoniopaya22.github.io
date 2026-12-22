@@ -7,7 +7,7 @@ results:
   after: Los primeros resultados mejoraron la seguridad de un SDP con su configuración de fábrica, tanto en cada máquina como en las comunicaciones. Las cifras definitivas están en [SecureSDP](/investigacion/secure-sdp/), publicado en 2024 tras la revisión por pares.
 limits:
   - Es un preprint, así que no pasó la revisión por pares. Si vas a citar este trabajo, cita mejor [SecureSDP](/investigacion/secure-sdp/), salvo que te refieras a algo que solo esté aquí.
-  - Todavía no resuelve cómo unir varias redes. Esa parte llegó con la versión definitiva.
+  - Se centra en proteger las máquinas. Cómo unir varias redes es el otro gran tema de la versión definitiva.
 ---
 
 ## El problema

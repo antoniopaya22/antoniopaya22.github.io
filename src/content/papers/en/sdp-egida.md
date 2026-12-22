@@ -7,7 +7,7 @@ results:
   after: The first results improved the security of an SDP with its default configuration, both in each machine and in the communications. The final figures are in [SecureSDP](/en/research/secure-sdp/), published in 2024 after peer review.
 limits:
   - It is a preprint, so it did not go through peer review. If you are going to cite this work, [SecureSDP](/en/research/secure-sdp/) is the better choice, unless you mean something that is only here.
-  - It does not solve yet how to join several networks. That part came with the final version.
+  - It focuses on protecting the machines. How to join several networks is the other main topic of the final version.
 ---
 
 ## The problem
