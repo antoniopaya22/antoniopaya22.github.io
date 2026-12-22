@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import { altLang, langPath, type Lang } from '../i18n/translations';
+import { feedPath } from '../data/feed';
 import { siteUrl } from '../data/projects';
 import { formatDate, getWriting, writingIndexPath, writingPath, writingSlug, writingStrings } from '../data/writing';
 
@@ -39,6 +40,7 @@ const graph = [
     </nav>
     <h1 class="wi-title">{s.section}</h1>
     <p class="wi-lead">{s.indexLead}</p>
+    <p class="wi-feed mono"><a href={feedPath(lang)}>{s.feed}</a></p>
     <ol class="wi-list">
       {pieces.map((p) => (
         <li>
@@ -58,6 +60,8 @@ const graph = [
 </Layout>
 
 <style>
+  .wi-feed { font-size: 0.85rem; margin: -1.8rem 0 2.6rem; }
+  .wi-feed a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 0.18em; }
   .wi { padding-top: clamp(6.5rem, 12vw, 9rem); padding-bottom: clamp(4rem, 8vw, 6rem); }
   .crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.78rem; color: var(--muted); margin-bottom: 2rem; }
   .crumbs a { color: var(--accent-2); }
