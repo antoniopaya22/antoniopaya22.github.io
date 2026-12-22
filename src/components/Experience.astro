@@ -10,25 +10,17 @@ const i = t(lang);
 const id = ids(lang);
 const s = i.sections.experience;
 
-// decorative short "commit hash", stable per entry
-const hash = (str: string) => {
-  let h = 2166136261;
-  for (let k = 0; k < str.length; k++) h = Math.imul(h ^ str.charCodeAt(k), 16777619);
-  return (h >>> 0).toString(16).padStart(8, '0').slice(0, 7);
-};
-
 const lanes = { ind: lang === 'es' ? 'industria' : 'industry', acad: lang === 'es' ? 'academia' : 'academia' };
 
 const jobs = i.experience.jobs.map((j) => ({
   ...j,
   lane: /UNIR|Universi|Fundación|Foundation/.test(j.company) ? 'acad' : 'ind',
-  sha: hash(j.company + j.period),
 }));
 ---
 
 <section class="section" id={id.experience}>
   <div class="wrap">
-    <SectionHead n={s.n} file={s.file} title={s.title} desc={s.desc} />
+    <SectionHead n={s.n} title={s.title} desc={s.desc} />
 
     <div class="legend mono reveal">
       <span><i class="lg lg-ind"></i>{lanes.ind}</span>
@@ -42,8 +34,7 @@ const jobs = i.experience.jobs.map((j) => ({
 
           <article class="c-card card">
             <header class="c-top mono">
-              <span class="sha">{job.sha}</span>
-              {job.current && <span class="ref">HEAD → {lanes[job.lane as 'ind' | 'acad']}</span>}
+              {job.current && <span class="ref">{i.experience.current}</span>}
               <span class="period">{job.period}</span>
             </header>
 
@@ -58,7 +49,7 @@ const jobs = i.experience.jobs.map((j) => ({
             </div>
 
             <ul class="c-points">
-              {job.points.map((p) => <li><span class="plus mono" aria-hidden="true">+</span>{p}</li>)}
+              {job.points.map((p) => <li>{p}</li>)}
             </ul>
 
             <div class="c-tags">
@@ -69,7 +60,7 @@ const jobs = i.experience.jobs.map((j) => ({
       ))}
       <li class="commit init reveal lane-acad">
         <div class="graph" aria-hidden="true"><span class="node"></span></div>
-        <p class="init-msg mono"><span class="sha">0000001</span> git init <span class="dim">— {lang === 'es' ? 'Grado en Ingeniería Informática del Software, Universidad de Oviedo · 2015' : 'BSc in Computer Science (Software Engineering), University of Oviedo · 2015'}</span></p>
+        <p class="init-msg">{lang === 'es' ? '2015 · Empieza el Grado en Ingeniería Informática del Software en la Universidad de Oviedo' : '2015 · Starts the BSc in Computer Science (Software Engineering) at the University of Oviedo'}</p>
       </li>
     </ol>
   </div>
@@ -79,7 +70,7 @@ const jobs = i.experience.jobs.map((j) => ({
   .legend {
     display: flex;
     gap: 1.5rem;
-    font-size: 0.75rem;
+    font-size: var(--t-xs);
     color: var(--muted);
     margin-bottom: 1.5rem;
   }
@@ -156,22 +147,21 @@ const jobs = i.experience.jobs.map((j) => ({
     align-items: center;
     gap: 0.75rem;
     flex-wrap: wrap;
-    font-size: 0.72rem;
+    font-size: var(--t-xs);
     margin-bottom: 0.9rem;
   }
 
-  .sha { color: var(--syn-num); }
-
   .ref {
     padding: 0.1rem 0.5rem;
-    border-radius: 5px;
+    border-radius: var(--r-s);
     background: var(--accent-glow);
     color: var(--accent);
   }
 
   .lane-acad .ref { background: color-mix(in srgb, var(--accent-2) 14%, transparent); color: var(--accent-2); }
 
-  .period { margin-left: auto; color: var(--muted); }
+  .period { color: var(--muted); }
+  .ref { order: 2; }
 
   .c-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.9rem; }
 
@@ -183,7 +173,7 @@ const jobs = i.experience.jobs.map((j) => ({
     place-items: center;
     padding: 6px 8px;
     background: #fff;
-    border-radius: 9px;
+    border-radius: var(--r-m);
     border: 1px solid var(--line);
   }
 
@@ -193,29 +183,27 @@ const jobs = i.experience.jobs.map((j) => ({
   .c-role {
     font-family: var(--display);
     font-weight: 700;
-    font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+    font-size: var(--t-xl);
     letter-spacing: -0.03em;
     line-height: 1.1;
   }
 
-  .c-company { color: var(--text-2); font-size: 0.95rem; }
+  .c-company { color: var(--text-2); font-size: var(--t-s); }
   .c-type { color: var(--muted); }
 
   .c-points { list-style: none; color: var(--text-2); margin-bottom: 1rem; max-width: 72ch; }
-  .c-points li { display: flex; gap: 0.7rem; margin-bottom: 0.25rem; font-size: 0.97rem; }
-  .plus { color: #28C840; flex-shrink: 0; }
+  .c-points li { position: relative; padding-left: 1.1rem; margin-bottom: 0.25rem; font-size: var(--t-s); }
+  .c-points li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
 
   .c-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 
   .init { padding-bottom: 0; }
   .init .node { top: 0.35rem; border-style: dashed; }
   .init .graph::after { top: calc(0.35rem + 6px); }
-  .init-msg { font-size: 0.78rem; padding-top: 0.15rem; color: var(--text-2); }
-  .dim { color: var(--muted); }
+  .init-msg { font-size: var(--t-xs); padding-top: 0.15rem; color: var(--text-2); }
 
   @media (max-width: 600px) {
     .commit { grid-template-columns: 58px minmax(0, 1fr); }
-    .period { margin-left: 0; width: 100%; }
     .c-card { padding: 1rem 1.05rem 1.15rem; }
   }
 </style>

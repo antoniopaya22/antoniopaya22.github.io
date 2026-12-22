@@ -79,25 +79,25 @@ const graph = [
 
 <style>
   .ai-head { margin-bottom: 2.5rem; }
-  .ai-title { font-family: var(--display); font-weight: 700; font-size: clamp(2.8rem, 8vw, 5.5rem); line-height: 0.95; letter-spacing: -0.035em; }
-  .ai-lead { color: var(--text-2); font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 60ch; margin-top: 1.2rem; line-height: 1.55; }
+  .ai-title { font-family: var(--display); font-weight: 700; font-size: var(--t-3xl); line-height: 0.95; letter-spacing: -0.035em; }
+  .ai-lead { color: var(--text-2); font-size: var(--t-l); max-width: 60ch; margin-top: 1.2rem; line-height: 1.55; }
   .ai-how { color: var(--muted); max-width: 60ch; margin-top: 0.8rem; }
   .ai-repo { margin-top: 1.5rem; }
-  .ai-h { font-family: var(--display); font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: -0.02em; margin: 0 0 0.5rem; }
+  .ai-h { font-family: var(--display); font-size: var(--t-xl); letter-spacing: -0.02em; margin: 0 0 0.5rem; }
   .ai-routes, .ai-mat { margin-bottom: 2.8rem; }
   .rt-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin-top: 1.2rem; }
   .rt { padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; }
-  .rt-title { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
-  .rt-q { font-family: var(--display); font-size: 1.15rem; line-height: 1.3; color: var(--text); }
+  .rt-title { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  .rt-q { font-family: var(--display); font-size: var(--t-l); line-height: 1.3; color: var(--text); }
   .rt-steps { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; margin-top: auto; padding-top: 0.4rem; border-top: 1px solid var(--line); }
-  .rt-steps a { color: var(--accent-2); font-size: 0.93rem; }
+  .rt-steps a { color: var(--accent-2); font-size: var(--t-s); }
   .rt-steps a:hover { color: var(--accent); }
-  .rt-n { font-size: 0.72rem; color: var(--muted); margin-right: 0.3rem; }
+  .rt-n { font-size: var(--t-xs); color: var(--muted); margin-right: 0.3rem; }
   .mat-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.8rem; margin-top: 1rem; }
-  .mat { border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 1rem; }
-  .mat dt { font-size: 0.82rem; color: var(--text); margin-bottom: 0.3rem; }
+  .mat { border: 1px solid var(--line); border-radius: var(--r-m); padding: 0.8rem 1rem; }
+  .mat dt { font-size: var(--t-xs); color: var(--text); margin-bottom: 0.3rem; }
   .mat-n { color: var(--accent); margin-right: 0.2rem; }
-  .mat dd { margin: 0; color: var(--text-2); font-size: 0.9rem; line-height: 1.5; }
+  .mat dd { margin: 0; color: var(--text-2); font-size: var(--t-s); line-height: 1.5; }
   .ai-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .ai-list li { display: flex; }
   .ai-card { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.2rem 1.3rem 1.3rem; width: 100%; }
@@ -106,10 +106,10 @@ const graph = [
   .ai-thumb :global(.dg) { min-width: 0; }
   .ai-thumb :global(.dg-elabel) { display: none; }
   .ai-thumb :global(.svc-onprem) { display: inline; }
-  .ai-n { font-size: 0.72rem; color: var(--accent); }
-  .ai-name { font-family: var(--display); font-weight: 700; font-size: 1.4rem; letter-spacing: -0.02em; color: var(--text); line-height: 1.15; }
-  .ai-sum { color: var(--text-2); font-size: 0.93rem; line-height: 1.5; }
-  .ai-go { margin-top: auto; padding-top: 0.5rem; font-size: 0.78rem; color: var(--accent-2); }
+  .ai-n { font-size: var(--t-xs); color: var(--accent); }
+  .ai-name { font-family: var(--display); font-weight: 700; font-size: var(--t-l); letter-spacing: -0.02em; color: var(--text); line-height: 1.15; }
+  .ai-sum { color: var(--text-2); font-size: var(--t-s); line-height: 1.5; }
+  .ai-go { margin-top: auto; padding-top: 0.5rem; font-size: var(--t-xs); color: var(--accent-2); }
   .ai-card:hover .ai-go { color: var(--accent); }
   @media (max-width: 760px) { .ai-list { grid-template-columns: minmax(0, 1fr); } }
 </style>

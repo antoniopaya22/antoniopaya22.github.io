@@ -2,6 +2,7 @@
 import { t, ids, type Lang } from '../i18n/translations';
 import { getFeaturedRepos } from '../data/github';
 import SectionHead from './SectionHead.astro';
+import { projectShot } from '../data/shots';
 import { projectPath, projectSlugs, projectsIndexPath, projectStrings } from '../data/projects';
 import { archIndexPath } from '../data/architecture';
 import { writingIndexPath } from '../data/writing';
@@ -28,58 +29,54 @@ const langColors: Record<string, string> = {
   HCL: '#844FBA',
 };
 
-const fmtDate = (iso?: string) =>
-  iso ? new Date(iso).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', { month: 'short', year: 'numeric' }) : '';
+const items = repos.map((r) => ({ r, shot: projectShot(r.slug, lang)! }));
+const href = (r: (typeof repos)[number]) =>
+  pages.has(r.slug) ? projectPath(lang, r.slug) : r.key === 'cloud-reference-architectures' ? archIndexPath(lang) : r.url;
+
 ---
 
 <section class="section" id={id.projects}>
   <div class="wrap">
-    <SectionHead n={s.n} file={s.file} title={s.title} desc={s.desc} />
+    <SectionHead n={s.n} title={s.title} desc={s.desc} />
 
-    <ul class="repos">
-      {repos.map((r, idx) => {
-        const [owner, name] = r.repo.split('/');
-        return (
-          <li class="reveal" style={`--d: ${(idx % 3) * 0.07}s`}>
-            <article class="repo card">
-              <header class="r-head mono">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
-                {pages.has(r.slug)
-                  ? <a href={projectPath(lang, r.slug)} class="r-name"><span class="r-owner">{owner}/</span>{name}</a>
-                  : <a href={r.url} target="_blank" rel="noopener noreferrer" class="r-name"><span class="r-owner">{owner}/</span>{name}</a>}
-              </header>
-
-              <p class="r-desc">{descs[r.key]}</p>
-
-              <div class="r-tags">{r.tags.map((tag) => <span class="chip">{tag}</span>)}</div>
-
-              <footer class="r-foot mono">
+    <div class="show reveal">
+      <ul class="rows">
+        {items.map(({ r, shot }, idx) => (
+          <li class:list={['row', { on: idx === 0 }]} data-k={idx}>
+            <img class="row-img" src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+            <div class="row-top">
+              <h3 class="row-name"><a href={href(r)}>{r.repo.split('/')[1]}</a></h3>
+              <p class="row-meta mono">
                 <span class="r-lang"><i style={`background:${langColors[r.language] ?? 'var(--muted)'}`}></i>{r.language}</span>
-                <span title="stars">★ {r.stars}</span>
-                <span title="forks">⑂ {r.forks}</span>
-                {r.pushedAt && <span class="r-date">{i.projects.updated} {fmtDate(r.pushedAt)}</span>}
-              </footer>
-
-              <div class="r-actions mono">
-                {pages.has(r.slug) && <a href={projectPath(lang, r.slug)} class="r-page">{ps.details} →</a>}
-                {r.key === 'cloud-reference-architectures' && <a href={archIndexPath(lang)} class="r-cases">{lang === 'es' ? 'Ver los casos' : 'See the cases'} →</a>}
-                {r.homepage && <a href={r.homepage} target="_blank" rel="noopener noreferrer" class="r-web">{i.projects.web} ↗</a>}
-                <a href={r.url} target="_blank" rel="noopener noreferrer">{i.projects.repo} ↗</a>
-                {r.paper && <a href={r.paper} target="_blank" rel="noopener noreferrer" class="r-paper">{i.projects.paper} ↗</a>}
-              </div>
-            </article>
+                {r.stars >= 5 && <span title={lang === 'es' ? 'estrellas en GitHub' : 'GitHub stars'}>★ {r.stars}</span>}
+              </p>
+            </div>
+            <p class="row-desc">{descs[r.key]}</p>
+            <p class="r-actions">
+              {pages.has(r.slug) && <a href={projectPath(lang, r.slug)} class="r-page">{ps.details}</a>}
+              {r.key === 'cloud-reference-architectures' && <a href={archIndexPath(lang)} class="r-cases">{lang === 'es' ? 'Ver los casos' : 'See the cases'}</a>}
+              {r.homepage && <a href={r.homepage} target="_blank" rel="noopener noreferrer">{i.projects.web} ↗</a>}
+              <a href={r.url} target="_blank" rel="noopener noreferrer">{i.projects.repo} ↗</a>
+              {r.paper && <a href={r.paper} target="_blank" rel="noopener noreferrer">{i.projects.paper} ↗</a>}
+            </p>
           </li>
-        );
-      })}
-    </ul>
+        ))}
+      </ul>
+
+      {/* the picture of the project under the pointer (or with the keyboard focus); on small screens each row shows its own */}
+      <div class="stage" aria-hidden="true">
+        {items.map(({ r, shot }, idx) => (
+          <a class:list={['shot', { on: idx === 0 }]} href={href(r)} tabindex="-1" data-k={idx}>
+            <img src={shot.src} alt="" width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+            <span class="shot-tags">{r.tags.map((tag) => <span class="chip">{tag}</span>)}</span>
+          </a>
+        ))}
+      </div>
+    </div>
 
     <p class="more reveal">
       <a class="btn btn-primary" href={projectsIndexPath(lang)} data-magnetic>
         {ps.all}
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="btn btn-ghost" href={archIndexPath(lang)} data-magnetic>
-        {lang === 'es' ? 'Arquitecturas de referencia' : 'Reference architectures'}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <a class="btn btn-ghost" href={writingIndexPath(lang)} data-magnetic>
@@ -95,53 +92,70 @@ const fmtDate = (iso?: string) =>
 </section>
 
 <style>
-  .repos {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
+  .show { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+
+  .rows { list-style: none; border-top: 1px solid var(--line); }
+
+  .row { position: relative; padding: 1.05rem 0 1.05rem 1.1rem; border-bottom: 1px solid var(--line); }
+
+  /* marks which project the picture belongs to */
+  .row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.35s var(--ease);
   }
 
-  .repos li { display: flex; }
+  .row.on::before { transform: none; }
+  .row-img { display: none; }
 
-  .repo { display: flex; flex-direction: column; width: 100%; padding: 1.3rem 1.35rem 1.2rem; }
-  .repo:hover { transform: translateY(-4px); }
+  .row-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; }
+  .row-name { font-family: var(--display); font-weight: 600; font-size: var(--t-l); letter-spacing: -0.02em; line-height: 1.2; }
+  .row-name a { transition: color 0.2s; }
+  .row.on .row-name a, .row-name a:hover { color: var(--accent); }
+  .row-meta { display: flex; gap: 1rem; font-size: var(--t-xs); color: var(--muted); }
+  .row-desc { color: var(--text-2); font-size: var(--t-s); line-height: 1.5; margin: 0.35rem 0 0.4rem; }
 
-  .r-head { display: flex; align-items: center; gap: 0.55rem; color: var(--muted); font-size: 0.9rem; margin-bottom: 0.8rem; }
-
-  .r-name { color: var(--accent-2); font-weight: 500; overflow-wrap: anywhere; transition: color 0.2s; }
-  .r-name:hover { color: var(--accent); }
-  .r-owner { color: var(--muted); font-weight: 400; }
-
-  .r-desc { color: var(--text-2); font-size: 0.93rem; line-height: 1.55; margin-bottom: 1rem; }
-
-  .r-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.1rem; }
-
-  .r-foot {
-    margin-top: auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem 1rem;
-    font-size: 0.74rem;
-    color: var(--muted);
-    padding-top: 0.9rem;
-    border-top: 1px solid var(--line);
-  }
-
-  .r-lang { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-2); }
+  .r-lang { display: inline-flex; align-items: center; gap: 0.45rem; }
   .r-lang i { width: 9px; height: 9px; border-radius: 50%; }
-  .r-date { margin-left: auto; }
 
-  .r-actions { display: flex; gap: 1rem; font-size: 0.75rem; margin-top: 0.8rem; }
-  .r-actions a { color: var(--muted); transition: color 0.2s; }
-  .r-actions a:hover { color: var(--accent); }
-  .r-actions .r-paper { color: var(--syn-num); }
-  .r-actions .r-web { color: var(--accent-2); }
-  .r-actions .r-page, .r-actions .r-cases { color: var(--accent); }
+  .r-actions { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; font-size: var(--t-s); }
+  .r-actions a { color: var(--accent-2); padding: 0.1rem 0; }
+  .r-actions a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+  .stage { position: sticky; top: 6rem; display: grid; }
+  .shot { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.35s, transform 0.5s var(--ease), visibility 0s 0.35s; }
+  .shot.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .shot img { width: 100%; height: auto; border-radius: var(--r); border: 1px solid var(--line-strong); box-shadow: var(--shadow); }
+  .shot-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.9rem; }
 
   .more { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-  @media (max-width: 1000px) { .repos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 640px) { .repos { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 1000px) {
+    .show { grid-template-columns: minmax(0, 1fr); }
+    .stage { display: none; }
+    .rows { border-top: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+    .row { padding: 0; border: 0; }
+    .row::before { display: none; }
+    .row-img { display: block; width: 100%; height: auto; border-radius: var(--r-m); border: 1px solid var(--line); margin-bottom: 0.85rem; }
+    .row.on .row-name a { color: inherit; }
+  }
+  @media (max-width: 640px) { .rows { grid-template-columns: minmax(0, 1fr); } }
 </style>
+
+<script>
+  // the picture follows the pointer or the keyboard focus, and stays on the last project visited
+  document.querySelectorAll<HTMLElement>('.show').forEach((show) => {
+    const rows = show.querySelectorAll<HTMLElement>('.row');
+    const pick = (k?: string) => show.querySelectorAll<HTMLElement>('.row, .shot').forEach((el) => el.classList.toggle('on', el.dataset.k === k));
+    rows.forEach((row) => {
+      row.addEventListener('pointerenter', () => pick(row.dataset.k));
+      row.addEventListener('focusin', () => pick(row.dataset.k));
+    });
+  });
+</script>

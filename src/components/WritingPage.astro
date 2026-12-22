@@ -14,7 +14,8 @@ const s = writingStrings[lang];
 const d = piece.data;
 const slug = writingSlug(piece);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const { Content } = await render(piece);
+const { Content, headings } = await render(piece);
+const toc = headings.filter((h) => h.depth === 2);
 const pageUrl = `${siteUrl}${writingPath(lang, slug)}`;
 const other = altLang(lang);
 const hasOther = (await getWriting(other)).some((p) => writingSlug(p) === slug);
@@ -46,6 +47,7 @@ const graph = [
       <span aria-hidden="true">/</span>
       <span aria-current="page">{slug}</span>
     </nav>
+    <div class:list={['wp-grid', { 'has-toc': toc.length > 2 }]}>
     <article class="wp-article">
       <header class="wp-head">
         <p class="wp-meta mono">
@@ -68,45 +70,77 @@ const graph = [
       )}
       <p class="wp-sign">{s.byline} <a href={profiles.find((p) => p.label === 'GitHub')!.href} rel="author">Antonio Payá González</a>.</p>
     </article>
+    {toc.length > 2 && (
+      <nav class="toc" aria-labelledby="toc-h">
+        <p id="toc-h" class="toc-h">{lang === 'es' ? 'En esta página' : 'On this page'}</p>
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </nav>
+    )}
+    </div>
     <p class="wp-back mono"><a href={writingIndexPath(lang)}>← {s.back}</a></p>
   </main>
   <Footer lang={lang} />
 </Layout>
 
 <style>
-  .wp { padding-top: clamp(6.5rem, 12vw, 9rem); padding-bottom: clamp(4rem, 8vw, 6rem); }
-  .crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.78rem; color: var(--muted); margin-bottom: 2rem; }
+  .wp { padding-top: clamp(5.75rem, 8vw, 7rem); padding-bottom: clamp(4rem, 8vw, 6rem); }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: var(--t-xs); color: var(--muted); margin-bottom: 2rem; }
   .crumbs a { color: var(--accent-2); }
   .crumbs a:hover { color: var(--accent); }
   .crumbs [aria-current] { color: var(--text-2); }
-  .wp-article { max-width: 72ch; }
-  .wp-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center; font-size: 0.75rem; color: var(--muted); }
-  .kind { padding: 0.15rem 0.55rem; border-radius: 6px; border: 1px solid currentColor; }
+  .wp-article { max-width: 72ch; min-width: 0; }
+  .toc { display: none; }
+  @media (min-width: 1100px) {
+    .wp-grid.has-toc { display: grid; grid-template-columns: minmax(0, 72ch) minmax(0, 17rem); justify-content: space-between; gap: 4rem; }
+    .toc { display: block; position: sticky; top: 6.5rem; align-self: start; max-height: calc(100vh - 8rem); overflow-y: auto; }
+  }
+  .toc-h { font-size: var(--t-s); font-weight: 600; margin-bottom: 0.6rem; }
+  .toc ol { list-style: none; border-left: 1px solid var(--line); }
+  .toc a { display: block; padding: 0.35rem 0 0.35rem 1rem; margin-left: -1px; border-left: 1px solid transparent; font-size: var(--t-s); line-height: 1.4; color: var(--muted); transition: color 0.2s, border-color 0.2s; }
+  .toc a:hover { color: var(--text); }
+  .toc a.on { color: var(--accent); border-color: var(--accent); }
+  .wp-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center; font-size: var(--t-xs); color: var(--muted); }
+  .kind { padding: 0.15rem 0.55rem; border-radius: var(--r-s); border: 1px solid currentColor; }
   .kind-article { color: var(--accent); }
   .kind-note { color: var(--accent-2); }
   .tag { color: var(--muted); }
-  .wp-title { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; letter-spacing: -0.03em; margin: 1rem 0 1rem; }
-  .wp-sum { color: var(--text-2); font-size: clamp(1.05rem, 2vw, 1.2rem); line-height: 1.55; margin-bottom: 2rem; }
-  .wp-prose { color: var(--text-2); font-size: 1.04rem; line-height: 1.75; }
-  .wp-prose :global(h2) { font-family: var(--display); font-size: 1.55rem; letter-spacing: -0.02em; color: var(--text); margin: 2.4rem 0 0.8rem; line-height: 1.2; }
-  .wp-prose :global(h3) { font-size: 1.15rem; color: var(--text); margin: 1.8rem 0 0.6rem; }
+  .wp-title { font-family: var(--display); font-weight: 700; font-size: var(--t-h); line-height: 1.05; letter-spacing: -0.03em; margin: 1rem 0 1rem; }
+  .wp-sum { color: var(--text-2); font-size: var(--t-l); line-height: 1.55; margin-bottom: 2rem; }
+  .wp-prose { color: var(--text-2); font-size: var(--t-m); line-height: 1.75; }
+  .wp-prose :global(h2) { font-family: var(--display); font-size: var(--t-xl); letter-spacing: -0.02em; color: var(--text); margin: 2.4rem 0 0.8rem; line-height: 1.2; }
+  .wp-prose :global(h3) { font-size: var(--t-l); color: var(--text); margin: 1.8rem 0 0.6rem; }
   .wp-prose :global(p), .wp-prose :global(ul), .wp-prose :global(ol), .wp-prose :global(pre), .wp-prose :global(table) { margin-bottom: 1.1rem; }
   .wp-prose :global(ul), .wp-prose :global(ol) { padding-left: 1.3rem; }
   .wp-prose :global(li) { margin-bottom: 0.4rem; }
   .wp-prose :global(li::marker) { color: var(--accent); }
-  .wp-prose :global(code) { font-family: var(--mono); font-size: 0.88em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 0.05rem 0.35rem; }
-  .wp-prose :global(pre) { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; overflow-x: auto; font-size: 0.86rem; line-height: 1.55; }
+  .wp-prose :global(code) { font-family: var(--mono); font-size: 0.88em; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-s); padding: 0.05rem 0.35rem; }
+  .wp-prose :global(pre) { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m); padding: 1rem 1.1rem; overflow-x: auto; font-size: var(--t-s); line-height: 1.55; }
   .wp-prose :global(pre code) { background: none; border: 0; padding: 0; font-size: inherit; }
   .wp-prose :global(blockquote) { border-left: 2px solid var(--accent); padding-left: 1rem; color: var(--text); margin: 0 0 1.1rem; }
-  .wp-prose :global(table) { border-collapse: collapse; font-size: 0.9rem; display: block; overflow-x: auto; }
+  .wp-prose :global(table) { border-collapse: collapse; font-size: var(--t-s); display: block; overflow-x: auto; }
   .wp-prose :global(th), .wp-prose :global(td) { border: 1px solid var(--line); padding: 0.45rem 0.7rem; text-align: left; vertical-align: top; }
   .wp-links { padding: 1.1rem 1.3rem; margin-top: 2.4rem; }
-  .wp-links h2 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; margin-bottom: 0.6rem; }
+  .wp-links h2 { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; margin-bottom: 0.6rem; }
   .wp-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
   .wp-links a { color: var(--accent-2); }
-  .wp-synd { margin-top: 1.6rem; font-size: 0.8rem; color: var(--muted); }
+  .wp-synd { margin-top: 1.6rem; font-size: var(--t-xs); color: var(--muted); }
   .wp-synd a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 0.18em; }
   .wp-sign { margin-top: 1.6rem; color: var(--text-2); }
   .wp-sign a, .wp-back a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 0.18em; }
-  .wp-back { margin-top: 2.4rem; font-size: 0.85rem; }
+  .wp-back { margin-top: 2.4rem; font-size: var(--t-s); }
 </style>
+
+<script>
+  // mark the section being read in the table of contents
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a'));
+  const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter((h): h is HTMLElement => !!h);
+  if (heads.length) {
+    const mark = () => {
+      let k = -1;
+      heads.forEach((h, n) => { if (h.getBoundingClientRect().top < innerHeight * 0.3) k = n; });
+      links.forEach((a, n) => { a.classList.toggle('on', n === k); });
+    };
+    window.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+    mark();
+  }
+</script>

@@ -101,7 +101,7 @@ const groups = [
   .pal-box {
     background: var(--surface);
     border: 1px solid var(--line-strong);
-    border-radius: 14px;
+    border-radius: var(--r);
     box-shadow: var(--shadow), 0 0 0 1px var(--accent-glow);
     overflow: hidden;
     display: flex;
@@ -125,12 +125,12 @@ const groups = [
     outline: none;
     color: var(--text);
     font: inherit;
-    font-size: 1rem;
+    font-size: var(--t-m);
   }
 
   .pal-list { overflow-y: auto; padding: 0.4rem; }
 
-  .pal-glabel { font-size: 0.66rem; color: var(--muted); padding: 0.7rem 0.75rem 0.35rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .pal-glabel { font-size: var(--t-xs); color: var(--muted); padding: 0.7rem 0.75rem 0.35rem; text-transform: uppercase; letter-spacing: 0.08em; }
 
   .pal-item {
     display: flex;
@@ -139,31 +139,31 @@ const groups = [
     width: 100%;
     padding: 0.6rem 0.75rem;
     border: 0;
-    border-radius: 9px;
+    border-radius: var(--r-m);
     background: transparent;
     text-align: left;
     cursor: pointer;
-    font-size: 0.95rem;
+    font-size: var(--t-s);
   }
 
   .pal-item[hidden], .pal-group[hidden], .pal-empty[hidden] { display: none; }
 
-  .pal-chev { color: transparent; font-size: 0.75rem; }
+  .pal-chev { color: transparent; font-size: var(--t-xs); }
   .pal-label { flex: 1; }
-  .pal-hint { font-size: 0.7rem; color: var(--muted); }
+  .pal-hint { font-size: var(--t-xs); color: var(--muted); }
 
   .pal-item.is-active { background: var(--surface-2); }
   .pal-item.is-active .pal-chev { color: var(--accent); }
   .pal-item.is-active .pal-label { color: var(--accent); }
 
-  .pal-empty { padding: 1.5rem; text-align: center; color: var(--muted); font-size: 0.8rem; }
+  .pal-empty { padding: 1.5rem; text-align: center; color: var(--muted); font-size: var(--t-xs); }
 
   .pal-foot {
     display: flex;
     gap: 1.25rem;
     padding: 0.6rem 1.1rem;
     border-top: 1px solid var(--line);
-    font-size: 0.66rem;
+    font-size: var(--t-xs);
     color: var(--muted);
   }
 </style>

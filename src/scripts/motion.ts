@@ -18,28 +18,6 @@ const finePointer = matchMedia('(pointer: fine)').matches;
 const $$ = <T extends HTMLElement = HTMLElement>(sel: string, ctx: ParentNode = document) =>
   Array.from(ctx.querySelectorAll<T>(sel));
 
-/* ---------- text scramble ("decrypt"), used on small mono labels ---------- */
-const GLYPHS = '!<>-_\\/[]{}=+*^?#$%&01';
-function scramble(el: HTMLElement, duration = 0.8) {
-  const final = el.dataset.text || el.textContent || '';
-  el.dataset.text = final;
-  const state = { p: 0 };
-  gsap.to(state, {
-    p: 1,
-    duration,
-    ease: 'none',
-    onUpdate: () => {
-      let out = '';
-      for (let i = 0; i < final.length; i++) {
-        const ch = final[i];
-        out += ch === ' ' || state.p >= 0.25 + 0.75 * (i / final.length) ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0];
-      }
-      el.textContent = out;
-    },
-    onComplete: () => { el.textContent = final; },
-  });
-}
-
 function init() {
   /* ---------- generic reveals, batched so siblings stagger together ---------- */
   const reveals = $$('.reveal');
@@ -62,10 +40,6 @@ function init() {
         // hand the element back to CSS (hover transforms, transitions)
         clearProps: 'opacity,transform',
         onComplete: () => els.forEach((el) => el.classList.remove('rv-wait')),
-      });
-      els.forEach((el) => {
-        const file = (el as HTMLElement).querySelector<HTMLElement>('.sh-file, .c-file');
-        if (file) scramble(file);
       });
     },
   });

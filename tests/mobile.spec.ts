@@ -14,3 +14,10 @@ test('no horizontal overflow on mobile', async ({ page }) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test('without a pointer every project shows its own picture', async ({ page }) => {
+  await page.goto('/');
+  const imgs = page.locator('#proyectos .row-img');
+  for (let k = 0; k < (await imgs.count()); k++) await expect(imgs.nth(k)).toBeVisible();
+  await expect(page.locator('#proyectos .stage')).toBeHidden();
+});

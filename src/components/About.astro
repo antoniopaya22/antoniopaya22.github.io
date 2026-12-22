@@ -21,7 +21,7 @@ const facts = i.about.facts;
 
 <section class="section" id={id.about}>
   <div class="wrap">
-    <SectionHead n={s.n} file={s.file} title={s.title} desc={s.desc} />
+    <SectionHead n={s.n} title={s.title} desc={s.desc} />
 
     <div class="about-grid">
       <div class="about-text">
@@ -31,37 +31,26 @@ const facts = i.about.facts;
         </div>
       </div>
 
-      <div class="win code reveal" style="--d: 0.15s">
-        <div class="win-bar">
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="code-tab">{lang === 'es' ? 'perfil.ts' : 'profile.ts'}</span>
-        </div>
-        <pre tabindex="0" role="group" aria-label="antonio.ts" class="code-body mono"><code><span class="ln">1</span><span class="k">export const</span> antonio <span class="k">=</span> {'{'}
-<span class="ln">2</span>  <span class="p">name</span>: <span class="s">'Antonio Payá González'</span>,
-<span class="ln">3</span>  <span class="p">roles</span>: [<span class="s">'Software Architect'</span>, <span class="s">'Professor'</span>],
-<span class="ln">4</span>  <span class="p">company</span>: <span class="s">'TheNextPangea'</span>,
-<span class="ln">5</span>  <span class="p">university</span>: <span class="s">'UNIR'</span>,
-<span class="ln">6</span>  <span class="p">phd</span>: {'{'} <span class="p">field</span>: <span class="s">'Software Engineering'</span>, <span class="p">year</span>: <span class="n">2025</span> {'}'},
-<span class="ln">7</span>  <span class="p">location</span>: <span class="s">'{facts[0].v}'</span>,
-<span class="ln">8</span>  <span class="p">languages</span>: [<span class="s">'es'</span>, <span class="s">'en'</span>],
-<span class="ln">9</span>  <span class="p">openToCollab</span>: <span class="k">true</span>, <span class="c">// ✓</span>
-<span class="ln">10</span>{'}'} <span class="k">as const</span>;</code></pre>
+      <div class="focus-col reveal" style="--d: 0.15s">
+        <h3 class="focus-title">{i.about.focusTitle}</h3>
+        <ul class="focus">
+          {i.about.focus.map((f, idx) => (
+            <li class="focus-row">
+              <span class="focus-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={icons[idx]} />
+              </span>
+              <div>
+                <h4 class="focus-h">{f.title}</h4>
+                <p class="focus-d">{f.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <dl class="facts">
+          {facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
+        </dl>
       </div>
     </div>
-
-    <h3 class="focus-title mono reveal"><span class="accent">#</span> {i.about.focusTitle}</h3>
-    <ul class="focus">
-      {i.about.focus.map((f, idx) => (
-        <li class="focus-card card reveal" style={`--d: ${idx * 0.07}s`}>
-          <span class="focus-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={icons[idx]} />
-          </span>
-          <span class="focus-n mono">0{idx + 1}</span>
-          <h4 class="focus-h">{f.title}</h4>
-          <p class="focus-d">{f.desc}</p>
-        </li>
-      ))}
-    </ul>
   </div>
 </section>
 
@@ -76,7 +65,7 @@ const facts = i.about.facts;
   .lead {
     font-family: var(--display);
     font-weight: 500;
-    font-size: clamp(1.45rem, 2.4vw, 2rem);
+    font-size: var(--t-xl);
     line-height: 1.25;
     letter-spacing: -0.02em;
     margin-bottom: 1.75rem;
@@ -87,80 +76,36 @@ const facts = i.about.facts;
   .body { color: var(--text-2); }
   .body p { margin-bottom: 1rem; }
 
-  .code { position: sticky; top: 100px; }
+  .focus-title { font-size: var(--t-s); font-weight: 500; color: var(--muted); margin-bottom: 0.4rem; }
 
-  .code-tab {
-    padding: 0.15rem 0.6rem;
-    border-radius: 6px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    color: var(--text-2);
-  }
+  .focus { list-style: none; }
 
-  .code-body {
-    padding: 1.1rem 1.2rem 1.25rem 0.6rem;
-    font-size: 0.8rem;
-    line-height: 1.85;
-    overflow-x: auto;
-    color: var(--text);
-    scrollbar-width: thin;
-  }
-
-  .ln {
-    display: inline-block;
-    width: 2.2rem;
-    padding-right: 0.9rem;
-    text-align: right;
-    color: var(--syn-com);
-    user-select: none;
-  }
-
-  .focus-title { font-size: 0.85rem; color: var(--text-2); margin: clamp(3rem, 6vw, 4.5rem) 0 1.25rem; font-weight: 500; }
-
-  .focus {
-    list-style: none;
+  .focus-row {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.9rem;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+    padding: 1.05rem 0;
+    border-bottom: 1px solid var(--line);
   }
-
-  .focus-card { padding: 1.4rem 1.3rem 1.5rem; }
-  .focus-card:hover { transform: translateY(-4px); }
 
   .focus-icon {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 11px;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--r-m);
     background: var(--accent-glow);
     color: var(--accent);
-    margin-bottom: 1.1rem;
   }
 
-  .focus-n { position: absolute; top: 1.2rem; right: 1.2rem; font-size: 0.7rem; color: var(--muted); }
+  .focus-h { font-family: var(--display); font-weight: 600; font-size: var(--t-l); letter-spacing: -0.02em; line-height: 1.2; }
+  .focus-d { color: var(--text-2); font-size: var(--t-s); line-height: 1.5; margin-top: 0.2rem; }
 
-  .focus-h {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 1.2rem;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    margin-bottom: 0.45rem;
-  }
+  .facts { margin-top: 1.1rem; display: grid; gap: 0.3rem; font-size: var(--t-s); }
+  .facts div { display: flex; gap: 0.75rem; }
+  .facts dt { color: var(--muted); min-width: 5.5rem; }
+  .facts dd { color: var(--text-2); }
 
-  .focus-d { color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
-
-  @media (max-width: 1000px) {
-    .about-grid { grid-template-columns: minmax(0, 1fr); }
-    .code { position: static; }
-    .focus { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-
-  @media (max-width: 520px) {
-    .focus-card { padding: 1rem; }
-    .focus-icon { margin-bottom: 0.8rem; }
-    .focus-h { font-size: 1.05rem; hyphens: auto; }
-    .code-body { font-size: 0.72rem; }
-  }
+  @media (max-width: 1000px) { .about-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -234,24 +234,24 @@ const title = [`${d.title} — AWS, Azure, GCP ${lang === 'es' ? 'y' : 'and'} on
 
 <style>
   .ac-head { margin-bottom: 1.75rem; }
-  .ac-n { font-size: 0.78rem; color: var(--accent); margin-bottom: 0.8rem; }
-  .ac-title { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 5.5vw, 4rem); line-height: 1; letter-spacing: -0.035em; }
+  .ac-n { font-size: var(--t-xs); color: var(--accent); margin-bottom: 0.8rem; }
+  .ac-title { font-family: var(--display); font-weight: 700; font-size: var(--t-2xl); line-height: 1; letter-spacing: -0.035em; }
   .ac-repo { margin-top: 1.25rem; }
-  .ac-sum { color: var(--text-2); font-size: clamp(1.05rem, 2vw, 1.25rem); margin-top: 1rem; max-width: 60ch; line-height: 1.5; }
+  .ac-sum { color: var(--text-2); font-size: var(--t-l); margin-top: 1rem; max-width: 60ch; line-height: 1.5; }
 
-  .mini-h { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.7rem; font-weight: 500; }
+  .mini-h { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.7rem; font-weight: 500; }
   .ac-req { padding: 1.1rem 1.3rem; margin-bottom: 2rem; }
   .ac-req ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0.45rem 1.5rem; }
-  .ac-req li { position: relative; padding-left: 1.2rem; color: var(--text-2); font-size: 0.93rem; line-height: 1.45; }
+  .ac-req li { position: relative; padding-left: 1.2rem; color: var(--text-2); font-size: var(--t-s); line-height: 1.45; }
   .ac-req li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
 
   .pf-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; position: sticky; top: 4.6rem; z-index: 5; padding: 0.5rem 0; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); }
-  .pf-tab { font: inherit; font-size: 0.82rem; padding: 0.5rem 0.95rem; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-2); cursor: pointer; transition: color 0.2s, border-color 0.2s, background-color 0.2s; }
+  .pf-tab { font: inherit; font-size: var(--t-xs); padding: 0.5rem 0.95rem; border-radius: var(--r-m); border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-2); cursor: pointer; transition: color 0.2s, border-color 0.2s, background-color 0.2s; }
   .pf-tab:hover { color: var(--text); border-color: var(--accent); }
   .pf-tab[aria-selected='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .pf-tab:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 
-  .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.72rem; color: var(--muted); margin: 0.7rem 0 2rem; }
+  .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: var(--t-xs); color: var(--muted); margin: 0.7rem 0 2rem; }
   .lg { display: inline-flex; align-items: center; gap: 0.4rem; }
   .lg i { width: 10px; height: 10px; border-radius: 3px; background: var(--kc); }
   .k-client { --kc: var(--muted); }
@@ -279,24 +279,24 @@ const title = [`${d.title} — AWS, Azure, GCP ${lang === 'es' ? 'y' : 'and'} on
   [data-platform='azure'] .c-azure,
   [data-platform='gcp'] .c-gcp { background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--text); }
 
-  .pf-h { font-size: 1.15rem; line-height: 1.45; font-weight: 600; color: var(--text); margin-bottom: 0.9rem; }
-  .pf-badge { display: inline-block; font-size: 0.72rem; font-weight: 500; padding: 0.15rem 0.5rem; border-radius: 6px; border: 1px solid var(--accent); color: var(--accent); vertical-align: 0.15em; margin-right: 0.4rem; }
+  .pf-h { font-size: var(--t-l); line-height: 1.45; font-weight: 600; color: var(--text); margin-bottom: 0.9rem; }
+  .pf-badge { display: inline-block; font-size: var(--t-xs); font-weight: 500; padding: 0.15rem 0.5rem; border-radius: var(--r-s); border: 1px solid var(--accent); color: var(--accent); vertical-align: 0.15em; margin-right: 0.4rem; }
   .pf-notes { padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.55rem; color: var(--text-2); line-height: 1.6; }
   .pf-notes li::marker { color: var(--accent); }
-  .pf-notes :global(code) { font-family: var(--mono); font-size: 0.86em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 0.05rem 0.35rem; }
+  .pf-notes :global(code) { font-family: var(--mono); font-size: 0.86em; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-s); padding: 0.05rem 0.35rem; }
 
-  .sec-h { font-family: var(--display); font-size: 1.6rem; letter-spacing: -0.02em; margin-bottom: 1rem; }
-  .sec-hint { color: var(--muted); font-size: 0.9rem; margin: -0.5rem 0 1rem; max-width: 70ch; }
-  .toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.76rem; color: var(--muted); margin-top: 1.25rem; }
+  .sec-h { font-family: var(--display); font-size: var(--t-xl); letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .sec-hint { color: var(--muted); font-size: var(--t-s); margin: -0.5rem 0 1rem; max-width: 70ch; }
+  .toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: var(--t-xs); color: var(--muted); margin-top: 1.25rem; }
   .toc a { color: var(--accent-2); }
   .toc a:hover { color: var(--accent); }
   .tiers, .exts, .save { margin: 2.5rem 0; scroll-margin-top: 8rem; }
   #detalle, #map-h { scroll-margin-top: 8rem; }
   .tier-table { min-width: 860px; }
   .tier-table tbody th { white-space: normal; min-width: 11rem; }
-  .tier-table th strong { display: block; color: var(--text); font-size: 0.95rem; }
-  .t-when { display: block; color: var(--muted); font-weight: 400; font-size: 0.82rem; margin-top: 0.25rem; line-height: 1.4; }
-  .t-trade { color: var(--muted); font-size: 0.85rem; }
+  .tier-table th strong { display: block; color: var(--text); font-size: var(--t-s); }
+  .t-when { display: block; color: var(--muted); font-weight: 400; font-size: var(--t-xs); margin-top: 0.25rem; line-height: 1.4; }
+  .t-trade { color: var(--muted); font-size: var(--t-s); }
   .meter-cell { white-space: nowrap; }
   .meter { font-family: var(--mono); letter-spacing: 0.05em; }
   .meter i { font-style: normal; color: var(--line-strong); }
@@ -304,53 +304,53 @@ const title = [`${d.title} — AWS, Azure, GCP ${lang === 'es' ? 'y' : 'and'} on
   .meter.dots { display: inline-flex; gap: 4px; }
   .meter.dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
   .meter.dots i.on { background: var(--accent-2); }
-  .t-est { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; white-space: normal; max-width: 11rem; }
+  .t-est { display: block; font-size: var(--t-xs); color: var(--muted); margin-top: 0.3rem; white-space: normal; max-width: 11rem; }
   .pv { display: block; }
   .pv + .pv { margin-top: 0.4rem; }
-  .pv-l { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 500; }
+  .pv-l { display: block; font-size: var(--t-xs); color: var(--muted); font-weight: 500; }
   :global(.js) .pv { display: none; }
   :global(.js) .pv-l { display: none; }
   :global(.js) [data-platform='onprem'] .pv-onprem,
   :global(.js) [data-platform='aws'] .pv-aws,
   :global(.js) [data-platform='azure'] .pv-azure,
   :global(.js) [data-platform='gcp'] .pv-gcp { display: block; }
-  .lvl { font-family: var(--mono); font-size: 0.72rem; padding: 0.12rem 0.5rem; border-radius: 6px; border: 1px solid currentColor; white-space: nowrap; }
+  .lvl { font-family: var(--mono); font-size: var(--t-xs); padding: 0.12rem 0.5rem; border-radius: var(--r-s); border: 1px solid currentColor; white-space: nowrap; }
   .lvl-low { color: var(--accent); }
   .lvl-medium { color: var(--syn-num); }
   .lvl-high { color: var(--syn-key); }
   .save-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0.75rem; }
-  .save-list li { position: relative; padding: 0.9rem 1rem 0.9rem 2.4rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text-2); font-size: 0.92rem; line-height: 1.55; }
+  .save-list li { position: relative; padding: 0.9rem 1rem 0.9rem 2.4rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); color: var(--text-2); font-size: var(--t-s); line-height: 1.55; }
   .save-list li::before { content: '€'; position: absolute; left: 0.95rem; top: 0.85rem; font-family: var(--mono); color: var(--accent); font-weight: 600; }
-  .save-list :global(code) { font-family: var(--mono); font-size: 0.86em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 0.05rem 0.3rem; }
-  .ac-prose :global(h3) { font-size: 1.15rem; color: var(--text); margin: 1.6rem 0 0.6rem; }
-  .ac-prose :global(table) { border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: 0.9rem; display: block; overflow-x: auto; }
+  .save-list :global(code) { font-family: var(--mono); font-size: 0.86em; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-s); padding: 0.05rem 0.3rem; }
+  .ac-prose :global(h3) { font-size: var(--t-l); color: var(--text); margin: 1.6rem 0 0.6rem; }
+  .ac-prose :global(table) { border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: var(--t-s); display: block; overflow-x: auto; }
   .ac-prose :global(th), .ac-prose :global(td) { border: 1px solid var(--line); padding: 0.45rem 0.7rem; text-align: left; vertical-align: top; }
   .ac-prose :global(thead th) { background: var(--surface); color: var(--text); font-weight: 600; }
   .map { margin: 2.5rem 0; }
   .map-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); }
-  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 640px; }
+  table { width: 100%; border-collapse: collapse; font-size: var(--t-s); min-width: 640px; }
   th, td { text-align: left; padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-  thead th { font-family: var(--mono); font-size: 0.74rem; font-weight: 500; color: var(--muted); background: var(--surface); }
+  thead th { font-family: var(--mono); font-size: var(--t-xs); font-weight: 500; color: var(--muted); background: var(--surface); }
   tbody th { font-weight: 500; color: var(--text); white-space: nowrap; }
   td { color: var(--text-2); transition: background-color 0.2s; }
   tbody tr:last-child > * { border-bottom: 0; }
 
-  .ac-prose { max-width: 72ch; color: var(--text-2); font-size: 1.02rem; line-height: 1.7; }
-  .ac-prose :global(h2) { font-family: var(--display); font-size: 1.6rem; letter-spacing: -0.02em; color: var(--text); margin: 2.4rem 0 0.8rem; line-height: 1.15; }
+  .ac-prose { max-width: 72ch; color: var(--text-2); font-size: var(--t-m); line-height: 1.7; }
+  .ac-prose :global(h2) { font-family: var(--display); font-size: var(--t-xl); letter-spacing: -0.02em; color: var(--text); margin: 2.4rem 0 0.8rem; line-height: 1.15; }
   .ac-prose :global(p), .ac-prose :global(ul), .ac-prose :global(ol) { margin-bottom: 1rem; }
   .ac-prose :global(ul), .ac-prose :global(ol) { padding-left: 1.3rem; }
   .ac-prose :global(li) { margin-bottom: 0.45rem; }
   .ac-prose :global(li::marker) { color: var(--accent); }
-  .ac-prose :global(code) { font-family: var(--mono); font-size: 0.88em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 0.05rem 0.35rem; }
+  .ac-prose :global(code) { font-family: var(--mono); font-size: 0.88em; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-s); padding: 0.05rem 0.35rem; }
 
-  .ac-sign { margin-top: 1.2rem; font-size: 0.92rem; color: var(--text-2); max-width: 72ch; display: flex; flex-direction: column; gap: 0.35rem; }
+  .ac-sign { margin-top: 1.2rem; font-size: var(--t-s); color: var(--text-2); max-width: 72ch; display: flex; flex-direction: column; gap: 0.35rem; }
   .ac-sign a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 0.18em; }
   .ac-review { margin-left: 0.5rem; }
-  .ac-disc { margin-top: 2rem; font-size: 0.88rem; color: var(--muted); border-left: 2px solid var(--line-strong); padding-left: 0.9rem; max-width: 72ch; }
+  .ac-disc { margin-top: 2rem; font-size: var(--t-s); color: var(--muted); border-left: 2px solid var(--line-strong); padding-left: 0.9rem; max-width: 72ch; }
 
   .pn { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-  .pn-a { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.76rem; color: var(--muted); }
-  .pn-a strong { font-family: var(--sans); font-size: 1rem; color: var(--accent-2); font-weight: 600; }
+  .pn-a { display: flex; flex-direction: column; gap: 0.3rem; font-size: var(--t-xs); color: var(--muted); }
+  .pn-a strong { font-family: var(--sans); font-size: var(--t-m); color: var(--accent-2); font-weight: 600; }
   .pn-a:hover strong { color: var(--accent); }
   .pn-next { text-align: right; margin-left: auto; }
 </style>

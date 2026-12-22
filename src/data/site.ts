@@ -76,10 +76,10 @@ export const publications = [
 
 /** Featured repositories (pinned on GitHub); live stats are fetched at build time (see github.ts). */
 export const featuredRepos = [
-  { repo: 'antoniopaya22/cloud-reference-architectures', key: 'cloud-reference-architectures', slug: 'cloud-reference-architectures', tags: ['Terraform', 'AWS · Azure · GCP', 'On-premises'], fallback: { stars: 0, forks: 1, language: 'HCL' } },
   { repo: 'antoniopaya22/go-rest-template', key: 'go-rest-template', slug: 'go-rest-template', homepage: 'https://antoniopaya22.github.io/go-rest-template/', tags: ['Go', 'chi', 'OpenAPI'], fallback: { stars: 174, forks: 36, language: 'Go' } },
+  { repo: 'antoniopaya22/cloud-reference-architectures', key: 'cloud-reference-architectures', slug: 'cloud-reference-architectures', tags: ['Terraform', 'AWS · Azure · GCP', 'On-premises'], fallback: { stars: 0, forks: 1, language: 'HCL' } },
+  { repo: 'antoniopaya22/palimpsesto', key: 'palimpsesto', slug: 'palimpsesto', homepage: 'https://antoniopaya22.github.io/palimpsesto/', tags: ['Prompt injection', 'LLM security', 'PDF'], fallback: { stars: 1, forks: 0, language: 'Python' } },
   { repo: 'antoniopaya22/apollon', key: 'apollon', slug: 'apollon', homepage: 'https://antoniopaya22.github.io/apollon/', paper: 'https://doi.org/10.1016/j.cose.2023.103546', tags: ['Adversarial ML', 'IDS'], fallback: { stars: 6, forks: 2, language: 'Jupyter Notebook' } },
   { repo: 'antoniopaya22/Secure-SDP', key: 'Secure-SDP', slug: 'secure-sdp', homepage: 'https://antoniopaya22.github.io/Secure-SDP/', paper: 'https://doi.org/10.1007/s10207-024-00863-7', tags: ['SDP', 'Zero Trust', 'SPA'], fallback: { stars: 0, forks: 0, language: 'Go' } },
   { repo: 'antoniopaya22/proteus', key: 'proteus', slug: 'proteus', homepage: 'https://antoniopaya22.github.io/proteus/', tags: ['Certified IDS', 'Adversarial ML', 'NetFlow'], fallback: { stars: 0, forks: 0, language: 'Python' } },
-  { repo: 'antoniopaya22/palimpsesto', key: 'palimpsesto', slug: 'palimpsesto', homepage: 'https://antoniopaya22.github.io/palimpsesto/', tags: ['Prompt injection', 'LLM security', 'PDF'], fallback: { stars: 1, forks: 0, language: 'Python' } },
 ] as const;

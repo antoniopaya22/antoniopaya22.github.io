@@ -112,31 +112,31 @@ const other = altLang(lang);
 
 <style>
   .rv { padding-top: 6.5rem; padding-bottom: 4rem; }
-  .crumbs { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.78rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: var(--t-xs); color: var(--muted); margin-bottom: 1.5rem; }
   .crumbs a { color: var(--accent-2); }
   .sheet { max-width: 60rem; border: 1px solid var(--line-strong); border-radius: var(--r); padding: clamp(1.2rem, 3vw, 2.2rem); background: var(--surface); }
-  .sh-kicker { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
-  .sh-title { font-family: var(--display); font-size: clamp(1.6rem, 3.5vw, 2.3rem); letter-spacing: -0.02em; line-height: 1.15; margin: 0.4rem 0 0.6rem; }
-  .sh-meta { font-size: 0.78rem; color: var(--muted); }
+  .sh-kicker { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  .sh-title { font-family: var(--display); font-size: var(--t-xl); letter-spacing: -0.02em; line-height: 1.15; margin: 0.4rem 0 0.6rem; }
+  .sh-meta { font-size: var(--t-xs); color: var(--muted); }
   .sh-meta a, .sh-foot a, .sh-list a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 0.18em; }
   section { margin-top: 1.6rem; }
-  .sh-h { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; margin-bottom: 0.5rem; }
-  .sh-decision { font-size: 1.12rem; line-height: 1.55; color: var(--text); max-width: 68ch; }
+  .sh-h { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; margin-bottom: 0.5rem; }
+  .sh-decision { font-size: var(--t-m); line-height: 1.55; color: var(--text); max-width: 68ch; }
   .sh-alts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0.8rem; }
-  .sh-alts div { border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 1rem; }
+  .sh-alts div { border: 1px solid var(--line); border-radius: var(--r-m); padding: 0.8rem 1rem; }
   .sh-alts dt { font-weight: 600; color: var(--text); margin-bottom: 0.3rem; }
   .sh-alts dd { margin: 0; color: var(--text-2); line-height: 1.55; }
   .sh-list { padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; color: var(--text-2); line-height: 1.55; max-width: 72ch; }
   .sh-list li::marker { color: var(--accent); }
   .sh-status { margin-top: 0.8rem; color: var(--text-2); }
-  .sh-foot { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.76rem; color: var(--muted); word-break: break-all; }
-  .sheet :global(code) { font-family: var(--mono); font-size: 0.86em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 0.05rem 0.35rem; }
+  .sh-foot { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: var(--t-xs); color: var(--muted); word-break: break-all; }
+  .sheet :global(code) { font-family: var(--mono); font-size: 0.86em; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-s); padding: 0.05rem 0.35rem; }
   .sh-actions { display: flex; gap: 0.6rem; margin-top: 1.4rem; flex-wrap: wrap; }
   .print-url { display: none; }
-  .sh-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 640px; }
+  .sh-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-m); }
+  table { width: 100%; border-collapse: collapse; font-size: var(--t-s); min-width: 640px; }
   th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-  thead th { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; color: var(--muted); }
+  thead th { font-family: var(--mono); font-size: var(--t-xs); font-weight: 500; color: var(--muted); }
   tbody th { font-weight: 500; color: var(--text); white-space: nowrap; }
   td { color: var(--text-2); }
   tbody tr:last-child > * { border-bottom: 0; }
@@ -152,10 +152,10 @@ const other = altLang(lang);
     .sheet a { color: #000 !important; }
     .sheet :global(code) { background: none; border: 0; padding: 0; }
     .sh-alts div, .sh-scroll { border-color: #bbb; }
-    .print-url { display: inline; font-size: 0.68rem; color: #444; word-break: break-all; }
+    .print-url { display: inline; font-size: var(--t-xs); color: #444; word-break: break-all; }
     section { break-inside: avoid; }
     .sh-scroll { overflow: visible; border: 0; }
-    table { min-width: 0; table-layout: fixed; font-size: 0.68rem; }
+    table { min-width: 0; table-layout: fixed; font-size: var(--t-xs); }
     th, td { padding: 0.3rem 0.4rem; border-color: #ccc; white-space: normal !important; word-break: break-word; }
   }
 </style>

@@ -136,7 +136,7 @@ const id = ids(lang);
     border-radius: 999px;
     background: color-mix(in srgb, var(--surface) 70%, transparent);
     backdrop-filter: blur(6px);
-    font-size: 0.72rem;
+    font-size: var(--t-xs);
     color: var(--text-2);
     margin-bottom: 2rem;
   }
@@ -164,7 +164,7 @@ const id = ids(lang);
     80%, 100% { transform: scale(2.8); opacity: 0; }
   }
 
-  .hero-cmd { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.6rem; }
+  .hero-cmd { font-size: var(--t-s); color: var(--muted); margin-bottom: 0.6rem; }
 
   .hero-name {
     font-family: var(--display);
@@ -214,7 +214,7 @@ const id = ids(lang);
   }
 
   .hero-role {
-    font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+    font-size: var(--t-m);
     color: var(--text);
     min-height: 1.8em;
     margin-bottom: 1.25rem;
@@ -224,7 +224,7 @@ const id = ids(lang);
   }
 
   .hero-statement {
-    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    font-size: var(--t-l);
     color: var(--text-2);
     max-width: 46ch;
     margin-bottom: 2rem;
@@ -240,7 +240,7 @@ const id = ids(lang);
   .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 
   .hero-k { padding-left: 0.9rem; padding-right: 0.9rem; }
-  .hero-k .kbd { border: 0; padding: 0; font-size: 0.8rem; color: var(--muted); }
+  .hero-k .kbd { border: 0; padding: 0; font-size: var(--t-xs); color: var(--muted); }
 
   /* side: avatar + terminal */
   .hero-side { position: relative; padding-top: 15.25rem; }
@@ -252,7 +252,7 @@ const id = ids(lang);
     z-index: 2;
     width: 206px;
     padding: 7px;
-    border-radius: 18px;
+    border-radius: var(--r);
     /* --rx/--ry: pointer tilt, --py: scroll parallax (both set by motion.ts) */
     transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(3deg);
     translate: 0 var(--py, 0px);
@@ -265,7 +265,7 @@ const id = ids(lang);
   .avatar-img {
     aspect-ratio: 4 / 5;
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: var(--r-m);
   }
 
   /* zoom on the face: it sits at ~36% / 61% of the original photo */
@@ -287,7 +287,7 @@ const id = ids(lang);
     align-items: center;
     gap: 0.45rem;
     padding: 0.55rem 0.35rem 0.2rem;
-    font-size: 0.7rem;
+    font-size: var(--t-xs);
     color: var(--muted);
   }
 
@@ -316,13 +316,13 @@ const id = ids(lang);
   .metric-v {
     font-family: var(--display);
     font-weight: 700;
-    font-size: clamp(2.2rem, 3.6vw, 3.1rem);
+    font-size: var(--t-h);
     line-height: 1;
     letter-spacing: -0.04em;
     font-variant-numeric: tabular-nums;
   }
 
-  .metric-l { font-size: 0.7rem; color: var(--muted); }
+  .metric-l { font-size: var(--t-xs); color: var(--muted); }
 
   /* marquee */
   .marquee {
@@ -348,14 +348,14 @@ const id = ids(lang);
     align-items: center;
     gap: 1.5rem;
     padding-right: 1.5rem;
-    font-size: 0.85rem;
+    font-size: var(--t-s);
     color: var(--muted);
     white-space: nowrap;
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
 
-  .marquee-group i { color: var(--accent); font-style: normal; font-size: 0.7rem; }
+  .marquee-group i { color: var(--accent); font-style: normal; font-size: var(--t-xs); }
 
   @keyframes marquee { to { transform: translateX(-50%); } }
 

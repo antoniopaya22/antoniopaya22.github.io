@@ -131,33 +131,33 @@ const groups = categories
 </Layout>
 
 <style>
-  .ar { padding-top: clamp(6.5rem, 12vw, 9rem); padding-bottom: clamp(4rem, 8vw, 6rem); }
-  .crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.78rem; color: var(--muted); margin-bottom: 2rem; }
+  .ar { padding-top: clamp(5.75rem, 8vw, 7rem); padding-bottom: clamp(4rem, 8vw, 6rem); }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: var(--t-xs); color: var(--muted); margin-bottom: 2rem; }
   .crumbs a { color: var(--accent-2); }
   .crumbs a:hover { color: var(--accent); }
   .crumbs [aria-current] { color: var(--text-2); }
 
   .ar-grid { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
   .ar-side { position: sticky; top: 6rem; max-height: calc(100vh - 7rem); overflow-y: auto; scrollbar-width: thin; }
-  .side-h { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.8rem; }
+  .side-h { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.8rem; }
   .side-group + .side-group { margin-top: 1.1rem; }
-  .side-cat { font-size: 0.7rem; color: var(--accent); margin: 0 0 0.35rem 0.8rem; }
+  .side-cat { font-size: var(--t-xs); color: var(--accent); margin: 0 0 0.35rem 0.8rem; }
   .side-list { list-style: none; display: flex; flex-direction: column; gap: 0.2rem; border-left: 1px solid var(--line); }
-  .side-a { display: flex; gap: 0.7rem; align-items: baseline; padding: 0.55rem 0.8rem; margin-left: -1px; border-left: 2px solid transparent; color: var(--text-2); font-size: 0.93rem; transition: color 0.2s, border-color 0.2s, background-color 0.2s; }
+  .side-a { display: flex; gap: 0.7rem; align-items: baseline; padding: 0.55rem 0.8rem; margin-left: -1px; border-left: 2px solid transparent; color: var(--text-2); font-size: var(--t-s); transition: color 0.2s, border-color 0.2s, background-color 0.2s; }
   .side-a:hover { color: var(--text); background: var(--surface); }
   .side-a.on { color: var(--accent); border-left-color: var(--accent); background: var(--surface); }
-  .side-n { font-size: 0.72rem; color: var(--muted); }
+  .side-n { font-size: var(--t-xs); color: var(--muted); }
 
   .ar-mob { display: none; }
   @media (max-width: 900px) {
     .ar-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
     .ar-side { display: none; }
     .ar-mob { display: block; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
-    .ar-mob summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.8rem 1rem; cursor: pointer; font-size: 0.82rem; list-style: none; }
+    .ar-mob summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.8rem 1rem; cursor: pointer; font-size: var(--t-xs); list-style: none; }
     .ar-mob summary::-webkit-details-marker { display: none; }
     .ar-mob summary::after { content: '▾'; color: var(--muted); }
     .ar-mob[open] summary::after { content: '▴'; }
-    .mob-l { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; }
+    .mob-l { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--t-xs); }
     .mob-cur { color: var(--accent); margin-left: auto; text-align: right; }
     .mob-body { padding: 0 0.5rem 0.8rem; max-height: 60vh; overflow-y: auto; }
   }
