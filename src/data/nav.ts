@@ -20,7 +20,7 @@ export function mainNav(lang: Lang, home: boolean): NavLink[] {
   return [
     { label: i.sections.projects.title, href: projectsIndexPath(lang), page: true, sections: ['projects'] },
     { label: lang === 'es' ? 'Arquitectura' : 'Architecture', href: archIndexPath(lang), page: true, sections: [] },
-    { label: lang === 'es' ? 'Escritos' : 'Writing', href: writingIndexPath(lang), page: true, sections: [] },
+    { label: lang === 'es' ? 'Blog' : 'Writing', href: writingIndexPath(lang), page: true, sections: [] },
     { label: i.sections.research.title, href: `${prefix}#${id.research}`, page: false, sections: ['research'] },
     { label: i.header.aboutMe, href: `${prefix}#${id.about}`, page: false, sections: ['about', 'experience', 'teaching', 'education', 'skills', 'awards'] },
     { label: i.sections.contact.title, href: `${prefix}#${id.contact}`, page: false, sections: ['contact'] },

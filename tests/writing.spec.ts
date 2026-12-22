@@ -10,7 +10,7 @@ function trackErrors(page: Page) {
 
 test('writing index lists articles and notes, newest first, in both languages', async ({ page }) => {
   const errors = trackErrors(page);
-  for (const path of ['/escritos/', '/en/writing/']) {
+  for (const path of ['/blog/', '/en/writing/']) {
     await page.goto(path);
     await expect(page.locator('.wi-item')).toHaveCount(3);
     await expect(page.locator('.kind-article')).toHaveCount(1);
@@ -24,13 +24,13 @@ test('writing index lists articles and notes, newest first, in both languages', 
 });
 
 test('the language switch keeps the same piece', async ({ page }) => {
-  await page.goto('/escritos/skipped-is-not-passed/');
+  await page.goto('/blog/skipped-is-not-passed/');
   await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', /\/en\/writing\/skipped-is-not-passed\/$/);
 });
 
 test('the home projects section links the writing index', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('a[href$="/escritos/"]').first()).toBeVisible();
+  await expect(page.locator('a[href$="/blog/"]').first()).toBeVisible();
 });
 
 test('writing pages have no serious accessibility violations', async ({ page }) => {
@@ -44,7 +44,7 @@ test('writing pages have no serious accessibility violations', async ({ page }) 
 });
 
 test('each language has an RSS feed linked from its pages', async ({ page, request }) => {
-  for (const [path, feed, piece] of [['/escritos/', '/rss.xml', '/escritos/six-years-go-template/'], ['/en/writing/', '/en/rss.xml', '/en/writing/six-years-go-template/']]) {
+  for (const [path, feed, piece] of [['/blog/', '/rss.xml', '/blog/six-years-go-template/'], ['/en/writing/', '/en/rss.xml', '/en/writing/six-years-go-template/']]) {
     await page.goto(path);
     await expect(page.locator('link[type="application/rss+xml"]')).toHaveAttribute('href', feed);
     const res = await request.get(feed);
@@ -53,4 +53,11 @@ test('each language has an RSS feed linked from its pages', async ({ page, reque
     expect(xml.match(/<item>/g)).toHaveLength(3);
     expect(xml).toContain(`https://antoniopaya22.github.io${piece}`);
   }
+});
+
+test('the old Spanish addresses lead to the blog', async ({ page }) => {
+  await page.goto('/escritos/six-years-go-template/');
+  await expect(page).toHaveURL(/\/blog\/six-years-go-template\/$/);
+  await page.goto('/escritos/');
+  await expect(page).toHaveURL(/\/blog\/$/);
 });
