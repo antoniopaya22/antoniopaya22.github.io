@@ -19,7 +19,7 @@ links:
   - { label: "Lenguaje Aspida", href: "https://egida-kassandra.github.io/egida/dsl/" }
   - { label: "Código fuente", href: "https://github.com/Egida-Kassandra/egida" }
   - { label: "Versiones", href: "https://github.com/Egida-Kassandra/egida/releases" }
-order: 7
+order: 8
 ---
 
 ## El problema

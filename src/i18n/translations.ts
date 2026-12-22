@@ -207,7 +207,7 @@ export const translations = {
         proteus: 'Detección de intrusiones de red certificada: detección monótona sobre contadores por entidad que la evasión solo puede aumentar; cada alerta se certifica con una evaluación extra.',
         apollon: 'Defensa frente a ataques de Adversarial Machine Learning en IDS: selección por Thompson sampling sobre un conjunto de clasificadores.',
         'Secure-SDP': 'Software-Defined Perimeter en Go con controladores en modelo Bridge, SPA con fwknop y hardening dinámico con Egida.',
-        egida: 'DSL para desplegar infraestructuras altamente seguras (hardening de SO con benchmarks CIS) con detección temprana de errores.',
+        palimpsesto: 'Detector de prompt injection en documentos: encuentra el texto que un archivo enseña a un modelo de lenguaje y no a una persona. En PyPI.',
       },
     },
 
@@ -521,7 +521,7 @@ export const translations = {
         proteus: 'Certified network intrusion detection: monotone detection over per-entity counters that evasion can only increase; one extra evaluation certifies each alert.',
         apollon: 'Defence against Adversarial Machine Learning attacks on IDS: Thompson-sampling selection over a pool of classifiers.',
         'Secure-SDP': 'Software-Defined Perimeter in Go with Bridge-model controllers, fwknop SPA and dynamic hardening with Egida.',
-        egida: 'DSL to deploy highly secure infrastructures (OS hardening with CIS benchmarks) with early error detection.',
+        palimpsesto: 'Prompt injection detector for documents: finds text that a file shows to a language model but not to a person. On PyPI.',
       },
     },
 

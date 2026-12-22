@@ -20,7 +20,7 @@ links:
   - { label: "Configuration", href: "https://antoniopaya22.github.io/Software-Defined-Perimeter/configuration/" }
   - { label: "Paper and citation", href: "https://antoniopaya22.github.io/Software-Defined-Perimeter/research/" }
   - { label: "Research line", href: "https://antoniopaya22.github.io/Software-Defined-Perimeter/research-line/" }
-order: 6
+order: 7
 ---
 
 ## The problem

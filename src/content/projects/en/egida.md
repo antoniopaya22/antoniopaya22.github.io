@@ -19,7 +19,7 @@ links:
   - { label: "Aspida language", href: "https://egida-kassandra.github.io/egida/dsl/" }
   - { label: "Source code", href: "https://github.com/Egida-Kassandra/egida" }
   - { label: "Releases", href: "https://github.com/Egida-Kassandra/egida/releases" }
-order: 7
+order: 8
 ---
 
 ## The problem
