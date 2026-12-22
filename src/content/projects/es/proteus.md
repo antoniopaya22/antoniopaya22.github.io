@@ -1,5 +1,6 @@
 ---
 title: Proteus
+seoTitle: "Proteus: detección de intrusiones con alertas certificadas"
 tagline: Alertas de intrusión certificadas frente a la manipulación aditiva del tráfico de red
 description: "Proteus: detección de intrusiones en red con alertas certificadas frente a la manipulación aditiva del tráfico con machine learning adversarial."
 kind: research

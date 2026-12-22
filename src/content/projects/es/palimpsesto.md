@@ -1,5 +1,6 @@
 ---
 title: palimpsesto
+seoTitle: "palimpsesto: detector de prompt injection en documentos"
 tagline: Encuentra el texto que un documento enseña a un modelo de lenguaje y no a una persona
 description: "palimpsesto: detector de prompt injection en PDF, DOCX, HTML, LaTeX y Markdown. Encuentra texto oculto para las personas y visible para un LLM."
 kind: oss

@@ -1,5 +1,6 @@
 ---
 title: go-rest-template
+seoTitle: "go-rest-template: Go REST API template with OpenAPI"
 tagline: A Go REST API template with an enforced OpenAPI contract and a tool that trims it down to your project
 description: "go-rest-template: a Go REST API template with an enforced OpenAPI 3.1 contract, token auth, PostgreSQL/SQLite and an init tool that removes what you skip."
 kind: oss

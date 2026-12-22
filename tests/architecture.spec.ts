@@ -50,7 +50,7 @@ test('case and review sheet have no serious accessibility violations', async ({ 
   for (const path of ['/en/architecture/iam-keyless-ci/', '/en/architecture/iam-keyless-ci/review/']) {
     await page.goto(path);
     if (path.endsWith('ci/')) await page.locator('#ejercicio summary').click();
-    const results = await new AxeBuilder({ page }).disableRules(['color-contrast']).analyze();
+    const results = await new AxeBuilder({ page }).analyze();
     const serious = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''));
     expect(serious.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   }

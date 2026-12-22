@@ -14,6 +14,8 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
+    /** page title for search results: what it is, not only its name */
+    seoTitle: z.string().max(65),
     /** one line under the title */
     tagline: z.string(),
     /** meta description, at most 160 characters */

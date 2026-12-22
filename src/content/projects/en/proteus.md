@@ -1,5 +1,6 @@
 ---
 title: Proteus
+seoTitle: "Proteus: network intrusion detection with certified alerts"
 tagline: Intrusion alerts certified against additive manipulation of network traffic
 description: "Proteus: network intrusion detection whose alerts are certified against additive traffic manipulation by adversarial machine learning."
 kind: research

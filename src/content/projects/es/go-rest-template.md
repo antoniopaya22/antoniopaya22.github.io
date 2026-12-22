@@ -1,5 +1,6 @@
 ---
 title: go-rest-template
+seoTitle: "go-rest-template: plantilla de API REST en Go con OpenAPI"
 tagline: Plantilla de API REST en Go con contrato OpenAPI obligatorio y una herramienta que la recorta a la medida de tu proyecto
 description: "go-rest-template: plantilla de API REST en Go con contrato OpenAPI 3.1, tokens, PostgreSQL/SQLite y una herramienta que elimina lo que no uses."
 kind: oss

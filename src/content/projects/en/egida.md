@@ -1,5 +1,6 @@
 ---
 title: Egida
+seoTitle: "Egida: automated server hardening with CIS Benchmarks"
 tagline: Automated deployment of CIS Benchmark security configurations across a server infrastructure
 description: "Egida: a server hardening orchestrator that deploys CIS Benchmark controls with Ansible and its own domain-specific language, Aspida."
 kind: research

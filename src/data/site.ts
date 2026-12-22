@@ -17,6 +17,7 @@ export const profiles = [
   { label: 'ORCID', handle: '0000-0003-3733-3805', href: 'https://orcid.org/0000-0003-3733-3805' },
   { label: 'ResearchGate', handle: 'Antonio-Paya-Gonzalez-2', href: 'https://www.researchgate.net/profile/Antonio-Paya-Gonzalez-2' },
   { label: 'Medium', handle: '@antonioalfa22', href: 'https://medium.com/@antonioalfa22' },
+  { label: 'DEV', handle: 'antoniopaya22', href: 'https://dev.to/antoniopaya22' },
 ];
 
 /** Verified against ORCID and Crossref. Citation counts are refreshed from Crossref at build time. */

@@ -35,7 +35,7 @@ const graph = [
 ];
 ---
 
-<ArchShell lang={lang} title={`${d.title} | Antonio Payá`} description={d.description} guide={slug} jsonLd={graph}>
+<ArchShell lang={lang} title={d.title.length > 50 ? d.title : `${d.title} | Antonio Payá`} description={d.description} guide={slug} jsonLd={graph}>
   <article class="gd">
     <p class="gd-n mono">// {s.guideLabel} {d.order}</p>
     <h1 class="gd-title">{d.title}</h1>

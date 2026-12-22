@@ -76,7 +76,7 @@ const academic = profiles.filter((p) => ['Google Scholar', 'ORCID', 'ResearchGat
     <ul class="arts">
       {i.research.articles.map((a, idx) => (
         <li class="reveal" style={`--d: ${idx * 0.05}s`}>
-          <a class="art" href={a.url} target="_blank" rel="noopener noreferrer">
+          <a class="art" href={a.url} {...(a.url.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
             <span class="art-year mono">{a.year}</span>
             <span class="art-title">{a.title}</span>
             <span class="art-venue mono">{a.venue}</span>
@@ -199,7 +199,7 @@ const academic = profiles.filter((p) => ['Google Scholar', 'ORCID', 'ResearchGat
 
   @media (max-width: 640px) {
     .pub { grid-template-columns: minmax(0, 1fr) auto; gap: 0.6rem 1rem; padding: 1.2rem; }
-    .pub-year { grid-column: 1 / -1; font-size: 2.2rem; }
+    .pub-year { display: none; }
     .art { grid-template-columns: 3rem minmax(0, 1fr) auto; }
     .art-venue { display: none; }
   }

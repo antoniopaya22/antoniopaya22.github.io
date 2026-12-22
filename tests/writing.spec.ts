@@ -37,7 +37,7 @@ test('writing pages have no serious accessibility violations', async ({ page }) 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const path of ['/en/writing/', '/en/writing/six-years-go-template/']) {
     await page.goto(path);
-    const results = await new AxeBuilder({ page }).disableRules(['color-contrast']).analyze();
+    const results = await new AxeBuilder({ page }).analyze();
     const serious = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''));
     expect(serious.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   }

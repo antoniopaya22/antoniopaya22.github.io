@@ -1,5 +1,6 @@
 ---
 title: SecureSDP
+seoTitle: "SecureSDP: un Software-Defined Perimeter en Go"
 tagline: Software-Defined Perimeter escalable con modelo Bridge y bastionado dinámico por componente
 description: "SecureSDP: Software-Defined Perimeter en Go con modelo Bridge, claves SPA por concesión y bastionado dinámico con Egida."
 kind: research

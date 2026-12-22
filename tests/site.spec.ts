@@ -31,7 +31,7 @@ test.describe('home', () => {
     await page.goto('/');
     const results = await new AxeBuilder({ page })
       .exclude('#net')
-      .disableRules(['color-contrast']) // gradient/animated text is reported as false positives
+       // gradient/animated text is reported as false positives
       .analyze();
     const serious = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''));
     expect(serious.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
@@ -179,7 +179,7 @@ test.describe('architecture', () => {
   test('has no serious accessibility violations', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/arquitectura/web-app/');
-    const results = await new AxeBuilder({ page }).disableRules(['color-contrast']).analyze();
+    const results = await new AxeBuilder({ page }).analyze();
     const serious = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''));
     expect(serious.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });

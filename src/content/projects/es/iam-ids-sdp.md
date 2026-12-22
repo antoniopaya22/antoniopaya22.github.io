@@ -1,5 +1,6 @@
 ---
 title: iam-ids-sdp
+seoTitle: "iam-ids-sdp: Zero Trust con Keycloak, MFA e IDS"
 tagline: Identidad con MFA y detección de intrusiones integradas en un Software-Defined Perimeter Zero Trust
 description: "iam-ids-sdp: Software-Defined Perimeter con IAM de Keycloak (MFA, RBAC) e IDS estilo Apollon que revoca sesiones anómalas."
 kind: research

@@ -74,7 +74,7 @@ const graph = [
 ---
 
 <Layout
-  title={`${d.title} — ${d.tagline} | Antonio Payá González`.length > 70 ? `${d.title} — Antonio Payá González` : `${d.title} — ${d.tagline} | Antonio Payá González`}
+  title={d.seoTitle}
   description={d.description}
   lang={lang}
   alternate={`${siteUrl}${altPath}`}

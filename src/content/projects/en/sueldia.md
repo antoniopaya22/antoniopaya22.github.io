@@ -1,5 +1,6 @@
 ---
 title: SueldIA
+seoTitle: "SueldIA: read Spanish payslip PDFs and track your salary"
 tagline: A web app that reads your Spanish payslip PDFs, extracts every line item and turns them into a salary and personal-finance dashboard
 description: "SueldIA: a payslip web app with OCR that extracts every line item from the PDF, tracks gross, net and income tax, and links pay to your personal finances."
 kind: product
