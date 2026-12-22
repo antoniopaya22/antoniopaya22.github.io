@@ -1,0 +1,252 @@
+---
+import { render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { altLang, ids, langPath, type Lang } from '../i18n/translations';
+import { apa, bibtex, yearOf, paperPath, papers, paperSlug, paperStrings, type Paper } from '../data/papers';
+import { projectPath, siteUrl } from '../data/projects';
+import { getPublications } from '../data/scholarly';
+
+interface Props { lang: Lang; paper: Paper; }
+const { lang, paper } = Astro.props;
+
+const s = paperStrings[lang];
+const d = paper.data;
+const slug = paperSlug(paper);
+const m = papers.find((p) => p.slug === slug)!;
+const other = altLang(lang);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const { Content } = await render(paper);
+const citations = (await getPublications()).find((p) => p.doi === m.doi)?.citations ?? 0;
+
+const pageUrl = `${siteUrl}${paperPath(lang, slug)}`;
+const altPath = paperPath(other, slug);
+const researchPath = `${langPath(lang, base)}#${ids(lang).research}`;
+const j = m.journal;
+const where = j ? j.name : m.publisher;
+// one decimal everywhere, unless every value is whole
+const decimals = m.charts?.some((c) => c.rows.some((r) => !Number.isInteger(r.value))) ? 1 : 0;
+const num = new Intl.NumberFormat(lang === 'es' ? 'es-ES' : 'en-GB', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+const name = (n: string) => s.names[n] ?? n;
+/** the front matter only uses links and plain text */
+const inline = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+const quotes = [{ label: 'APA', text: apa(m) }, { label: 'BibTeX', text: bibtex(m) }];
+
+const graph = [
+  {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#page`,
+    url: pageUrl,
+    name: d.seoTitle,
+    description: d.description,
+    inLanguage: lang,
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    about: { '@id': `https://doi.org/${m.doi}` },
+    author: { '@id': `${siteUrl}/#person` },
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Antonio Payá González', item: `${siteUrl}${langPath(lang, '/')}` },
+        { '@type': 'ListItem', position: 2, name: d.short, item: pageUrl },
+      ],
+    },
+  },
+  {
+    '@type': 'ScholarlyArticle',
+    '@id': `https://doi.org/${m.doi}`,
+    headline: m.title,
+    name: m.title,
+    url: `https://doi.org/${m.doi}`,
+    identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: m.doi },
+    datePublished: m.date.replace('/', '-'),
+    isAccessibleForFree: true,
+    inLanguage: 'en',
+    ...(j
+      ? { isPartOf: { '@type': 'PublicationVolume', volumeNumber: j.volume, isPartOf: { '@type': 'Periodical', name: j.name, issn: j.issn } } }
+      : { creativeWorkStatus: 'Preprint', publisher: { '@type': 'Organization', name: m.publisher } }),
+    author: m.authors.map((a) => (a.given === 'Antonio'
+      ? { '@id': `${siteUrl}/#person` }
+      : { '@type': 'Person', name: `${a.given} ${a.family}`, ...(a.orcid && { sameAs: `https://orcid.org/${a.orcid}` }) })),
+  },
+];
+---
+
+<Layout title={d.seoTitle} description={d.description} lang={lang} alternate={`${siteUrl}${altPath}`} jsonLd={graph}>
+  <Fragment slot="head">
+    <!-- read by Google Scholar, Zotero and Mendeley -->
+    <meta name="citation_title" content={m.title} />
+    {m.authors.map((a) => <meta name="citation_author" content={`${a.family}, ${a.given}`} />)}
+    <meta name="citation_publication_date" content={m.date} />
+    {j && (
+      <>
+        <meta name="citation_journal_title" content={j.name} />
+        <meta name="citation_issn" content={j.issn} />
+        <meta name="citation_volume" content={j.volume} />
+        {j.issue && <meta name="citation_issue" content={j.issue} />}
+        <meta name="citation_firstpage" content={j.pages.split('–')[0]} />
+        {j.pages.includes('–') && <meta name="citation_lastpage" content={j.pages.split('–')[1]} />}
+      </>
+    )}
+    <meta name="citation_publisher" content={m.publisher} />
+    <meta name="citation_doi" content={m.doi} />
+    <meta name="citation_language" content="en" />
+  </Fragment>
+  <Header lang={lang} alt={altPath} home={false} />
+  <main id="main-content" class="pp wrap">
+    <nav class="crumbs mono" aria-label="Breadcrumb">
+      <a href={langPath(lang, base)}>~/antonio-paya</a>
+      <span aria-hidden="true">/</span>
+      <a href={researchPath}>{s.section.toLowerCase()}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{slug}</span>
+    </nav>
+
+    <header class="pp-head">
+      <p class="pp-meta mono"><span class="kind">{j ? s.kind : s.preprint}</span><span>{where}, {yearOf(m)}</span></p>
+      <h1 class="pp-title" lang="en">{m.title}</h1>
+      <p class="pp-sum">{d.summary}</p>
+      <div class="pp-actions">
+        <a class="btn btn-primary" href={m.read} target="_blank" rel="noopener">{s.read} ({s.free}) ↗</a>
+        {m.repo && <a class="btn btn-ghost" href={m.repo} target="_blank" rel="noopener">{s.code} ↗</a>}
+        <a class="btn btn-ghost" href="#cite">{s.cite}</a>
+      </div>
+    </header>
+
+    <div class="pp-body">
+      <article class="prose pp-prose">
+        <Content />
+
+        <h2>{s.results}</h2>
+        {d.results.intro && <p set:html={inline(d.results.intro)} />}
+        {m.charts && (
+          <div class:list={['charts', { tight: m.charts.length === 3 && m.charts[0].rows.length === 2 }]}>
+            {m.charts.map((c) => (
+              <table class="chart">
+                <caption>{name(c.title)}<span>{d.results.measure}</span></caption>
+                <tbody>
+                  {c.rows.map((r) => (
+                    <tr class:list={{ own: r.own }}>
+                      <th scope="row">{name(r.name)}</th>
+                      <td><span class="bar" style={`--v: ${(r.value / (c.max ?? 100)) * 100}%`} aria-hidden="true"></span><span class="val">{num.format(r.value)}</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ))}
+          </div>
+        )}
+        {m.data && <p class="src"><a href={m.data} target="_blank" rel="noopener">{s.source} ↗</a></p>}
+        <p set:html={inline(d.results.after)} />
+
+        <h2>{s.limits}</h2>
+        <ul>{d.limits.map((l) => <li set:html={inline(l)} />)}</ul>
+
+        <h2 id="cite">{s.citeTitle}</h2>
+        {quotes.map((q) => (
+          <div class="quote">
+            <div class="quote-h">
+              <h3>{q.label}</h3>
+              <button type="button" class="copy" data-cite={q.text} data-done={s.copied} aria-label={`${s.copy} (${q.label})`}>{s.copy}</button>
+            </div>
+            <pre tabindex="0" lang="en"><code>{q.text}</code></pre>
+          </div>
+        ))}
+      </article>
+
+      <aside class="pp-side">
+        <dl class="card">
+          <div><dt>{s.authors}</dt><dd>{m.authors.map((a) => (
+            <span class="who">{a.orcid ? <a href={`https://orcid.org/${a.orcid}`} target="_blank" rel="noopener">{a.given} {a.family}</a> : `${a.given} ${a.family}`}</span>
+          ))}</dd></div>
+          <div><dt>{s.journal}</dt><dd>{j ? `${j.name}, vol. ${j.volume} (${m.publisher})` : m.publisher}</dd></div>
+          {citations > 0 && <div><dt>{s.cited}</dt><dd>{citations} <span class="dim">{s.citedNote}</span></dd></div>}
+          <div><dt>DOI</dt><dd><a href={`https://doi.org/${m.doi}`} target="_blank" rel="noopener">{m.doi}</a></dd></div>
+          {m.license && <div><dt>{s.license}</dt><dd>{m.license}{m.accepted && <span class="dim"> ({s.accepted})</span>}</dd></div>}
+        </dl>
+        {m.project && (
+          <a class="card soft" href={projectPath(lang, m.project)}>
+            <span class="soft-h">{s.project} →</span>
+            <span class="soft-t">{s.projectText}</span>
+          </a>
+        )}
+      </aside>
+    </div>
+    <p class="pp-back"><a href={researchPath}>← {s.back}</a></p>
+  </main>
+  <Footer lang={lang} />
+</Layout>
+
+<style>
+  .pp { padding-top: clamp(5.75rem, 8vw, 7rem); padding-bottom: clamp(4rem, 8vw, 6rem); }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: var(--t-xs); color: var(--muted); margin-bottom: 2rem; }
+  .crumbs a { color: var(--accent-2); }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs [aria-current] { color: var(--text-2); }
+
+  .pp-head { max-width: 62rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+  .pp-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; font-size: var(--t-xs); color: var(--muted); margin-bottom: 1rem; }
+  .kind { padding: 0.15rem 0.55rem; border-radius: var(--r-s); border: 1px solid currentColor; color: var(--text-2); }
+  .pp-title { font-family: var(--display); font-weight: 700; font-size: var(--t-h); line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+  .pp-sum { font-size: var(--t-l); color: var(--text-2); margin-top: 1.1rem; max-width: 60ch; line-height: 1.5; }
+  .pp-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+
+  .pp-body { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .pp-prose { max-width: 72ch; min-width: 0; color: var(--text-2); font-size: var(--t-m); line-height: 1.7; }
+  .pp-prose :global(h2) { font-family: var(--display); font-size: var(--t-xl); letter-spacing: -0.02em; color: var(--text); margin: 2.6rem 0 0.8rem; line-height: 1.15; scroll-margin-top: 6rem; }
+  .pp-prose :global(h2:first-child) { margin-top: 0; }
+  .pp-prose :global(p) { margin-bottom: 1rem; }
+  .pp-prose ul { padding-left: 1.3rem; }
+  .pp-prose li { margin-bottom: 0.6rem; }
+  .pp-prose li::marker { color: var(--accent); }
+
+  /* one highlighted series against neutral ones; every bar carries its value */
+  .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin: 1.6rem 0 0.9rem; }
+  .chart { width: 100%; border-collapse: collapse; font-size: var(--t-s); line-height: 1.3; }
+  .chart caption { text-align: left; font-weight: 600; color: var(--text); padding-bottom: 0.6rem; }
+  .chart caption span { display: block; font-weight: 400; font-size: var(--t-xs); color: var(--muted); }
+  .chart th { text-align: left; font-weight: 400; color: var(--text-2); padding: 0.3rem 0.8rem 0.3rem 0; width: 9.75rem; }
+  .chart td { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 3rem 0.3rem 0; }
+  .bar { flex: 0 0 auto; width: var(--v); height: 0.8rem; border-radius: 0 4px 4px 0; background: var(--muted); opacity: 0.55; }
+  .own .bar { background: var(--accent); opacity: 1; }
+  .val { font-variant-numeric: tabular-nums; color: var(--text-2); }
+  .charts.tight { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tight .chart th { width: 4.5rem; }
+  .own th, .own .val { color: var(--text); font-weight: 600; }
+  .src { font-size: var(--t-s); }
+
+  .quote { margin-top: 1.1rem; }
+  .quote-h { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.4rem; }
+  .quote-h h3 { font-size: var(--t-s); font-weight: 600; color: var(--text); }
+  .copy { font: inherit; font-size: var(--t-s); padding: 0.3rem 0.75rem; min-height: 2rem; border: 1px solid var(--line-strong); border-radius: var(--r-m); background: none; color: var(--text); cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+  .copy:hover { border-color: var(--accent); color: var(--accent); }
+  .quote pre { font-family: var(--mono); font-size: var(--t-xs); line-height: 1.6; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m); padding: 0.9rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  .pp-side { position: sticky; top: 6rem; display: flex; flex-direction: column; gap: 1rem; font-size: var(--t-s); }
+  .pp-side dl { padding: 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.9rem; }
+  .pp-side dt { color: var(--muted); font-size: var(--t-xs); margin-bottom: 0.15rem; }
+  .pp-side dd { color: var(--text); line-height: 1.45; overflow-wrap: anywhere; }
+  .pp-side dd a { color: var(--accent-2); }
+  .pp-side dd a:hover { color: var(--accent); }
+  .who { display: block; padding: 0.12rem 0; }
+  .dim { color: var(--muted); }
+  .soft { display: block; padding: 1.1rem 1.3rem; }
+  .soft-h { display: block; font-weight: 600; color: var(--text); }
+  .soft-t { display: block; color: var(--text-2); margin-top: 0.2rem; }
+  .pp-back { margin-top: 3rem; font-size: var(--t-s); }
+  .pp-back a { color: var(--accent-2); }
+
+  @media (max-width: 960px) {
+    .pp-body { grid-template-columns: minmax(0, 1fr); }
+    .pp-side { position: static; }
+  }
+  @media (max-width: 640px) { .charts, .charts.tight { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-cite]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard?.writeText(btn.dataset.cite || '').then(() => (window as any).__toast?.(btn.dataset.done));
+    });
+  });
+</script>
