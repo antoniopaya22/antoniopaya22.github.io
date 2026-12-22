@@ -4,10 +4,10 @@ export const translations = {
   es: {
     ui: {
       roles: ['Arquitecto de Software', 'Profesor en UNIR', 'PhD · Investigador en Ciberseguridad', 'Zero Trust & Cloud'],
-      paletteHint: 'Buscar o ejecutar…',
-      paletteOpen: 'Abrir paleta de comandos',
+      paletteHint: 'Buscar casos, proyectos, escritos…',
+      paletteOpen: 'Buscar en la web',
       paletteEmpty: 'Sin resultados',
-      paletteGroups: { nav: 'Ir a', actions: 'Acciones', links: 'Enlaces' },
+      paletteGroups: { nav: 'Ir a', content: 'Contenido', actions: 'Acciones', links: 'Enlaces' },
       paletteActions: { theme: 'Cambiar tema claro/oscuro', lang: 'Read in English', email: 'Copiar email', cv: 'Descargar CV', cvOnline: 'Ver CV online', top: 'Volver arriba' },
       toastCopied: 'Email copiado al portapapeles',
       status: { ok: 'Todos los sistemas operativos', built: 'Build' },
@@ -52,6 +52,8 @@ export const translations = {
 
     header: {
       home: 'Inicio',
+      aboutMe: 'Sobre mí',
+      onHome: 'En la portada',
       menu: 'Menú',
       close: 'Cerrar',
       theme: 'Cambiar tema claro/oscuro',
@@ -318,10 +320,10 @@ export const translations = {
   en: {
     ui: {
       roles: ['Software Architect', 'Professor at UNIR', 'PhD · Security Researcher', 'Zero Trust & Cloud'],
-      paletteHint: 'Search or run…',
-      paletteOpen: 'Open command palette',
+      paletteHint: 'Search cases, projects, writing…',
+      paletteOpen: 'Search the site',
       paletteEmpty: 'No results',
-      paletteGroups: { nav: 'Go to', actions: 'Actions', links: 'Links' },
+      paletteGroups: { nav: 'Go to', content: 'Content', actions: 'Actions', links: 'Links' },
       paletteActions: { theme: 'Toggle light/dark theme', lang: 'Leer en español', email: 'Copy email', cv: 'Download CV', cvOnline: 'View CV online', top: 'Back to top' },
       toastCopied: 'Email copied to clipboard',
       status: { ok: 'All systems operational', built: 'Build' },
@@ -366,6 +368,8 @@ export const translations = {
 
     header: {
       home: 'Home',
+      aboutMe: 'About',
+      onHome: 'On the home page',
       menu: 'Menu',
       close: 'Close',
       theme: 'Toggle light/dark theme',

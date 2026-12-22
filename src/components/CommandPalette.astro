@@ -1,9 +1,16 @@
 ---
 import { t, ids, altLang, langPath, navSections, type Lang } from '../i18n/translations';
 import { site, profiles, cvPdf } from '../data/site';
+import { mainNav } from '../data/nav';
 
-interface Props { lang?: Lang; }
-const { lang = 'es' } = Astro.props;
+interface Props {
+  lang?: Lang;
+  /** on inner pages the sections link back to the home page */
+  home?: boolean;
+  /** this page in the other language */
+  alt?: string;
+}
+const { lang = 'es', home = true, alt } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const i = t(lang);
@@ -12,13 +19,16 @@ const id = ids(lang);
 const groups = [
   {
     label: i.ui.paletteGroups.nav,
-    items: navSections.map((k) => ({ label: i.sections[k].title, hint: i.sections[k].file, action: 'go', value: `#${id[k]}` })),
+    items: [
+      ...mainNav(lang, home).filter((l) => l.page).map((l) => ({ label: l.label, hint: l.href, action: 'url', value: l.href })),
+      ...navSections.filter((k) => k !== 'projects' || home).map((k) => ({ label: i.sections[k].title, hint: i.sections[k].file, action: home ? 'go' : 'url', value: `${home ? '' : langPath(lang, base)}#${id[k]}` })),
+    ],
   },
   {
     label: i.ui.paletteGroups.actions,
     items: [
       { label: i.ui.paletteActions.theme, hint: 'theme', action: 'theme', value: '' },
-      { label: i.ui.paletteActions.lang, hint: altLang(lang).toUpperCase(), action: 'url', value: langPath(altLang(lang), base) },
+      { label: i.ui.paletteActions.lang, hint: altLang(lang).toUpperCase(), action: 'url', value: alt ?? langPath(altLang(lang), base) },
       { label: i.ui.paletteActions.email, hint: site.email, action: 'copy', value: site.email },
       { label: i.ui.paletteActions.cv, hint: 'PDF', action: 'download', value: `${base}${cvPdf(lang)}` },
       { label: i.ui.paletteActions.cvOnline, hint: '/cv', action: 'url', value: `${base}${lang === 'es' ? '' : 'en/'}cv/` },
@@ -32,7 +42,7 @@ const groups = [
 ];
 ---
 
-<dialog class="pal" id="palette" aria-label={i.ui.paletteOpen} data-copied={i.ui.toastCopied}>
+<dialog class="pal" id="palette" aria-label={i.ui.paletteOpen} data-copied={i.ui.toastCopied} data-index={`${base}search-${lang}.json`}>
   <div class="pal-box">
     <div class="pal-search">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -52,6 +62,9 @@ const groups = [
           ))}
         </div>
       ))}
+      <div class="pal-group" role="group" aria-label={i.ui.paletteGroups.content} id="pal-content" hidden>
+        <p class="pal-glabel mono">{i.ui.paletteGroups.content}</p>
+      </div>
       <p class="pal-empty mono" hidden>{i.ui.paletteEmpty}</p>
     </div>
     <div class="pal-foot mono">
@@ -159,6 +172,7 @@ const groups = [
   const dlg = document.getElementById('palette') as HTMLDialogElement;
   const input = document.getElementById('pal-input') as HTMLInputElement;
   const items = Array.from(dlg.querySelectorAll<HTMLButtonElement>('.pal-item'));
+  const content = document.getElementById('pal-content')!;
   const empty = dlg.querySelector<HTMLElement>('.pal-empty')!;
   let active = 0;
 
@@ -173,9 +187,16 @@ const groups = [
     v[active].scrollIntoView({ block: 'nearest' });
   };
 
+  // accents never get in the way: "investigacion" finds "Investigación"
+  const plain = (v: string) => v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
   const filter = () => {
-    const q = input.value.trim().toLowerCase();
-    items.forEach((b) => (b.hidden = !!q && !q.split(/\s+/).every((w) => b.dataset.search!.includes(w))));
+    const words = plain(input.value.trim()).split(/\s+/).filter(Boolean);
+    items.forEach((b) => {
+      const match = words.every((w) => plain(b.dataset.search!).includes(w));
+      // cases, projects and articles only show up once something is typed
+      b.hidden = !match || (!words.length && content.contains(b));
+    });
     dlg.querySelectorAll<HTMLElement>('.pal-group').forEach((g) => {
       g.hidden = !g.querySelector('.pal-item:not([hidden])');
     });
@@ -183,8 +204,38 @@ const groups = [
     setActive(0);
   };
 
+  const bind = (b: HTMLButtonElement) => {
+    b.addEventListener('click', () => exec(b));
+    b.addEventListener('pointermove', () => setActive(visible().indexOf(b)));
+  };
+
+  // the list of pages is fetched the first time the search opens
+  let loaded = false;
+  const load = async () => {
+    if (loaded) return;
+    loaded = true;
+    try {
+      const pages: { t: string; k: string; u: string; s: string }[] = await (await fetch(dlg.dataset.index!)).json();
+      const model = items[0];
+      for (const p of pages) {
+        const b = model.cloneNode(true) as HTMLButtonElement;
+        b.classList.remove('is-active');
+        b.dataset.action = 'url';
+        b.dataset.value = p.u;
+        b.dataset.search = `${p.t} ${p.k} ${p.s}`;
+        b.querySelector('.pal-label')!.textContent = p.t;
+        b.querySelector('.pal-hint')!.textContent = p.k;
+        content.append(b);
+        items.push(b);
+        bind(b);
+      }
+      if (dlg.open) filter();
+    } catch { loaded = false; }
+  };
+
   const open = () => {
     if (dlg.open) return;
+    load();
     input.value = '';
     filter();
     dlg.showModal();
@@ -228,10 +279,7 @@ const groups = [
     else if (e.key === 'Enter') { e.preventDefault(); const v = visible()[active]; if (v) exec(v); }
   });
 
-  items.forEach((b) => {
-    b.addEventListener('click', () => exec(b));
-    b.addEventListener('pointermove', () => setActive(visible().indexOf(b)));
-  });
+  items.forEach(bind);
 
   dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
 </script>
