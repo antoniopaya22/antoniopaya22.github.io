@@ -85,7 +85,7 @@ test('command palette filters and navigates', async ({ page }) => {
 
 test('the search opens on inner pages and finds cases without accents', async ({ page }) => {
   const errors = trackErrors(page);
-  await page.goto('/escritos/');
+  await page.goto('/blog/');
   await page.locator('[data-palette-open]').click();
   const dialog = page.locator('#palette');
   await expect(dialog).toBeVisible();

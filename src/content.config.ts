@@ -145,7 +145,7 @@ const guides = defineCollection({
 
 /**
  * Articles and short notes, one Markdown file per piece and language:
- *   src/content/writing/es/<slug>.md  →  /escritos/<slug>/
+ *   src/content/writing/es/<slug>.md  →  /blog/<slug>/
  *   src/content/writing/en/<slug>.md  →  /en/writing/<slug>/
  * A note answers one question with an example and its result.
  */

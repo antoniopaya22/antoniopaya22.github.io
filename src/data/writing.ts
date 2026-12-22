@@ -3,7 +3,7 @@ import type { Lang } from '../i18n/translations';
 
 export type Piece = CollectionEntry<'writing'>;
 
-const section = { es: 'escritos', en: 'writing' } as const;
+const section = { es: 'blog', en: 'writing' } as const;
 
 export const writingSlug = (p: Piece) => p.id.split('/').slice(1).join('/');
 
@@ -26,15 +26,15 @@ export const formatDate = (iso: string, lang: Lang) =>
 
 export const writingStrings = {
   es: {
-    section: 'Escritos',
-    indexTitle: 'Escritos: artículos y notas de ingeniería',
+    section: 'Blog',
+    indexTitle: 'Blog: artículos y notas de ingeniería',
     indexLead: 'Artículos sobre decisiones que tomé manteniendo proyectos abiertos, y notas cortas: una pregunta, un ejemplo y lo que salió.',
     indexDescription: 'Artículos y notas de Antonio Payá González sobre arquitectura, Go, Terraform y mantenimiento de proyectos de código abierto.',
     kind: { article: 'Artículo', note: 'Nota' },
     all: 'Todos',
     open: 'Leer',
     related: 'Código y enlaces',
-    back: 'Todos los escritos',
+    back: 'Todos los artículos',
     byline: 'Escrito por',
     alsoOn: 'También publicado en',
     feed: 'Suscribirse por RSS',

@@ -4,7 +4,7 @@ export const translations = {
   es: {
     ui: {
       roles: ['Arquitecto de Software', 'Profesor en UNIR', 'PhD · Investigador en Ciberseguridad', 'Zero Trust & Cloud'],
-      paletteHint: 'Buscar casos, proyectos, escritos…',
+      paletteHint: 'Buscar casos, proyectos, artículos…',
       paletteOpen: 'Buscar en la web',
       paletteEmpty: 'Sin resultados',
       paletteGroups: { nav: 'Ir a', content: 'Contenido', actions: 'Acciones', links: 'Enlaces' },
@@ -226,7 +226,7 @@ export const translations = {
       pubsTitle: 'Publicaciones',
       articlesTitle: 'Divulgación técnica',
       articles: [
-        { title: 'Seis años manteniendo una plantilla de Go: lo difícil fue decidir qué se podía borrar', venue: 'Web', year: 2026, url: '/escritos/six-years-go-template/' },
+        { title: 'Seis años manteniendo una plantilla de Go: lo difícil fue decidir qué se podía borrar', venue: 'Web', year: 2026, url: '/blog/six-years-go-template/' },
         { title: 'Creando una API Rest lista para producción con Go', venue: 'Medium', year: 2020, url: 'https://medium.com/@antonioalfa22/creando-una-api-rest-lista-para-producci%C3%B3n-con-go-d4ae6af08a1f' },
         { title: 'How to Develop Safer Applications in Node.js', venue: 'Better Programming', year: 2020, url: 'https://medium.com/better-programming/developing-safer-applications-in-nodejs-f645788f9c65' },
         { title: 'Blockchain Frameworks (serie de 4 partes)', venue: 'Coinmonks', year: 2020, url: 'https://medium.com/coinmonks/blockchain-frameworks-part-1-introduction-307846125c71' },
