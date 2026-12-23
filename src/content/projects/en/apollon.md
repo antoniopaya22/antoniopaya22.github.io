@@ -13,7 +13,7 @@ stack: [Python, scikit-learn, NumPy, pandas, Adversarial Robustness Toolbox]
 facts:
   - { value: "5", label: "classifiers in the paper's pool" }
   - { value: "3", label: "public CIC datasets evaluated" }
-  - { value: "2", label: "black-box attacks: ZOO and HopSkipJump" }
+  - { value: "3", label: "attacks in the paper: ZOO, HopSkipJump and W-GAN" }
   - { value: "Apache-2.0", label: "license" }
 links:
   - { label: "Quickstart", href: "https://antoniopaya22.github.io/apollon/getting-started/quickstart/" }
@@ -35,9 +35,9 @@ For each request, a multi-armed bandit solved with Thompson sampling picks who a
 
 ## Results
 
-The paper, published in *Computers & Security* (vol. 136, 2024), evaluates Apollon on CIC-IDS2017, CSE-CIC-IDS2018 and CIC-DDoS2019 against ZOO and HopSkipJump, both querying Apollon directly and transferring adversarial examples from a surrogate model, and compares it with each classifier of the pool used on its own. Functional flow features (27 of them in CIC-IDS2017) are held fixed during the attacks so the adversarial traffic still works as an attack.
+The paper, published in *Computers & Security* (vol. 136, 2024), evaluates Apollon on CIC-IDS2017, CSE-CIC-IDS2018 and CIC-DDoS2019 against three attacks: ZOO and HopSkipJump, which only need to send queries, and W-GAN, which produces the traffic with a generative network. It compares Apollon with each classifier of the pool used on its own. Functional flow features (27 of them in CIC-IDS2017) are held fixed during the attacks so the adversarial traffic still works as an attack.
 
-The definitive numbers are the ones in the paper. The installable package (version 2.0.0, from 2026) came after publication: it restructures the original code, which is kept in `research/` together with the recorded experiment outputs, and lets you rerun the experiments step by step.
+The definitive numbers are the ones in the paper. The installable package (version 2.0.0, from 2026) came after publication: it restructures the original code, which is kept in `research/` together with the recorded experiment outputs, and lets you rerun the ZOO and HopSkipJump ones step by step, both against Apollon directly and by transferring adversarial examples from a surrogate model. The original W-GAN code is in `research/attacks/gan.ipynb`, not in the package.
 
 ## Try it
 
