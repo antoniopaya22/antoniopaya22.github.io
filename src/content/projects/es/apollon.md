@@ -13,7 +13,7 @@ stack: [Python, scikit-learn, NumPy, pandas, Adversarial Robustness Toolbox]
 facts:
   - { value: "5", label: "clasificadores en el pool del artículo" }
   - { value: "3", label: "datasets públicos del CIC evaluados" }
-  - { value: "2", label: "ataques de caja negra: ZOO y HopSkipJump" }
+  - { value: "3", label: "ataques en el artículo: ZOO, HopSkipJump y W-GAN" }
   - { value: "Apache-2.0", label: "licencia" }
 links:
   - { label: "Inicio rápido", href: "https://antoniopaya22.github.io/apollon/es/getting-started/quickstart/" }
@@ -35,9 +35,9 @@ Para cada petición, un bandido multibrazo resuelto con muestreo de Thompson dec
 
 ## Resultados
 
-El artículo, publicado en *Computers & Security* (vol. 136, 2024), evalúa Apollon sobre CIC-IDS2017, CSE-CIC-IDS2018 y CIC-DDoS2019 frente a ZOO y HopSkipJump, tanto consultando a Apollon directamente como transfiriendo ejemplos desde un modelo sustituto, y lo compara con cada clasificador del conjunto usado por separado. Durante el ataque se mantienen fijas las características funcionales del flujo (27 en CIC-IDS2017) para que el ataque siga siendo válido.
+El artículo, publicado en *Computers & Security* (vol. 136, 2024), evalúa Apollon sobre CIC-IDS2017, CSE-CIC-IDS2018 y CIC-DDoS2019 frente a tres ataques: ZOO y HopSkipJump, que solo necesitan hacer consultas, y W-GAN, que fabrica el tráfico con una red generativa. Lo compara con cada clasificador del conjunto usado por separado. Durante el ataque se mantienen fijas las características funcionales del flujo (27 en CIC-IDS2017) para que el ataque siga siendo válido.
 
-Las cifras definitivas son las del artículo. El paquete instalable (versión 2.0.0, de 2026) es posterior a la publicación: reorganiza el código original, que se conserva en `research/` junto con las salidas registradas de los experimentos, y permite volver a lanzarlos paso a paso.
+Las cifras definitivas son las del artículo. El paquete instalable (versión 2.0.0, de 2026) es posterior a la publicación: reorganiza el código original, que se conserva en `research/` junto con las salidas registradas de los experimentos, y permite volver a lanzar paso a paso los de ZOO y HopSkipJump, tanto contra Apollon directamente como transfiriendo ejemplos desde un modelo sustituto. El código original de W-GAN está en `research/attacks/gan.ipynb`, no en el paquete.
 
 ## Pruébalo
 
