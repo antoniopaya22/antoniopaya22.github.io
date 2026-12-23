@@ -34,3 +34,16 @@ src/
 └── pages/        # / (es) and /en/
 public/           # images, CV, favicon, robots.txt
 ```
+
+## License
+
+The code is [MIT](LICENSE): you can reuse it for your own site.
+
+The MIT license does not cover the content, which is © Antonio Payá González, all rights reserved:
+
+- the articles, project pages and personal copy (`src/content/`, and the text in `src/i18n/` and `src/data/`);
+- the photos, project pictures and social card (`public/images/`);
+- the CV (`src/components/cv/` text and `public/cv-*.pdf`).
+
+Company and university logos belong to their owners. If you start from this repository, replace all of the above
+with your own.
