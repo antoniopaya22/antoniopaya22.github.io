@@ -4,6 +4,7 @@ import '@fontsource-variable/geist';
 import '@fontsource-variable/jetbrains-mono';
 import { createHash } from 'node:crypto';
 import { feedPath } from '../data/feed';
+import { cardPath } from '../data/cards';
 import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
 import sansFont from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 
@@ -11,6 +12,7 @@ interface Props {
   title: string;
   description?: string;
   lang?: 'es' | 'en';
+  /** overrides the card of the page, drawn by scripts/social-cards.mjs */
   ogImage?: string;
   /** keep utility pages (404) out of the index */
   noindex?: boolean;
@@ -20,7 +22,7 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
 }
 
-const { title, description = 'Antonio Payá González — Software Architect, Professor at UNIR and PhD in Computer Science specializing in cybersecurity, Zero Trust, cloud architecture and AI.', lang = 'es', ogImage = '/images/og-card.png', noindex = false, alternate, jsonLd: pageGraph } = Astro.props;
+const { title, description = 'Antonio Payá González — Software Architect, Professor at UNIR and PhD in Computer Science specializing in cybersecurity, Zero Trust, cloud architecture and AI.', lang = 'es', ogImage, noindex = false, alternate, jsonLd: pageGraph } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const siteUrl = 'https://antoniopaya22.github.io';
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
@@ -29,12 +31,15 @@ const isHome = canonicalUrl === `${siteUrl}/` || canonicalUrl === `${siteUrl}/en
 const altUrl = alternate ?? (lang === 'es' ? `${siteUrl}/en/` : `${siteUrl}/`);
 const hasAlternate = isHome || alternate !== undefined;
 const defaultUrl = lang === 'es' ? canonicalUrl : altUrl;
-const ogAlt = lang === 'es'
-  ? 'Antonio Payá González — Arquitecto de Software, Profesor en UNIR y PhD'
-  : 'Antonio Payá González — Software Architect, Professor at UNIR & PhD';
+const ownCard = !isHome && !noindex;
+const ogAlt = ownCard
+  ? title
+  : lang === 'es'
+    ? 'Antonio Payá González — Arquitecto de Software, Profesor en UNIR y PhD'
+    : 'Antonio Payá González — Software Architect, Professor at UNIR & PhD';
 const personId = `${siteUrl}/#person`;
 const websiteId = `${siteUrl}/#website`;
-const ogImageUrl = new URL(ogImage, siteUrl).href;
+const ogImageUrl = new URL(ogImage ?? (ownCard ? cardPath(Astro.url.pathname) : '/images/og-card.png'), siteUrl).href;
 const skip = lang === 'es' ? 'Saltar al contenido' : 'Skip to content';
 
 // the only inline script (theme before first paint); its hash is pinned in the CSP
@@ -190,7 +195,7 @@ const jsonLd = {
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:alt" content={ogAlt} />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:type" content={ogImageUrl.endsWith('.jpg') ? 'image/jpeg' : 'image/png'} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />

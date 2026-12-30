@@ -4,6 +4,7 @@ import '@fontsource-variable/geist';
 import '@fontsource-variable/jetbrains-mono';
 import { t, altLang, type Lang } from '../../i18n/translations';
 import { cv } from '../../i18n/cv';
+import { cardPath } from '../../data/cards';
 import { site, cvPdf } from '../../data/site';
 import { getPublications } from '../../data/scholarly';
 import { getFeaturedRepos } from '../../data/github';
@@ -59,7 +60,17 @@ const courses = [
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{c.title}</title>
-    <meta name="description" content={c.summary} />
+    <meta name="description" content={c.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={c.title} />
+    <meta property="og:description" content={c.description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, site.url).href} />
+    <meta property="og:image" content={new URL(cardPath(Astro.url.pathname), site.url).href} />
+    <meta property="og:image:alt" content={c.title} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={new URL(Astro.url.pathname, site.url).href} />
     <link rel="alternate" hreflang={altLang(lang)} href={new URL(otherCv, site.url).href} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />

@@ -21,7 +21,7 @@ const groups = [
     label: i.ui.paletteGroups.nav,
     items: [
       ...mainNav(lang, home).filter((l) => l.page).map((l) => ({ label: l.label, hint: l.href, action: 'url', value: l.href })),
-      ...navSections.filter((k) => k !== 'projects' || home).map((k) => ({ label: i.sections[k].title, hint: i.sections[k].file, action: home ? 'go' : 'url', value: `${home ? '' : langPath(lang, base)}#${id[k]}` })),
+      ...navSections.filter((k) => home || (k !== 'projects' && k !== 'research')).map((k) => ({ label: i.sections[k].title, hint: i.sections[k].file, action: home ? 'go' : 'url', value: `${home ? '' : langPath(lang, base)}#${id[k]}` })),
     ],
   },
   {

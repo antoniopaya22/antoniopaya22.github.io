@@ -3,7 +3,8 @@ import type { Lang } from './translations';
 /** CV-specific copy. Shared facts (jobs, degrees, publications…) come from translations.ts and data/. */
 export const cvCopy = {
   es: {
-    title: 'CV — Antonio Payá González',
+    title: 'CV de Antonio Payá González, arquitecto de software',
+    description: 'Currículum de Antonio Payá González: arquitecto de software en TheNextPangea, profesor en UNIR y doctor en Informática. Descárgalo en PDF.',
     role: 'Arquitecto de Software · Profesor en UNIR · PhD',
     summary:
       'Arquitecto de Software y Doctor en Informática con más de 8 años de experiencia diseñando arquitecturas cloud seguras y escalables, llevando modelos de IA a producción y automatizando infraestructura. Investigador en Software-Defined Perimeters, Zero Trust y defensa frente a Adversarial Machine Learning, con 4 artículos JCR como primer autor. Desde 2026, profesor en el Grado y Máster en Ciberseguridad de UNIR.',
@@ -45,7 +46,8 @@ export const cvCopy = {
     ],
   },
   en: {
-    title: 'CV — Antonio Payá González',
+    title: 'CV of Antonio Payá González, Software Architect',
+    description: 'CV of Antonio Payá González: Software Architect at TheNextPangea, Professor at UNIR and PhD in Computer Science. Available as a PDF.',
     role: 'Software Architect · Professor at UNIR · PhD',
     summary:
       'Software Architect and PhD in Computer Science with over 8 years of experience designing secure, scalable cloud architectures, bringing AI models into production and automating infrastructure. Researcher in Software-Defined Perimeters, Zero Trust and defences against Adversarial Machine Learning, with 4 JCR articles as first author. Since 2026, Professor in the Cybersecurity Bachelor\'s and Master\'s degrees at UNIR.',

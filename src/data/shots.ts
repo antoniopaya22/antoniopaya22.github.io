@@ -38,6 +38,10 @@ const alt: Record<string, Record<Lang, string>> = {
     es: 'Menú de Egida en la terminal para elegir el modo de bastionado: CIS Benchmarks',
     en: 'Egida terminal menu to choose the hardening mode: CIS Benchmarks',
   },
+  'compliant-but-broken': {
+    es: 'Salida de check.sh en la terminal: huellas de los 15 experimentos correctas y 184 cifras recalculadas sin discrepancias',
+    en: 'Output of check.sh in the terminal: the fingerprints of the 15 experiments match and 184 figures are recomputed with no discrepancies',
+  },
   sueldia: {
     es: 'Panel de nóminas de SueldIA con datos de ejemplo: bruto anual, neto medio, IRPF y evolución del neto',
     en: 'SueldIA payroll dashboard with sample data: yearly gross, average net, income tax and net pay over time',

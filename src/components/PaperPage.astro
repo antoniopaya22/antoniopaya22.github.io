@@ -3,8 +3,8 @@ import { render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import { altLang, ids, langPath, type Lang } from '../i18n/translations';
-import { apa, bibtex, yearOf, paperPath, papers, paperSlug, paperStrings, type Paper } from '../data/papers';
+import { altLang, langPath, type Lang } from '../i18n/translations';
+import { apa, bibtex, yearOf, paperPath, papers, paperSlug, paperStrings, researchIndexPath, type Paper } from '../data/papers';
 import { projectPath, siteUrl } from '../data/projects';
 import { getPublications } from '../data/scholarly';
 
@@ -22,7 +22,7 @@ const citations = (await getPublications()).find((p) => p.doi === m.doi)?.citati
 
 const pageUrl = `${siteUrl}${paperPath(lang, slug)}`;
 const altPath = paperPath(other, slug);
-const researchPath = `${langPath(lang, base)}#${ids(lang).research}`;
+const researchPath = researchIndexPath(lang);
 const j = m.journal;
 const where = j ? j.name : m.publisher;
 // one decimal everywhere, unless every value is whole
@@ -48,7 +48,8 @@ const graph = [
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Antonio Payá González', item: `${siteUrl}${langPath(lang, '/')}` },
-        { '@type': 'ListItem', position: 2, name: d.short, item: pageUrl },
+        { '@type': 'ListItem', position: 2, name: s.section, item: `${siteUrl}${researchPath}` },
+        { '@type': 'ListItem', position: 3, name: d.short, item: pageUrl },
       ],
     },
   },

@@ -6,7 +6,6 @@ description: "SueldIA: app web de nóminas con OCR que extrae cada concepto del 
 kind: product
 year: 2026
 status: En producción · gratis
-repo: https://github.com/antoniopaya22/SueldIA
 site: https://sueldia.vercel.app/
 stack: [TypeScript, Astro, React, Tailwind CSS, Express, Drizzle ORM, PostgreSQL, Supabase, Vercel]
 facts:
@@ -18,8 +17,7 @@ links:
   - { label: "Abrir la app", href: "https://sueldia.vercel.app/" }
   - { label: "Características", href: "https://sueldia.vercel.app/caracteristicas" }
   - { label: "Precios", href: "https://sueldia.vercel.app/precios" }
-  - { label: "Código fuente", href: "https://github.com/antoniopaya22/SueldIA" }
-order: 9
+order: 10
 ---
 
 ## El problema
@@ -44,11 +42,4 @@ La arquitectura es un frontend estático en Astro con islas de React que habla c
 
 ## Pruébalo
 
-La forma más directa es entrar en [sueldia.vercel.app](https://sueldia.vercel.app/) con una cuenta de Google y subir una nómina. Para ejecutarla en local hacen falta Node 22 o superior, un Postgres y un proyecto de Supabase con el proveedor de Google configurado:
-
-```bash
-npm install
-cp .env.example .env.local   # DATABASE_URL, SUPABASE_URL...
-set -a; source .env.local; set +a
-npm run db:migrate && npm run dev
-```
+La forma más directa es entrar en [sueldia.vercel.app](https://sueldia.vercel.app/) con una cuenta de Google y subir una nómina.

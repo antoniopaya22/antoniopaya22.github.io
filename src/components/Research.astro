@@ -1,8 +1,8 @@
 ---
 import { t, ids, type Lang } from '../i18n/translations';
-import { profiles, site } from '../data/site';
+import { profiles, site, thesisUrl } from '../data/site';
 import { getPublications } from '../data/scholarly';
-import { getPapers, paperByDoi, paperPath, paperSlug } from '../data/papers';
+import { getPapers, paperByDoi, paperPath, paperSlug, paperStrings, researchIndexPath } from '../data/papers';
 import SectionHead from './SectionHead.astro';
 
 interface Props { lang?: Lang; }
@@ -29,7 +29,6 @@ const scholarlyLd = publications.map((p) => ({
   isPartOf: { '@type': 'Periodical', name: p.journal },
   author: { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: site.url },
 }));
-const thesisUrl = 'https://hdl.handle.net/10651/83027';
 const academic = profiles.filter((p) => ['Google Scholar', 'ORCID', 'ResearchGate'].includes(p.label));
 ---
 
@@ -74,6 +73,8 @@ const academic = profiles.filter((p) => ['Google Scholar', 'ORCID', 'ResearchGat
         </li>
       ))}
     </ol>
+
+    <p class="pubs-all reveal"><a href={researchIndexPath(lang)}>{paperStrings[lang].back} →</a></p>
 
     <script type="application/ld+json" set:html={JSON.stringify(scholarlyLd)} />
 
@@ -124,6 +125,10 @@ const academic = profiles.filter((p) => ['Google Scholar', 'ORCID', 'ResearchGat
   }
   .r-profiles a:hover { border-color: var(--accent); color: var(--accent); }
 
+  .pubs-all { margin: 1.4rem 0 clamp(3rem, 6vw, 4rem); }
+  .pubs-all a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 0.18em; }
+  .pubs-all a:hover { color: var(--accent); }
+
   .r-metrics { display: flex; flex-direction: column; justify-content: space-evenly; padding-left: clamp(0rem, 2vw, 1.5rem); }
   .r-metrics div { display: flex; flex-direction: row-reverse; align-items: baseline; justify-content: flex-end; gap: 1rem; }
   .r-metrics dd { font-family: var(--display); font-weight: 700; font-size: var(--t-h); letter-spacing: -0.04em; line-height: 1; min-width: 2.4em; }
@@ -131,7 +136,7 @@ const academic = profiles.filter((p) => ['Google Scholar', 'ORCID', 'ResearchGat
 
   .list-title { font-family: var(--display); font-weight: 600; font-size: var(--t-xl); letter-spacing: -0.02em; margin-bottom: 1rem; }
 
-  .pubs { list-style: none; display: grid; gap: 0.75rem; margin-bottom: clamp(3rem, 6vw, 4rem); }
+  .pubs { list-style: none; display: grid; gap: 0.75rem; }
 
   .pub {
     display: grid;

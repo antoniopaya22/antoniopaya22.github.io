@@ -1,5 +1,6 @@
 import { ids, langPath, t, type Lang, type SectionKey } from '../i18n/translations';
 import { archIndexPath } from './architecture';
+import { researchIndexPath } from './papers';
 import { projectsIndexPath } from './projects';
 import { writingIndexPath } from './writing';
 
@@ -21,7 +22,8 @@ export function mainNav(lang: Lang, home: boolean): NavLink[] {
     { label: i.sections.projects.title, href: projectsIndexPath(lang), page: true, sections: ['projects'] },
     { label: lang === 'es' ? 'Arquitectura' : 'Architecture', href: archIndexPath(lang), page: true, sections: [] },
     { label: lang === 'es' ? 'Blog' : 'Writing', href: writingIndexPath(lang), page: true, sections: [] },
-    { label: i.sections.research.title, href: `${prefix}#${id.research}`, page: false, sections: ['research'] },
+    // the home summarises the research; from any other page the link opens its index
+    { label: i.sections.research.title, href: home ? `#${id.research}` : researchIndexPath(lang), page: !home, sections: ['research'] },
     { label: i.header.aboutMe, href: `${prefix}#${id.about}`, page: false, sections: ['about', 'experience', 'teaching', 'education', 'skills', 'awards'] },
     { label: i.sections.contact.title, href: `${prefix}#${id.contact}`, page: false, sections: ['contact'] },
   ];

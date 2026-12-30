@@ -5,7 +5,7 @@ tagline: Alertas de intrusión certificadas frente a la manipulación aditiva de
 description: "Proteus: detección de intrusiones en red con alertas certificadas frente a la manipulación aditiva del tráfico con machine learning adversarial."
 kind: research
 year: 2026
-status: Manuscrito en preparación
+status: Artículo enviado
 repo: https://github.com/antoniopaya22/proteus
 site: https://antoniopaya22.github.io/proteus/
 stack: [Python, scikit-learn, numba, pandas, PyArrow, Adversarial Robustness Toolbox]
@@ -35,7 +35,7 @@ Cuatro subnúcleos de gradient boosting con restricciones de monotonía puntúan
 
 ## Resultados
 
-El trabajo está descrito en un manuscrito en preparación y los resultados medidos se publicarán con él. El diseño experimental ya está documentado: entrenar en una red y evaluar en otra (CIC-IDS-2017 y CSE-CIC-IDS-2018 corregidos), tráfico real de fondo de CTU-13, UGR'16 y CIC-DDoS-2019, y adversarios adaptativos, de consultas y de envenenamiento de líneas base. Lo que el certificado no cubre, como ir más despacio o enviar peticiones más pequeñas, se mide con la *frontera de daño*: la tasa de ataque más alta que no levanta ninguna alerta atribuible. Proteus se compara con umbrales de tasa, KitNET, detectores clásicos de escaneo e inundación y Apollon. No sustituye a un detector por conexión: un ataque que cabe en una sola conexión, como una inyección SQL, apenas deja huella acumulada.
+El artículo está enviado a una revista y los resultados medidos se publicarán con él. El diseño experimental ya está documentado: entrenar en una red y evaluar en otra (CIC-IDS-2017 y CSE-CIC-IDS-2018 corregidos), tráfico real de fondo de CTU-13, UGR'16 y CIC-DDoS-2019, y adversarios adaptativos, de consultas y de envenenamiento de líneas base. Lo que el certificado no cubre, como ir más despacio o enviar peticiones más pequeñas, se mide con la *frontera de daño*: la tasa de ataque más alta que no levanta ninguna alerta atribuible. Proteus se compara con umbrales de tasa, KitNET, detectores clásicos de escaneo e inundación y Apollon. No sustituye a un detector por conexión: un ataque que cabe en una sola conexión, como una inyección SQL, apenas deja huella acumulada.
 
 ## Pruébalo
 
