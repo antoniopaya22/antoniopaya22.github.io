@@ -5,7 +5,7 @@ tagline: Intrusion alerts certified against additive manipulation of network tra
 description: "Proteus: network intrusion detection whose alerts are certified against additive traffic manipulation by adversarial machine learning."
 kind: research
 year: 2026
-status: Manuscript in preparation
+status: Paper submitted
 repo: https://github.com/antoniopaya22/proteus
 site: https://antoniopaya22.github.io/proteus/
 stack: [Python, scikit-learn, numba, pandas, PyArrow, Adversarial Robustness Toolbox]
@@ -35,7 +35,7 @@ Four gradient-boosted sub-cores with monotonicity constraints score the evidence
 
 ## Results
 
-The work is described in a manuscript in preparation, and the measured results will be published with it. The experimental design is already documented: train on one network and test on another (corrected CIC-IDS-2017 and CSE-CIC-IDS-2018), real background traffic from CTU-13, UGR'16 and CIC-DDoS-2019, and adaptive, query-based and baseline-poisoning adversaries. What the certificate does not cover, such as slowing down or sending smaller requests, is measured with the *harm frontier*: the highest attack rate that raises no attributable alert. Proteus is compared with rate thresholds, KitNET, classic scan and flood detectors, and Apollon. It is not a replacement for a per-connection detector: an attack that fits in a single connection, like an SQL injection, leaves almost no accumulated footprint.
+The paper has been submitted to a journal, and the measured results will be published with it. The experimental design is already documented: train on one network and test on another (corrected CIC-IDS-2017 and CSE-CIC-IDS-2018), real background traffic from CTU-13, UGR'16 and CIC-DDoS-2019, and adaptive, query-based and baseline-poisoning adversaries. What the certificate does not cover, such as slowing down or sending smaller requests, is measured with the *harm frontier*: the highest attack rate that raises no attributable alert. Proteus is compared with rate thresholds, KitNET, classic scan and flood detectors, and Apollon. It is not a replacement for a per-connection detector: an attack that fits in a single connection, like an SQL injection, leaves almost no accumulated footprint.
 
 ## Try it
 

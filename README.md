@@ -19,6 +19,8 @@ Personal website of **Antonio Payá González** — Software Architect at TheNex
 npm ci
 npm run dev      # http://localhost:4321
 npm run build    # output in dist/
+npm run cards    # draws the social card of every page into dist/og/
+npm test         # needs the two steps above
 ```
 
 Requires Node.js 22.12+.

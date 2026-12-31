@@ -6,7 +6,6 @@ description: "SueldIA: a payslip web app with OCR that extracts every line item 
 kind: product
 year: 2026
 status: Live · free
-repo: https://github.com/antoniopaya22/SueldIA
 site: https://sueldia.vercel.app/
 stack: [TypeScript, Astro, React, Tailwind CSS, Express, Drizzle ORM, PostgreSQL, Supabase, Vercel]
 facts:
@@ -18,8 +17,7 @@ links:
   - { label: "Open the app", href: "https://sueldia.vercel.app/" }
   - { label: "Features (Spanish)", href: "https://sueldia.vercel.app/caracteristicas" }
   - { label: "Pricing (Spanish)", href: "https://sueldia.vercel.app/precios" }
-  - { label: "Source code", href: "https://github.com/antoniopaya22/SueldIA" }
-order: 9
+order: 10
 ---
 
 ## The problem
@@ -44,11 +42,4 @@ Architecturally it is a static Astro frontend with React islands talking to an E
 
 ## Try it
 
-The quickest route is to sign in at [sueldia.vercel.app](https://sueldia.vercel.app/) with a Google account and upload a payslip; the interface is in Spanish. To run it locally you need Node 22 or later, a Postgres database and a Supabase project with the Google provider set up:
-
-```bash
-npm install
-cp .env.example .env.local   # DATABASE_URL, SUPABASE_URL...
-set -a; source .env.local; set +a
-npm run db:migrate && npm run dev
-```
+The quickest route is to sign in at [sueldia.vercel.app](https://sueldia.vercel.app/) with a Google account and upload a payslip; the interface is in Spanish.

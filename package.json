@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "cards": "node scripts/social-cards.mjs",
     "test": "playwright test",
     "check": "astro check"
   },

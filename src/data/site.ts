@@ -20,6 +20,8 @@ export const profiles = [
   { label: 'DEV', handle: 'antoniopaya22', href: 'https://dev.to/antoniopaya22' },
 ];
 
+export const thesisUrl = 'https://hdl.handle.net/10651/83027';
+
 /** Verified against ORCID and Crossref. Citation counts are refreshed from Crossref at build time. */
 export const publications = [
   {
@@ -29,7 +31,7 @@ export const publications = [
     year: 2025,
     doi: '10.1007/s10207-025-01099-9',
     type: 'article',
-    citations: 9,
+    citations: 12,
     tags: ['SDP', 'Zero Trust', 'Identity'],
   },
   {
@@ -39,7 +41,7 @@ export const publications = [
     year: 2024,
     doi: '10.1007/s10207-024-00863-7',
     type: 'article',
-    citations: 9,
+    citations: 12,
     tags: ['SDP', 'Network Security'],
   },
   {
@@ -49,7 +51,7 @@ export const publications = [
     year: 2024,
     doi: '10.1016/j.cose.2023.103546',
     type: 'article',
-    citations: 103,
+    citations: 111,
     tags: ['Adversarial ML', 'IDS'],
   },
   {

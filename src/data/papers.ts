@@ -180,7 +180,9 @@ export const paperByDoi = (doi: string) => papers.find((p) => p.doi === doi);
 /** "es/apollon" → "apollon" */
 export const paperSlug = (p: Paper) => p.id.split('/').slice(1).join('/');
 
-export const paperPath = (lang: Lang, slug: string) => (lang === 'es' ? `/investigacion/${slug}/` : `/en/research/${slug}/`);
+export const researchIndexPath = (lang: Lang) => (lang === 'es' ? '/investigacion/' : '/en/research/');
+
+export const paperPath = (lang: Lang, slug: string) => `${researchIndexPath(lang)}${slug}/`;
 
 /** Paper pages of one language, newest first */
 export async function getPapers(lang: Lang): Promise<Paper[]> {
@@ -224,6 +226,14 @@ export function apa(p: PaperMeta): string {
 export const paperStrings = {
   es: {
     section: 'Investigación',
+    indexTitle: 'Investigación en ciberseguridad — Antonio Payá González',
+    indexLead: 'Cuatro artículos en revistas JCR, un preprint y la tesis. Cada artículo tiene una página que explica el problema, los resultados y lo que queda sin resolver.',
+    indexDescription: 'Artículos y tesis de Antonio Payá González: Software-Defined Perimeter, detección de intrusiones, adversarial ML y bastionado, con el texto completo.',
+    papers: 'Artículos',
+    ongoing: 'En curso',
+    ongoingText: 'El material ya se puede consultar. Los artículos aún no están publicados.',
+    citation: 'cita',
+    citations: 'citas',
     kind: 'Artículo científico',
     preprint: 'Preprint',
     accepted: 'manuscrito aceptado',
@@ -249,6 +259,14 @@ export const paperStrings = {
   },
   en: {
     section: 'Research',
+    indexTitle: 'Cybersecurity research — Antonio Payá González',
+    indexLead: 'Four articles in JCR journals, a preprint and the thesis. Each paper has a page that explains the problem, the results and what is left unsolved.',
+    indexDescription: 'Papers and thesis by Antonio Payá González: Software-Defined Perimeter, intrusion detection, adversarial ML and hardening, with links to the full text.',
+    papers: 'Papers',
+    ongoing: 'Ongoing',
+    ongoingText: 'The material is already available. The papers are not published yet.',
+    citation: 'citation',
+    citations: 'citations',
     kind: 'Research paper',
     preprint: 'Preprint',
     accepted: 'accepted manuscript',

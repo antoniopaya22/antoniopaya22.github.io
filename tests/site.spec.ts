@@ -174,6 +174,48 @@ test('a paper page explains the paper, cites it and pairs with its translation',
   expect(errors).toEqual([]);
 });
 
+test('the research index lists every paper, the ongoing work and the thesis', async ({ page }) => {
+  const errors = trackErrors(page);
+  for (const [path, other] of [['/investigacion/', '/en/research/'], ['/en/research/', '/investigacion/']]) {
+    await page.goto(path);
+    await expect(page.locator(`.ri-item[href^="${path}"]`)).toHaveCount(5);
+    await expect(page.locator('#ri-ongoing ~ ul .ri-item')).toHaveCount(2);
+    await expect(page.locator('#ri-thesis')).toBeVisible();
+    await expect(page.locator(`link[rel="alternate"][hreflang="${other.startsWith('/en') ? 'en' : 'es'}"]`)).toHaveAttribute('href', `https://antoniopaya22.github.io${other}`);
+    await expect(page.locator('a.nav-link[aria-current="page"]')).toHaveAttribute('href', path);
+  }
+  await page.goto('/investigacion/apollon/');
+  await page.locator('.pp-back a').click();
+  await expect(page).toHaveURL(/\/investigacion\/$/);
+  await page.goto('/');
+  await expect(page.locator('#investigacion a[href="/investigacion/"]')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('the research index has no serious accessibility violations', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/investigacion/');
+  const results = await new AxeBuilder({ page }).analyze();
+  const serious = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''));
+  expect(serious.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+});
+
+test('every page in the sitemap has its own social card', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap-0.xml')).text();
+  const pages = [...sitemap.matchAll(/<loc>https:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1]);
+  expect(pages.length).toBeGreaterThan(100);
+  const seen = new Set<string>();
+  for (const path of pages) {
+    const html = await (await request.get(path)).text();
+    const image = html.match(/property="og:image" content="https:\/\/[^/]+([^"]+)"/)?.[1];
+    expect(image, path).toBeDefined();
+    expect((await request.head(image!)).status(), `${path} → ${image}`).toBe(200);
+    seen.add(image!);
+  }
+  // both homes share the card with the photo
+  expect(seen.size).toBe(pages.length - 1);
+});
+
 test('the home shows the picture of the project under the pointer or the focus', async ({ page }) => {
   await page.goto('/');
   const row = (n: number) => page.locator('#proyectos .row').nth(n);
